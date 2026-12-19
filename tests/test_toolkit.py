@@ -10,6 +10,18 @@ from unittest.mock import patch
 from scripts import toolkit as kit
 
 
+class SkillHeader(unittest.TestCase):
+    def test_author_indentation(self):
+        header = (
+            '---\nname: sample-skill\ndescription: "Example skill."\nlicense: Apache-2.0\n'
+            'metadata:\n{indent}author: Raj\n---\n'
+        )
+        for indent, valid in (("  ", True), ("    ", True), ("", False), ("\t", False)):
+            with self.subTest(indent=indent):
+                match = kit.HEADER.fullmatch(header.format(indent=indent))
+                self.assertEqual(bool(match), valid)
+
+
 class Sandbox(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
