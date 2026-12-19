@@ -107,6 +107,18 @@ class Sandbox(unittest.TestCase):
             self.assertNotIn("../", (dest / "SKILL.md").read_text())
         self.cli("export", self.name, str(self.home / self.name), fail=True)
 
+    def test_export_preserves_link_label(self):
+        source = self.home / "source"
+        shutil.copytree(kit.ROOT, source, ignore=shutil.ignore_patterns(".git", ".idea"))
+        page = source / "skills" / self.name / "SKILL.md"
+        reference = "../../guidelines/kotlin/concurrency.md"
+        page.write_text(page.read_text() + f"\n[{reference}]({reference})\n")
+        dest = self.home / self.name
+        with patch.object(kit, "ROOT", source):
+            kit.export(self.name, dest)
+        exported = (dest / "SKILL.md").read_text()
+        self.assertIn(f"[{reference}](references/guidelines/kotlin/concurrency.md)", exported)
+
     def broken(self, transform, message):
         copy = self.home / "copy"
         shutil.copytree(kit.ROOT, copy, ignore=shutil.ignore_patterns(".git"))

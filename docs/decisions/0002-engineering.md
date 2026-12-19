@@ -10,9 +10,10 @@ when evidence conflicts, but changing an established contract requires consultat
    Reconsider complexity when different screens replicate policy or an interface has no meaningful
    role.
 2. [Runtime](../../guidelines/android/runtime.md) protects capability and lifetime boundaries.
-   Prefer Koin, Navigation 3 for new Compose apps, DataStore for simple settings and Room for
-   relational records, subject to compatibility. Retain working alternatives. Networking stack
-   remains a product choice. No new dependency is preauthorized.
+   For Android, prefer Koin when a dependency injection framework is useful, Navigation 3 for new
+   Compose apps, DataStore for simple settings and Room for relational records. Keep compatible
+   existing choices. The networking stack is a PROJECT decision and new dependencies require
+   approval.
 3. [State](../../guidelines/compose/state.md)
    and [component contracts](../../guidelines/compose/components.md) keep business decisions out of
    rendering. [Material 3](../../guidelines/material3/theme.md) is the

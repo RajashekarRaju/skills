@@ -1,4 +1,4 @@
-# Raj · Agentic Engineering Toolkit
+# Agentic Engineering Toolkit
 
 A personal engineering toolkit for Kotlin, Android, Jetpack Compose and Material 3. One developer,
 one agent and sixteen focused skills. The toolkit lives outside your apps. It adds no runtime
@@ -46,15 +46,18 @@ Review [the adapter](adapters/codex/AGENTS.md) first. For users without global i
 overwritten. If you already have a file, leave it intact and selectively incorporate compatible
 preferences yourself. The repository's own AGENTS.md is for toolkit maintenance.
 
-### Update and rollback
+### Stable checkout for adoption
 
-Linked edits become visible immediately on reload, including uncommitted changes. For safer trials
-use a separate checkout. Before an approved update, inspect local changes and record the known-good
-revision. Fetch and review the exact candidate, including scripts and permission changes. Update a
-clean tree by fast-forward only. Run checks, preview the installer and refresh links for any new
-names. Remove retired names using the uninstaller. For rollback use a clean checkout at the previous
-revision and repeat verification. Preserve local edits. No automatic synchronization, releases or
-background hooks.
+Keep a separate, clean toolkit checkout at a stable path outside the application. Pin it to the
+commit from a reviewed CalVer tag, or to a reviewed commit before the first release. Record the
+commit hash. Keep everyday toolkit edits in the development checkout. Links expose uncommitted
+edits on reload, so install from the pinned checkout and use one active copy of each skill name.
+
+For an update, record the current pin and review the candidate diff, including scripts and
+permission changes. Run the checks in a separate checkout at the candidate commit before moving
+the stable checkout to that commit. Preview and apply any needed link changes for the selected
+skills, remove retired links and reload the client. To roll back, restore the previous pin in the
+same checkout, reconcile the selected links and repeat verification.
 
 Before moving or deleting this checkout, preview and then remove its links. Include `--instructions`
 if installed. Omit names for all links to this checkout.
@@ -85,6 +88,11 @@ directory alone omits shared references.
 For a feature request start with implement-feature. For a failure start with investigate-bug. For a
 review start with review-changes. Use specialists only when their decision affects the result. A
 typo usually needs none.
+
+For a first product pilot, install `kotlin-concurrency` and `review-changes` from the pinned
+checkout. Start with one read-only review. Record the skill name, source path or activation evidence
+shown by the client, and which references the agent read. A separate task without a skill name can
+check automatic selection. Record activation as unknown when the client provides no evidence.
 
 | Skill                                                                  | Use when                                                                                                                    |
 |------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|

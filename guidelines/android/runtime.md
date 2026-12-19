@@ -1,10 +1,10 @@
 # Android runtime and data
 
-Use a ViewModel for screen decisions. The route collects state with lifecycle awareness, owns
-platform launchers and forwards interactions. Keep long-lived sessions independent of screen
-visibility. Never restore a permission grant or active hardware session from a saved preference.
-Recheck live capabilities after resume. A dismissed prompt is insufficient evidence of permanent
-denial.
+Default to a ViewModel for screen-level business and lifecycle decisions. The route collects state
+with lifecycle awareness, owns platform launchers and forwards interactions. Keep long-lived
+sessions independent of screen visibility. Never restore a permission grant or active hardware
+session from a saved preference. Recheck live capabilities after resume. A dismissed prompt is
+insufficient evidence of permanent denial.
 
 ## Navigation and recovery
 
