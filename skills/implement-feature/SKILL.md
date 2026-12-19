@@ -13,7 +13,8 @@ and [focused guidance](../../guidelines/principles/architecture.md) relative to 
 of this file. Resolve a symlinked skill directory first. If a reference is inaccessible, report the
 gap.
 
-For Android work consult [platform lifetimes and storage](../../guidelines/android/runtime.md).
+Consult [platform lifetimes and storage](../../guidelines/android/runtime.md) when Android
+lifecycle, navigation, storage or platform interactions affect the feature.
 
 ## Procedure
 

@@ -12,7 +12,8 @@ Read the [working agreement](../../workflows/delivery.md)
 and [focused guidance](../../guidelines/testing/evidence.md) relative to the real directory of this
 file. Resolve a symlinked skill directory first. If a reference is inaccessible, report the gap.
 
-For Android work consult [platform lifetimes and storage](../../guidelines/android/runtime.md).
+Consult [platform lifetimes and storage](../../guidelines/android/runtime.md) when acceptance
+depends on Android lifecycle, navigation, storage or platform interactions.
 
 ## Procedure
 

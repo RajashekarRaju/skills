@@ -15,8 +15,8 @@ gap.
 
 ## Procedure
 
-1. Inspect two representative callers and identify the visual invariants. Distinguish caller
-   placement from internal padding and interaction targets.
+1. Inspect representative callers where available and identify the visual invariants. Distinguish
+   caller placement from internal padding and interaction targets.
 2. Trace the caller modifier to each possible root. Review order of padding, clipping, input and
    semantics at the actual touch bounds.
 3. Keep constrained labels and meaningful state parameters. Offer a slot for genuine

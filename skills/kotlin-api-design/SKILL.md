@@ -16,8 +16,8 @@ file. Resolve a symlinked skill directory first. If a reference is inaccessible,
 
 1. Read callers, tests and module exports. Write down valid inputs, observable outcomes, ownership
    and failure behavior.
-2. Try a simpler signature against two real calls. Look for interchangeable primitive arguments,
-   meaningless wrappers or leaked SDK types.
+2. Try a simpler signature against actual or expected calls. Look for interchangeable primitive
+   arguments, meaningless wrappers or leaked SDK types.
 3. Prefer the smallest compatible visibility. Check named arguments, Java callers, serialized
    representations and downstream implementations before proposing a contract change.
 

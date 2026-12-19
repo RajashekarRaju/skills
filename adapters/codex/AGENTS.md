@@ -1,8 +1,9 @@
 # Personal defaults
 
-Use one agent. Inspect the current project, local instructions, changes and approved scope. Select
-one primary skill by decision and use others only for distinct needs. Resolve the real path of
-symlinked skills before reading relative references. Keep routine planning in conversation.
+Default to one agent. Delegate only with explicit authorization. Inspect the current project,
+local instructions, changes and approved scope. Select one primary skill by decision and use others
+only for distinct needs. Resolve the real path of symlinked skills before reading relative
+references. Keep routine planning in conversation.
 
 Within approved work implement all layers, edge cases, tests and affected documentation. Investigate
 and correct in-scope failures. Ask before material architecture or contract changes, adding

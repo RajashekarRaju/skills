@@ -11,12 +11,13 @@ hosted workers require reproducible per-project pins.
   Commits, changelog, prior revision and migration notes. Delay marketplaces and custom package
   management.
 - D06. One authoring location per rule. Flat installable skill names, author metadata, collision
-  detection and technology-organized guidance. One agent with explicit or automatic selection.
+  detection and technology-organized guidance. One primary agent by default, with explicit or
+  automatic skill selection.
   Temporary plans stay in conversation. See [delivery](../../workflows/delivery.md). No mandatory
   tracker, workspace or synchronization service.
 - D07. Independently author two Kotlin, six Compose, three design and five delivery skills. Put
   control flow in Kotlin guidance. Adapt methods selectively. Defer dedicated benchmark automation,
-  delegation and provider-specific hooks. See [sources](../../THIRD_PARTY_NOTICES.md).
+  delegation tooling and provider-specific hooks. See [sources](../../THIRD_PARTY_NOTICES.md).
 - D08. Risk-based deterministic checks, isolated installation tests and executable fixtures. Run all
   inexpensive checks until an expensive component warrants selective CI. Paid model runs require
   prior approval and cost estimates. Behavioral scores are advisory.
