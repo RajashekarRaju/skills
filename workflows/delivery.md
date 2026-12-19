@@ -19,6 +19,11 @@ or investigations alone, report findings. Consult the owner before changing cont
 dependencies, requirements, permissions, collection or unrelated code. Continue independent work
 while a decision is pending.
 
+After resolving a significant or recurring regression, check whether a genuine gap in engineering
+guidance contributed. If so, propose a focused improvement to the central toolkit. Check existing
+guidance first; avoid duplicate rules and application documentation changes made only to record
+the lesson. If no guidance gap exists, leave the guidance unchanged.
+
 Commits, pushes, destructive operations, deployments, releases and paid runs need explicit authority
 for that scope. Reuse valid prior authorization. Never include secrets, sensitive examples or raw
 personal logs in reports.
