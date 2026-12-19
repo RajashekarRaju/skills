@@ -14,7 +14,7 @@ LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 # Deliberately restricted YAML subset. Reject unsupported shapes instead of guessing.
 HEADER = re.compile(
     r'---\nname: ([^\n]+)\ndescription: ("[^\n]+")\nlicense: Apache-2.0\n'
-    r'metadata:\n  author: DevelopersBreach\n---\n'
+    r'metadata:\n  author: Raj\n---\n'
 )
 
 

@@ -8,7 +8,8 @@ Which observable requirement or recurring defect forces a choice?
 
 ## Alternatives and decision
 
-Compare the viable options against the same criteria. Record owner approval, costs, exceptions and affected contracts.
+Compare the viable options against the same criteria. Record owner approval, costs, exceptions and
+affected contracts.
 
 ## Verification and reconsideration
 
