@@ -109,7 +109,9 @@ def export(name, destination):
                     return match[0]
                 new = stage / "references" / ref.relative_to(ROOT)
                 copy(ref, new)
-                return match[0].replace(match[1], os.path.relpath(new, out.parent))
+                prefix = match.string[match.start():match.start(1)]
+                suffix = match.string[match.end(1):match.end()]
+                return prefix + os.path.relpath(new, out.parent) + suffix
 
             out.write_text(LINK.sub(rewrite, page.read_text()))
 
