@@ -3,6 +3,10 @@
 Start from a recurring task or observed failure. Search existing descriptions for overlap. Prefer
 extending an existing topic when the same decision owns both.
 
+Add a skill only when it offers demonstrable value beyond an ordinary prompt, prevents recurring
+mistakes or supplies specialized reusable knowledge. Retire redundant workflows when preserving
+them offers no meaningful benefit.
+
 Use the following header shape, replacing the example name and description. The directory name must
 match. Descriptions are single-line, JSON-quoted YAML strings.
 
