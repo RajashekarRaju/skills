@@ -4,24 +4,24 @@ A personal engineering toolkit for Kotlin, Android, Jetpack Compose and Material
 one agent and sixteen focused skills. The toolkit lives outside your apps. It adds no runtime
 dependency to a consuming project.
 
-**Unreleased · Apache 2.0 · Codex first**  
+**2026.12.22 · Apache 2.0 · Codex first**
+
 [Decisions](docs/decisions/0001-toolkit.md) · [Engineering baseline](docs/decisions/0002-engineering.md) · [Working agreement](workflows/delivery.md) · [Evaluation strategy](evals/README.md)
 
-## First run
+## Install 2026.12.22
 
-Use Python 3.9+ and a POSIX shell on macOS or Linux. Keep this directory in a stable location, for
-example `~/Developer/skills`. If you have an empty Git checkout, copy the contents including
-dotfiles into it. The source archive excludes Git metadata.
-
-Run these from the toolkit root. No network or credentials are needed for the checks.
+Use Git, Python 3.9+ and a POSIX shell on macOS or Linux. For a fresh install, clone the release tag
+into a stable path outside your applications. Then run the local checks and preview the skill links.
 
 ```sh
+mkdir -p ~/Developer
+git clone --branch 2026.12.22 https://github.com/RajashekarRaju/skills.git ~/Developer/skills
+cd ~/Developer/skills
 sh scripts/check.sh
 sh install.sh
 ```
 
-The second command **only previews** the links. For a small trial choose two skills. For the
-complete collection omit their names.
+For a small trial, apply the links for two skills. For the complete collection omit their names.
 
 ```sh
 sh install.sh kotlin-concurrency review-changes --apply
@@ -46,18 +46,26 @@ Review [the adapter](adapters/codex/AGENTS.md) first. For users without global i
 overwritten. If you already have a file, leave it intact and selectively incorporate compatible
 preferences yourself. The repository's own AGENTS.md is for toolkit maintenance.
 
-### Stable checkout for adoption
+### Update and rollback
 
-Keep a separate, clean toolkit checkout at a stable path outside the application. Pin it to the
-commit from a reviewed CalVer tag, or to a reviewed commit before the first release. Record the
-commit hash. Keep everyday toolkit edits in the development checkout. Links expose uncommitted
-edits on reload, so install from the pinned checkout and use one active copy of each skill name.
+Keep one active copy of each skill name in a clean checkout pinned to a reviewed release tag.
+Changes in the linked checkout become visible on reload. Keep everyday edits in a separate
+development checkout.
 
-For an update, record the current pin and review the candidate diff, including scripts and
-permission changes. Run the checks in a separate checkout at the candidate commit before moving
-the stable checkout to that commit. Preview and apply any needed link changes for the selected
-skills, remove retired links and reload the client. To roll back, restore the previous pin in the
-same checkout, reconcile the selected links and repeat verification.
+From the checkout your skills link to, record the current commit with `git rev-parse HEAD`. Fetch
+the chosen release with `git fetch origin tag 2026.12.22`. Review its diff, including scripts and
+permission changes, and run the checks in a separate checkout at the candidate tag. Then switch
+the linked checkout to the verified tag and check it again.
+
+```sh
+git switch --detach refs/tags/2026.12.22
+sh scripts/check.sh
+sh install.sh
+```
+
+Apply any needed link changes for the selected skills, remove retired links and reload the client.
+To roll back, use `git switch --detach <previous-commit>` in the same clean checkout. Reconcile
+the selected links, rerun the checks and reload the client.
 
 Before moving or deleting this checkout, preview and then remove its links. Include `--instructions`
 if installed. Omit names for all links to this checkout.
@@ -127,5 +135,5 @@ experimental app-server skill list in an isolated profile without running a mode
 does not prove automatic selection or answer quality. Other clients are unverified. No hosted CI
 result or device test is implied.
 
-See [contributing](CONTRIBUTING.md), [unreleased changes](CHANGELOG.md), [license](LICENSE)
+See [contributing](CONTRIBUTING.md), [changelog](CHANGELOG.md), [license](LICENSE)
 and [upstream research](THIRD_PARTY_NOTICES.md).
