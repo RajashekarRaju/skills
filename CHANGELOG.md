@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2026.12.22
+
 - Propose central guidance improvements for genuine gaps after significant or recurring regressions;
   require demonstrated value for new skills and avoid retaining redundant workflows.
 - Initial 16 skills and shared Kotlin, Android, Compose, Material 3 and delivery guidance.
@@ -10,5 +12,3 @@
 - Skill validation accepts space-indented author metadata after editor reformatting.
 - Standalone exports preserve reference labels when rewriting local link destinations.
 - Documented pinned adoption checkouts and a small comparative evaluation pilot.
-
-No release or migration has been published.

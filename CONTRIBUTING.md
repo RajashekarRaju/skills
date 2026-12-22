@@ -12,3 +12,5 @@ add tests before introducing assets or scripts inside skills.
 Run sh scripts/check.sh. Review the full diff for private content, unsafe instructions and
 third-party terms. Keep change notes under Unreleased. Use Conventional Commits when authorized.
 Include scope, verification evidence and remaining limitations with a proposed change.
+
+Use the [release checklist](docs/releasing.md) to prepare and verify a release.
