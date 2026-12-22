@@ -17,8 +17,12 @@ file. Resolve a symlinked skill directory first. If a reference is inaccessible,
 1. Establish the comparison base and requested scope. Inspect tracked, staged and relevant new files
    without staging anything. Separate pre-existing changes.
 2. First compare behavior to acceptance criteria. Then inspect changed paths for contract,
-   lifecycle, privacy, accessibility and test regressions. Trace each suspected defect to a caller.
-3. Rank actionable findings by impact. Give file, line, triggering condition, consequence and
+   lifecycle, privacy, accessibility and test regressions. Check whether a changed dependency or
+   test double hides a caller defect. Trace each suspected defect to a caller.
+3. For changed Compose screens, check [state mapping and intents](../../guidelines/compose/state.md)
+   even when tests pass. Trace one change through the contract, renderer, handler and test. Show
+   where decisions could diverge or ownership is hidden. A different file layout alone is fine.
+4. Rank actionable findings by impact. Give file, line, triggering condition, consequence and
    smallest repair. Separate optional preferences. Review alone grants no edit authority.
 
 ## Evidence

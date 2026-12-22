@@ -18,7 +18,8 @@ file. Resolve a symlinked skill directory first. If a reference is inaccessible,
    inspectable values from visual estimates. Flag missing material behavior before inventing it.
 2. Map tokens and existing components first. Derive resize rules from constraints. Reconcile system
    insets and platform-owned surfaces with the design.
-3. Implement real content, semantics and callbacks. Keep domain decisions in the screen owner.
+3. Implement real content, semantics and callbacks. When variants depend on several inputs,
+   consult [state mapping](../../guidelines/compose/state.md). Keep domain decisions in the screen owner.
    Record material deviations and preserve unrelated art.
 
 ## Evidence

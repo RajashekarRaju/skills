@@ -19,7 +19,10 @@ gap.
    concurrency order that must survive.
 2. Characterize current behavior with existing or focused tests. Choose the smallest coherent
    extraction, merge or deletion that addresses the problem.
-3. Apply one reversible step at a time. Preserve user edits. Pause for API changes, dependency
+3. For mixed Compose responsibilities, use [state mapping and intents](../../guidelines/compose/state.md).
+   Preserve precedence, resource arguments, event destinations and lifetimes. Moving repeated
+   branches intact leaves the duplication. Leave a clear existing boundary alone.
+4. Apply one reversible step at a time. Preserve user edits. Pause for API changes, dependency
    changes or significant architectural redesign.
 
 ## Evidence

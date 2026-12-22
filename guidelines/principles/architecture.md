@@ -13,12 +13,24 @@ Keep sibling features independent. Let the host coordinate routes through small 
 module edges acyclic. Prefer implementation dependencies and expose api only for an intentional
 public type. Check resolved build variants as well as declarations.
 
-A static About page can depend on text rendering without importing a playback engine. If a shared UI
-package exports feature types, move that mapping toward the feature. Do not just hide a dependency
-while its types remain public. Keep reusable policy independent of SDK objects. Introduce a
-repository to own data semantics, an interface for a real boundary, a use case for shared or
-substantial policy and mapping for materially different models. Skip forwarding layers and
-speculative base classes.
+Limit dependencies to what each caller uses. If a shared UI package exports feature types, move
+that mapping toward the feature. Do not just hide a dependency while its types remain public.
+Keep reusable policy independent of SDK objects. Introduce a repository to own data semantics,
+an interface for a real boundary, a use case for shared or substantial policy and mapping for
+materially different models. Skip forwarding layers and speculative base classes.
+
+## Find a presentation change
+
+DEFAULT to grouping related contracts, mapping and UI by capability within a feature. A small
+feature can stay flat. For several destinations, prefer `<feature>/<capability>` over global
+folders for unrelated states or mappers. Share components at their narrowest common owner.
+A ViewModel can span destinations when its lifetime does. A file layout alone never calls for
+another owner, scope or layer.
+
+Before finishing, pick a real interaction. Starting at its entry point, locate the state contract,
+mapping, rendering code, event handler and relevant test by name. Where a mapper has its own
+test, prefer `<Screen>StateMapperTest.kt` in the matching test package. Resolve unclear ownership
+within scope. Keep equally discoverable project conventions.
 
 ## Android baseline
 

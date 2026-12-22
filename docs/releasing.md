@@ -14,8 +14,11 @@ as the Git tag. Follow the [operating decisions](decisions/0001-toolkit.md) and
    steps in the release entry.
 3. Update the [README](../README.md) version and pinned install and update examples. Check the
    prerequisites, link preview and apply steps, rollback, and standalone export guidance.
-4. Run `sh scripts/check.sh`. When the Codex CLI is available, run `python3 -B scripts/discovery.py`.
-   Use isolated homes for any installation checks. Record results and any skipped verification.
+4. Run `sh scripts/check.sh --release` with Kotlin/JVM and Java on PATH. Record compiler and
+   runtime versions and the passing mapper and route results for the control and the route results
+   for the faulty fixture. Missing tools, skipped Kotlin checks or failures block release.
+   When the Codex CLI is available, run `python3 -B scripts/discovery.py`. Use isolated homes for
+   any installation checks. Record results and any skipped verification.
 5. Review the complete release diff, including new files, and run `git diff --check`. Confirm that
    the version, tag and branch agree and that the draft contains only the approved release scope.
 6. Draft GitHub release notes in the conversation. Include the release highlights, pinned install
@@ -26,7 +29,8 @@ as the Git tag. Follow the [operating decisions](decisions/0001-toolkit.md) and
 
 Wait for explicit authorization for each operation in its approved scope. Commit on the release
 branch using Conventional Commits. Use a reviewed pull request to integrate the release into
-`main`. Confirm Ubuntu and macOS checks for the exact release revision before tagging it.
+`main`. Before tagging, confirm Ubuntu and macOS checks and the mandatory compiler-backed
+release check from step 4 for the exact release revision. Rerun it if the revision changed.
 
 When tagging is authorized, create the CalVer tag at the approved commit on `main` and verify its
 target. When publication is authorized, publish the approved GitHub notes against that tag. Verify

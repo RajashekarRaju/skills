@@ -19,6 +19,22 @@ guarantees. Use guard syntax only when supported by the configured language leve
 programmer arguments separately from expected domain failure. Unsupported capability should be
 observable, even when default methods exist.
 
+## Screen contracts
+
+Decide state and event placement independently. Follow equally discoverable local conventions.
+
+- **State.** When a mapper or state owner produces a model that a screen consumes, or several
+  views share it, DEFAULT to a top-level type in its own `<Screen>State.kt`. Keep the transformation
+  in the mapper. A private rendering detail used by one implementation can stay in that file.
+- **Events.** When several intents share a handler, carry different payloads or branch between
+  host and application actions, DEFAULT to a typed contract in its own `<Screen>Event.kt` beside
+  the state. Nest sealed variants under their parent. Keep simple, independent callbacks when
+  callers can wire them directly without a shared decision. A separate state file does not
+  require an event type.
+
+Use the narrowest useful visibility. A pure transformation rarely needs a mapper class or
+interface. For concrete call sites, see the optional [presentation example](../references/presentation.md).
+
 ## Acceptance
 
 Check source compatibility including named arguments, binary compatibility for published consumers,

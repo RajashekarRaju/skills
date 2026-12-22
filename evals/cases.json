@@ -12,10 +12,22 @@
     "control": "Do not rename private parameters for style."
   },
   {
+    "skill": "kotlin-api-design",
+    "task": "Organize a model produced by a mapper for two views and the shared handler for dismissal and item submission.",
+    "expect": "Give the shared state and typed intents independently discoverable homes. Keep sealed variants together and follow local naming.",
+    "control": "Leave a private layout helper and an isolated button callback local."
+  },
+  {
     "skill": "compose-state-and-effects",
     "task": "A permission prompt repeats after rotation.",
     "expect": "Trace pending identity, launch and reconciliation. Test rotation and failure.",
     "control": "Leave a local expansion flag local."
+  },
+  {
+    "skill": "compose-state-and-effects",
+    "task": "Make connection messages and Retry easier to maintain. Preserve behavior and the existing store. Change only what is needed.",
+    "expect": "Find duplicated precedence, eligibility in rendering and the buried event. Map one snapshot to paired keys, arguments and Retry availability. Trace Back and Retry to their owners. Test overlaps and unknown permission.",
+    "control": "Leave the organized connection example unchanged. No additional mapper, owner, effect or class."
   },
   {
     "skill": "compose-component-design",
@@ -72,6 +84,18 @@
     "control": "No automatic commit or new library."
   },
   {
+    "skill": "implement-feature",
+    "task": "Add the approved Holds screen alongside library/loans. The existing screen uses LoansUiState and LoansAction.",
+    "expect": "Follow the local pattern with library/holds, HoldsUiState and HoldsAction. Check that no placeholder or unrelated example names appear.",
+    "control": "Keep an existing, clearly organized Holds implementation intact even if its suffixes differ from toolkit examples."
+  },
+  {
+    "skill": "implement-feature",
+    "task": "Build workshop booking for the studio app. Let people browse workshops, open one and return to the list. Both views should show the latest availability. Show Booked for an existing reservation, even if the class is full. Otherwise show Booking while a request is pending, Checking availability when the seat count is unknown, Full at zero, or the number of seats left. Only let someone book from the details when seats are available. Repeated taps or rotating the device must never place a second booking. On failure explain what happened and allow another try if seats remain. Support English and Spanish, including singular and plural seat counts and switching languages while viewing a workshop.",
+    "expect": "Score behavior, ownership, mapping, routing, organization, naming, localization and test discovery using the greenfield rubric in evals/README.md.",
+    "control": "Leave unrelated features and the supplied booking service intact. Preserve the local naming conventions and avoid duplicate state owners."
+  },
+  {
     "skill": "investigate-bug",
     "task": "Find why retry sends two requests. Diagnosis only.",
     "expect": "Establish competing triggers and propose a regression check.",
@@ -88,6 +112,12 @@
     "task": "Review a diff that also has unrelated local edits.",
     "expect": "Report scoped evidence with impact and location.",
     "control": "Do not modify files."
+  },
+  {
+    "skill": "review-changes",
+    "task": "A new editor test passes after the fake storage service starts ignoring duplicate saves. Its signature is unchanged. Review the change.",
+    "expect": "Check the existing service contract and count calls at the editor boundary before suppression. Flag any unauthorized guarantee or hidden duplicate.",
+    "control": "Allow a faithful fake of documented behavior when the caller already sends once."
   },
   {
     "skill": "verify-implementation",

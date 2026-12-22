@@ -4,6 +4,13 @@ Start with [the operating decisions](docs/decisions/0001-toolkit.md). Propose co
 before implementation. Use a small reproducible case and preserve a correct control. For new skills
 follow [the authoring guide](templates/skill.md), add evaluation coverage and update the catalog.
 
+Keep runtime guidance independent of individual applications. Use placeholders for naming
+patterns and keep concrete synthetic fixtures in `examples/` and `evals/`. When adapting a lesson
+from an application, check that it still works with a different domain and package structure.
+Link optional worked examples from the relevant decision in a guideline. Keep excerpts in
+`guidelines/references/` synchronized with tested sources. Add compiler-backed tests for new
+Kotlin fixtures and check which standalone exports receive each example.
+
 Runtime Markdown links use simple relative file paths with no spaces, fragments or reference
 definitions. Keep required links acyclic. Name related optional skills in plain code. Use external
 URLs for further reading only. The exporter currently supports Markdown-only skills. Update it and

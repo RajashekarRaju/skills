@@ -28,3 +28,6 @@ Reject stale asynchronous results by request identity at the write boundary. Do 
 cancellation into a business failure. Narrow error catches and preserve cancellation in broad
 handlers. Bound cleanup work. Test a late result, duplicate callback, consumer gap, partial failure
 and teardown with controlled scheduling.
+
+When a late completion can overwrite a newer result, consult the
+[request ordering example](../references/request-order.md) if the write boundary is unclear.

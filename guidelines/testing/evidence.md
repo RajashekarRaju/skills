@@ -13,6 +13,10 @@ no-change control catches gratuitous rewrites.
 | Hardware capability                     | Specific physical configuration and observed result              |
 | Release excludes simulation             | Inspect the actual packaged artifact and production wiring       |
 
+If the test boundary is unclear, consult the [request ordering example](../references/request-order.md)
+for stale callbacks or the [presentation example](../references/presentation.md) for mapping
+and action delivery.
+
 Inspect local build instructions and toolchain compatibility. Use supported wrapper, checksum and
 catalog. Prefer existing formatting and static checks. Run broader checks if shared impact is
 uncertain. Report skipped or undiscovered tests separately. Capture revision, variant and artifact
