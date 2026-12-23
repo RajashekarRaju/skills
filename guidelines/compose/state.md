@@ -27,11 +27,17 @@ or effect-only changes.
 ## Rendering and intents
 
 Use [Kotlin contracts](../kotlin/api-design.md) and [feature placement](../principles/architecture.md)
-when organizing the screen. The route binds dependencies, observes with lifecycle awareness on
+when organizing the screen. Consult the same architecture guidance for what confirms progress
+or a restored edit. The route binds dependencies, observes with lifecycle awareness on
 Android and handles host actions such as Back and platform launches. Stateless content renders
 the mapped values and emits UI intents through callbacks. Forward application intents to the
 state owner to dispatch domain commands.
 Handle synchronous navigation directly. For asynchronous effects define delivery and restoration.
+
+Show actionable failures where the user initiated the action while that destination is visible.
+When destinations share an owner, identify which one presents the error and when it clears.
+If the user leaves before completion, follow the product's delivery policy. Check that returning
+doesn't replay an acknowledged notice or hide an unresolved failure.
 
 Keep simple display choices, layout, focus, drawing, gestures and transient visuals local when
 no other owner coordinates them. Extract complex geometry into testable pure functions.

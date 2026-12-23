@@ -31,6 +31,7 @@ lifecycle, navigation, storage or platform interactions affect the feature.
 ## Evidence
 
 Exercise the accepted behavior through the real integration boundary where available. Drive
-interactions from the caller and observe what reaches the dependency. Review the full patch for
+interactions from the caller and observe what reaches the dependency. If the action can fail,
+exercise failure and recovery from the initiating screen or caller. Review the full patch for
 unapproved contract changes and unrelated work. For presentation changes, trace one real
 interaction and its test by name using the architecture guidance.

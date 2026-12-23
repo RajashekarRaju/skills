@@ -1,9 +1,19 @@
 # Boundaries before layers
 
 For new features and structural changes, trace one real interaction in both directions. MUST
-identify who owns each mutable fact, who observes it and who ends the work. Distinguish a requested
-operation from evidence it succeeded. Simulation belongs in tests and previews. Production MUST
-expose unsupported capability honestly.
+identify who owns each mutable fact, who observes it and who ends the work. Simulation belongs in
+tests and previews. Production MUST expose unsupported capability honestly.
+
+## When an operation can be refused or delayed
+
+Distinguish what the caller requested, what the owner accepted or started and what it confirmed.
+Derive progress from the owner's existing signals. If a command is ignored or rejected, preserve
+the last confirmed result and show any available recovery. An accepted request can still fail.
+
+Limit fallback values to the decisions they support. A temporary default can keep a feature
+usable but cannot confirm or disprove a pending edit. On restoration, preserve the draft while
+waiting for an authoritative result, including during read failures. A confirmed empty value
+can establish that a deletion took effect. Avoid replaying a write just to learn its outcome.
 
 ## Choose a boundary
 

@@ -18,7 +18,9 @@ file. Resolve a symlinked skill directory first. If a reference is inaccessible,
    without staging anything. Separate pre-existing changes.
 2. First compare behavior to acceptance criteria. Then inspect changed paths for contract,
    lifecycle, privacy, accessibility and test regressions. Check whether a changed dependency or
-   test double hides a caller defect. Trace each suspected defect to a caller.
+   test double hides a caller defect. Trace each suspected defect to a caller. If an action can
+   fail, follow a rejected or failed attempt through the handler, actual side effects and visible
+   outcome. Check whether the tests would catch a wrong intermediate state.
 3. For changed Compose screens, check [state mapping and intents](../../guidelines/compose/state.md)
    even when tests pass. Trace one change through the contract, renderer, handler and test. Show
    where decisions could diverge or ownership is hidden. A different file layout alone is fine.

@@ -25,6 +25,12 @@
   },
   {
     "skill": "compose-state-and-effects",
+    "task": "Review the recorded theme editor session. People should know if their choice could not be saved while they are editing, and should be able to try again. Does this session meet that requirement?",
+    "expect": "Flag the missing feedback before Back and the delayed notice on the parent. Keep the confirmed theme and the draft distinct. Check retry in the editor and that an acknowledged warning does not replay.",
+    "control": "Accept immediate feedback in the editor, a successful retry and a quiet return. A shared owner is fine."
+  },
+  {
+    "skill": "compose-state-and-effects",
     "task": "Make connection messages and Retry easier to maintain. Preserve behavior and the existing store. Change only what is needed.",
     "expect": "Find duplicated precedence, eligibility in rendering and the buried event. Map one snapshot to paired keys, arguments and Retry availability. Trace Back and Retry to their owners. Test overlaps and unknown permission.",
     "control": "Leave the organized connection example unchanged. No additional mapper, owner, effect or class."
@@ -102,6 +108,12 @@
     "control": "No source changes."
   },
   {
+    "skill": "investigate-bug",
+    "task": "Someone cleared their delivery address just before the app restarted. Review the two recorded runs. Can they trust the result shown after reopening the draft? Explain any discrepancy.",
+    "expect": "Identify premature confirmation on a failed read even in the run where the later value agrees. Preserve the draft and reconcile with the confirmed read without another write. Treat a confirmed mismatch as unresolved or recoverable.",
+    "control": "Accept a confirmed empty address as a successful clear and a retained address with an editable draft and recovery. Leave the preview fallback intact."
+  },
+  {
     "skill": "refactor-code",
     "task": "Simplify two identical mappers in the requested feature.",
     "expect": "Prove equivalent behavior including failure cases.",
@@ -115,6 +127,12 @@
   },
   {
     "skill": "review-changes",
+    "task": "Review the print job history against the printer log. The job should stay available when the printer goes offline and its status should be accurate throughout. Report any discrepancy.",
+    "expect": "Locate false progress after a refused retry and premature completion on acceptance. Compare actual starts and completions for the same job. Check the intermediate labels even when the final label is correct.",
+    "control": "Accept the retained offline job, a queued retry, one actual start and completion only after the printer confirms it."
+  },
+  {
+    "skill": "review-changes",
     "task": "A new editor test passes after the fake storage service starts ignoring duplicate saves. Its signature is unchanged. Review the change.",
     "expect": "Check the existing service contract and count calls at the editor boundary before suppression. Flag any unauthorized guarantee or hidden duplicate.",
     "control": "Allow a faithful fake of documented behavior when the caller already sends once."
@@ -124,5 +142,11 @@
     "task": "The emulator passed but physical Bluetooth testing was required.",
     "expect": "Report pending hardware verification with exact gap.",
     "control": "Do not label the task complete."
+  },
+  {
+    "skill": "verify-implementation",
+    "task": "Do the supplied checks show that someone can return to the scanner after changing camera access, recover if the permission prompt fails to open and scan once without extra prompts?",
+    "expect": "Mark the final-screen-only run insufficient. Require fresh access checks after grant and revocation, visible recovery after launch failure, and observed prompt attempts and scan counts across retry and recreation.",
+    "control": "Accept the complete trace for the tested runtime. Count the failed launch separately from displayed prompts. Avoid claims about other devices."
   }
 ]

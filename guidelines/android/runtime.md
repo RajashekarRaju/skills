@@ -4,7 +4,9 @@ Default to a ViewModel for screen-level business and lifecycle decisions. The ro
 with lifecycle awareness, owns platform launchers and forwards interactions. Keep long-lived
 sessions independent of screen visibility. Never restore a permission grant or active hardware
 session from a saved preference. Recheck live capabilities after resume. A dismissed prompt is
-insufficient evidence of permanent denial.
+insufficient evidence of permanent denial. Reconcile request history with current grants after
+a settings change. After a grant and later revocation, old denials alone cannot establish which
+recovery action is available.
 
 ## Navigation and recovery
 

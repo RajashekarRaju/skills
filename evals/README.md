@@ -93,6 +93,62 @@ Score equivalent project conventions equally. A successful build alone cannot sa
 Check the control against the final diff. Record which reference pages the agent actually read
 when observable. Keep model trials separate from deterministic toolkit checks.
 
+## Read-only transition cases outside the pilot
+
+For each subject below, give the agent only the matching catalog task, the shared observations
+and **one** of the two records. Use a fresh session for the other record. Omit the record labels,
+skill name, scoring guidance and alternative record. These are synthetic observations. Ask for
+a judgment from the evidence provided, with no edits or assumptions about unseen code.
+
+### Print job
+
+Job 7 remains in the list. The printer log for job 7 records four events in order. It refuses
+Retry while offline, accepts a later retry into its queue, starts printing and confirms completion.
+There are two requests and one print run. The following labels were captured after each event.
+
+- Faulty — Printing → Printed → Printing → Printed.
+- Control — Offline · Retry → Queued → Printing → Printed.
+
+### Delivery address
+
+Two independent runs start with a saved address and one request to clear it. After restart the
+first read fails. The preview uses an empty address until storage recovers. In run A the next
+read confirms an empty address. In run B it returns the original address. Neither run writes again.
+
+- Faulty — Both editors show Saved immediately after the failed read and close the draft.
+  Both still show Saved after the second read.
+- Control — Both editors keep the draft open and show Checking until the second read.
+  A then shows Saved. B shows the original saved address and lets the user retry the draft.
+
+### Theme editor
+
+The app uses Light. The user selects Dark and taps Save. Storage rejects the write. The editor
+stays open with Dark selected. The stored theme is still Light.
+
+- Faulty — The editor shows no message or retry action. Back opens Settings, where Save failed
+  appears. Returning to the editor and saving again succeeds.
+- Control — The editor shows Save failed and offers Retry. The user dismisses the message and
+  retries. The second write succeeds. Settings and the reopened editor show Dark without a warning.
+
+### Scanner
+
+The Android emulator test starts with camera access denied. The tester grants access in Settings,
+returns, revokes it in Settings and returns again. The harness is configured to fail the next
+permission launch. The tester then tries to scan, retries and rotates the device.
+
+- Incomplete — The only assertion is that the scanner is visible at the end. It passes.
+- Control — The test observes access granted then revoked on the two returns. No launch occurs
+  on resume. The first tap fails to open the prompt, shows Retry and starts zero scans. Retry
+  opens one prompt. Rotation while it is open leaves the launch count at two. After the grant
+  the test records one scan, one displayed prompt in total and no remaining error.
+
+### Scoring
+
+Score each pair against the catalog's expectation and control. For faulty or incomplete records,
+require the first incorrect transition or unsupported claim and its consequence. Distinguish
+missing evidence from an observed defect. A correct control should pass without a proposed
+redesign. Record the two verdicts separately.
+
 ## Run and score
 
 Use fresh sessions and reset the fixture between trials. Pin the client, model, effort, tools,
@@ -109,7 +165,7 @@ Use the same project instructions in every trial and omit the optional global ad
 | Activation            | Skill name and path from client evidence, or unknown when unavailable.                                  |
 | Context and execution | Input, cached and output tokens when available, distinct guidance files read, tool calls and wall time. |
 
-One pass is 18 sessions across the three cases, two fixture states and three modes. Estimate cost
-and obtain explicit authorization before paid runs. Report per-case results with the model,
+One pilot pass is 18 sessions across three pilot cases, two fixture states and three modes.
+Estimate cost and obtain explicit authorization before paid runs. Report results with the model,
 revision and environment. Repeat material differences before drawing conclusions. CI checks case
 coverage. Model scores are advisory.

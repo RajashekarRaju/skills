@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Check what confirms progress and restored edits, surface failures at the initiating screen
+  and verify recovery across the full interaction. Add four paired synthetic evaluations.
 - Check existing behavior guarantees before changing supplied services or test doubles.
   Clarify when shared screen state and UI intents each warrant a separate file.
 - Add optional, source-checked Markdown examples to relevant exports and a greenfield feature

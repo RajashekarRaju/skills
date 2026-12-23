@@ -24,4 +24,5 @@ file. Resolve a symlinked skill directory first. If a reference is inaccessible,
 ## Evidence
 
 Prove the assertion would fail for a plausible defect. Check a negative case such as a disabled
-action. Report runtime, variant and any device coverage gap.
+action. For in-place recovery, assert the failure before navigating away. If retry is available,
+check its result and call count. Report runtime, variant and any device coverage gap.

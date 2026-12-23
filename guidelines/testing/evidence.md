@@ -5,10 +5,17 @@ the narrowest suitable boundary, adding integration when ownership crosses layer
 deterministic clocks. Record the failure before a fix or explain equivalent regression evidence. A
 no-change control catches gratuitous rewrites.
 
+For actions that can fail, trace a failure through recovery. Record which calls reached the
+dependency, which it accepted and what the user saw at each step.
+Check the final result and side-effect counts after retry or recreation. For uncertain outcomes,
+check [what confirms the operation](../principles/architecture.md) before choosing assertions.
+
 | Claim                                   | Minimum useful evidence                                          |
 |-----------------------------------------|------------------------------------------------------------------|
 | A stale callback cannot overwrite state | Controlled out-of-order delivery and assertion on final state    |
 | Persistence survives restart            | Reopen after writing and exercise failure or migration           |
+| A pending edit survives a failed read   | Test a fallback then a confirmed match or mismatch in two runs  |
+| Failure reaches the initiating screen   | Fail while it stays open, acknowledge, leave and return          |
 | Android permission behavior             | Relevant runtime, dismissal, recreation and return from settings |
 | Hardware capability                     | Specific physical configuration and observed result              |
 | Release excludes simulation             | Inspect the actual packaged artifact and production wiring       |
