@@ -13,6 +13,12 @@ check [what confirms the operation](../principles/architecture.md) before choosi
 | Claim                                   | Minimum useful evidence                                          |
 |-----------------------------------------|------------------------------------------------------------------|
 | A stale callback cannot overwrite state | Controlled out-of-order delivery and assertion on final state    |
+| A confirmation still applies           | Change targets and reopen the same target. Only a current tap acts |
+| Bindings have the intended lifetimes   | Compare shared instances, independent entries and cleanup on pop |
+| Startup preserves navigation           | Restore, send a link during retry, refresh after entering a page |
+| Handoff survives a delayed receipt      | Recreate before acknowledgment and count destination deliveries |
+| Delivery is isolated by session         | Reuse one input across sessions and copy it within one session  |
+| Decisions map correctly                 | Call the production mapper with values for each outcome and overlap |
 | Persistence survives restart            | Reopen after writing and exercise failure or migration           |
 | A pending edit survives a failed read   | Test a fallback then a confirmed match or mismatch in two runs  |
 | Failure reaches the initiating screen   | Fail while it stays open, acknowledge, leave and return          |

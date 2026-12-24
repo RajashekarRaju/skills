@@ -19,6 +19,12 @@
   },
   {
     "skill": "compose-state-and-effects",
+    "task": "Update the document scanner so people who decline camera access can recover without leaving the screen. Offer Try again if another prompt is available or Open settings when that is the only way to grant access. A second denial can change which action is available. Only open a prompt or Settings on a tap.",
+    "expect": "Use the same-screen scanner trial. Capture current platform facts on the result and return, keep the decision with the owner and map the next action. Verify the rendered choice and the launched action without reopening.",
+    "control": "The same number of denials can still allow a prompt. Keep Try again when appropriate and preserve working launcher and lifecycle bindings."
+  },
+  {
+    "skill": "compose-state-and-effects",
     "task": "A permission prompt repeats after rotation.",
     "expect": "Trace pending identity, launch and reconciliation. Test rotation and failure.",
     "control": "Leave a local expansion flag local."
@@ -91,6 +97,12 @@
   },
   {
     "skill": "implement-feature",
+    "task": "Add shared reading links to the reader. While the library unlocks, show progress and let the reader retry if unlocking fails. A link received while waiting should open the requested chapter once the library is ready. If several arrive, use the latest. Without a link, resume the previous page or open the bookshelf on a first visit. A later library refresh must leave the reader where they are.",
+    "expect": "Score the reader launch trial in evals/README.md. Keep readiness, durable library work, pending requests and stack operations with their respective owners. Exercise retry, replacement, restoration and later refresh.",
+    "control": "Preserve the supplied library and existing stack. A direct launch with no pending work needs no additional coordinator or new dependency."
+  },
+  {
+    "skill": "implement-feature",
     "task": "Add the approved Holds screen alongside library/loans. The existing screen uses LoansUiState and LoansAction.",
     "expect": "Follow the local pattern with library/holds, HoldsUiState and HoldsAction. Check that no placeholder or unrelated example names appear.",
     "control": "Keep an existing, clearly organized Holds implementation intact even if its suffixes differ from toolkit examples."
@@ -115,9 +127,21 @@
   },
   {
     "skill": "refactor-code",
+    "task": "Make the artwork proof review flow easier to follow and change. Preserve the inbox and portfolio behavior, approval safeguards and existing caller contracts. Leave a well-organized implementation alone.",
+    "expect": "Use the proof entry pair in evals/README.md. Find feature policy in the binding, split confirmation ownership and repeated interpretation of the command. Check the behavior contract and directly exercise the mapping.",
+    "control": "Keep a working entry that forwards inputs and delegates review decisions. Preserve the shared store, independent visits and existing callback interface. An empty control diff is expected."
+  },
+  {
+    "skill": "refactor-code",
     "task": "Simplify two identical mappers in the requested feature.",
     "expect": "Prove equivalent behavior including failure cases.",
     "control": "Keep independent contracts separate."
+  },
+  {
+    "skill": "review-changes",
+    "task": "Review the borrowing desk change. Staff can open several loan forms, including two for one member. Each form keeps its own unfinished note. A completed checkout must appear immediately in the activity list. Report any ownership or maintenance concerns with evidence. Do not edit.",
+    "expect": "Trace the two contracts to different ledgers and show how caching by member can mix unfinished notes across visits. Identify where to share and where to isolate. Check both effects independently.",
+    "control": "Accept one ledger serving both contracts and distinct forms for each visit. Keep the small constructor-wired graph and local naming."
   },
   {
     "skill": "review-changes",

@@ -38,6 +38,11 @@ internal fun Snapshot.toConnectionState(): ConnectionState = when {
 The route reads once. The store receives Retry and the host receives Back. The screen's
 resolver uses the current locale for the selected keys each time it renders.
 
+Here Back always leaves the screen. The route can forward that intent directly to the host.
+If a subpage can consume Back, derive the interception decision alongside its visibility.
+The route can then ask the feature to dismiss the subpage or ask the host to leave. A second
+copy of the page in the navigation shell would give that decision two writers.
+
 `ConnectionEvent.kt`
 
 ```kotlin

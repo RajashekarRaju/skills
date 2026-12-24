@@ -8,6 +8,18 @@ owner, typically a ViewModel. Preserve the existing source of truth. Use the sam
 initial and subsequent snapshots. Choose a scope and sharing policy for the consumer's lifetime.
 Preserve that lifetime during extraction and avoid a second mutable copy.
 
+For each local state value added or retained in a changed workflow, including remembered
+platform observations, MUST explain in code or the handoff what it holds, why the UI owns it
+and when it resets or restores. For example, a visible screen can cache an observation while
+subscribed if it reads the current value again on re-entry or source replacement. Verify that
+the old source stops affecting the screen. Keep launchers and live reads at the UI boundary.
+Pass observations as values to a pure decision function on initial display and callbacks.
+
+Keep a workflow's draft, validation, steps, confirmations and pending write outcome with the
+owner that decides the next transition. Expose one coherent view of the workflow. Save only
+the inputs needed to recover it. A screen can keep a scroll controller locally while its owner
+retains the position needed across visits.
+
 When several inputs determine related copy, status, visibility or enabled actions, or branches
 repeat a decision, DEFAULT to a named pure function in `<Screen>StateMapper.kt` beside the state.
 Map one coherent snapshot to a typed result. Reuse an authoritative outcome when available.
@@ -19,6 +31,12 @@ mapper directly for each outcome and overlap, including when arguments must be a
 project's resource types. Resolve strings and format values for the current locale in composition.
 Keep Context out of the mapper and domain, and avoid caching localized strings in a ViewModel.
 Agree on any needed resource contract extension first.
+
+Map decisions that govern behavior even when the check is one comparison. Expose whether Back
+is intercepted, a confirmation is visible or a selection is still actionable. When the label and
+command change together, select one typed action with its resource key. Reuse the decision in
+content and handlers. Keep callbacks out of pure mapping. Before a consequential command, the
+owner checks that the prompt is still active and its target is current and eligible.
 
 If the boundary between mapping, rendering and event handling is unclear, consult the
 [worked presentation example](../references/presentation.md). Skip it for local rendering
@@ -45,8 +63,11 @@ A ViewModel should not compute pixels from window dimensions.
 
 ## Lifetimes and effects
 
-Use remember for composition lifetime and rememberSaveable for small restorable UI values. Use
-LaunchedEffect for work tied to presence and meaningful restart keys, DisposableEffect for paired
+Use remember for composition lifetime and rememberSaveable for small restorable UI values.
+If an owner outlives a route, report visibility when it matters and let the owner reconcile
+current inputs. Avoid effects that send a mapped decision back to its producer to decide again.
+
+Use LaunchedEffect for work tied to presence and meaningful restart keys, DisposableEffect for paired
 registrations, rememberUpdatedState for changing callbacks that must not restart work and a
 composition scope for UI work triggered by gestures.
 

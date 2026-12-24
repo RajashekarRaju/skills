@@ -41,3 +41,7 @@ if __name__ == "__main__":
 
 In a concurrent implementation, check identity and publish the result in the same serialized
 or atomic update. This example does not exercise scheduling, cancellation or thread safety.
+
+For delayed confirmations, distinguish the prompt attempt from the item and revision.
+Cancel and reopen the same revision. A callback from the canceled prompt must leave the
+new prompt untouched, and the current confirmation must still work.

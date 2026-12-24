@@ -5,6 +5,10 @@ and payload. Check disabled and loading paths. For a state transition update the
 host a real state owner. Use a real route for restoration, launchers or DI. A screenshot cannot
 prove a click works.
 
+For retained content, keep the same entry open, change an input or callback and invoke the
+action. Check both what is displayed and who handles it. For platform results, include a change
+in the available action while the prior screen looks identical. Reopening can hide stale inputs.
+
 If unsure which assertions belong in a mapper test versus an interaction test, compare the
 [presentation example](../references/presentation.md). It uses plain Kotlin stand-ins.
 

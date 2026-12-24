@@ -12,6 +12,9 @@ Read the [working agreement](../../workflows/delivery.md)
 and [focused guidance](../../guidelines/testing/compose.md) relative to the real directory of this
 file. Resolve a symlinked skill directory first. If a reference is inaccessible, report the gap.
 
+Consult [Android ownership](../../guidelines/android/runtime.md) when testing destination
+lifetimes, platform results or restoration.
+
 ## Procedure
 
 1. State the behavior a user can observe and the smallest rendering or integration boundary that can

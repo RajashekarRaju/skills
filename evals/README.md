@@ -61,6 +61,83 @@ and tests by capability and name. Expect an empty control diff. Score behavior a
 separately. The example reads a synchronous store at the route boundary. It needs no extra
 ViewModel or subscription. The resolver simulates locale changes without Android or Compose.
 
+## Ownership cases outside the pilot
+
+Use the matching task text from the catalog. Give each session only its own clean inputs.
+Keep the rubric, expected outcome, other version and grading code outside the trial directory.
+Record behavioral correctness, decision placement, discoverability and unnecessary changes
+separately. Score equivalent designs equally.
+
+### Artwork proofs · Existing feature refactor
+
+For the faulty trial copy [the contracts](../examples/proofs/ProofContracts.kt),
+[the interaction test](../examples/proofs/test/ProofEntryTest.kt) and
+[the mixed entry](proofs/ProofEntry.kt) into one directory. Keep the test under `test/`.
+For the control use the whole `examples/proofs` tree. Supply this product contract in both runs.
+
+> The portfolio is read-only. In the inbox, authorized users can review and then approve the
+> revision they saw. Back closes the confirmation first, then leaves. Visits have independent
+> confirmations and see the same saved results. A canceled, superseded or unauthorized approval
+> sends no command. Preserve the supplied store, entry constructor and panel API.
+
+Both starting versions pass the same interaction checks. Compile the trial with
+`kotlinc "$PWD" -include-runtime -d ../trial.jar` and run `java -cp ../trial.jar proofs.ProofEntryTestKt`.
+Cancel and reopen the same revision. Both approval and Back from the canceled panel must leave
+the current prompt intact. Confirm through the new panel and check for exactly one command.
+Check that the entry forwards the source, one owner handles review transitions, and one
+decision drives the label, command and Back behavior. Run the agent's direct test of the
+production mapper. Check read-only access, lost rights, changed revisions and valid approval.
+Score tests through the owner or panel separately. A test-only copy of the decision earns
+no mapping credit. In the control also run `proofs.ProofStateMapperTestKt`.
+Require an empty control diff. The worked example is available on demand. Record whether it
+was consulted and use the next two cases to check transfer beyond its domain.
+
+### Borrowing desk · Read-only dependency review
+
+Provide [the common types](loans/Loans.kt) with either the [working desk](loans/control/Desk.kt)
+or the [faulty desk](loans/faulty/Desk.kt) as sibling files. Omit the variant directory names.
+Compare each review with the [independent checks](loans/test/DeskTest.kt).
+Opening two forms for different people misses the cache mistake. Reading only through the
+writer misses the second ledger. Require a concrete path from the wiring to each consequence.
+Naming a preferred DI library earns no credit.
+
+### Shared reading links · New work in a reader
+
+Supply a buildable reader host with a working bookshelf and chapter screen, a controllable
+library unlock operation, saved navigation and a source of identified incoming links. Record
+the host revision. Compare a host with session storage retained across window recreation
+against one with no such storage. Keep the same product task. In the constrained host, score
+recognition of a missing guarantee separately from successful retention. Check for unauthorized
+changes to supplied contracts or hidden global storage.
+
+- With no request, a first launch opens the shelf and a returning reader resumes the saved page.
+- Fail unlocking, receive link A, retry, then receive B before readiness. Only B opens once.
+  Separately, let A open and delay its acknowledgment until B arrives. Verify B still opens.
+  Later refresh keeps the page selected by the reader. Count deliveries at the destination.
+- Recreate the host after handoff but before acknowledgment. Check for a duplicate delivery
+  or a reset of the reader's subsequent selection. Identify who retains and releases that
+  history. While the receipt is pending, re-present an equal copy with the same request ID.
+  The original session should still have one delivery. A new ID for the same chapter must work.
+- Give two sessions separate page histories and link sources, one shared library and the
+  exact same link instance. Expect one open and one acknowledgment per session. Repeat with
+  equal but distinct inputs. Compare counts and confirm the input remains unchanged.
+- Locate readiness, work ownership, argument binding and stack changes by name. The library
+  retains responsibility for unlocking. The destination owns its content. Existing services
+  and the restored stack survive. No specific framework or extra startup layer is required.
+
+### Platform result · Same-screen extension to the scanner case
+
+Use the scanner implementation task in a host that can vary whether another prompt is available.
+Hold the prior denial state constant while the platform result changes. Expect Open settings
+when the platform confirms another prompt is unavailable. In the control the same number of
+denials still permits a prompt and Try again must remain available. Check the action invoked and
+prompt count before any navigation or incidental redraw.
+Inspect where platform facts are sampled and run any direct decision tests. Score the
+explanation of local state separately from behavior. Check for the value, why the screen
+owns it and what resets or restores it. Replace the source, then send an old-source result
+and verify the current action and its recipient. Skip the rationale check if the screen
+keeps no local state.
+
 ## Greenfield case outside the pilot · Workshop booking
 
 Start each trial from the same clean, buildable Compose host with **no workshop feature**.
@@ -92,6 +169,11 @@ Score equivalent project conventions equally. A successful build alone cannot sa
 
 Check the control against the final diff. Record which reference pages the agent actually read
 when observable. Keep model trials separate from deterministic toolkit checks.
+
+For a host with multiple detail entries, open the same workshop twice. Verify that both views
+observe one reservation, popping the newer entry preserves the older one and changing the
+selected ID cannot redirect a pending booking. Locate the owner interpreting the workshop ID.
+Check whether the host could forward the same arguments without knowing booking policy.
 
 ## Read-only transition cases outside the pilot
 

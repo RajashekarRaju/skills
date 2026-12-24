@@ -128,8 +128,10 @@ The local suite checks this repository's restricted metadata format, simple loca
 links, required reference cycles, coverage of evaluation cases, install conflict handling, rollback
 and standalone exports. It runs a [Python contract example](examples/request_generation.py) for
 stale asynchronous responses. With `kotlinc` (1.5+) and `java` on PATH it also compiles and runs
-the [connection example](examples/connection/ConnectionStateMapper.kt) and its faulty counterpart
-in temporary directories. Otherwise local checks report a skip. The [release checklist](docs/releasing.md)
+the [connection mapper](examples/connection/ConnectionStateMapper.kt), the
+[proof review entry](examples/proofs/ProofEntry.kt) and their structurally faulty counterparts
+in temporary directories. It also verifies that [the borrowing desk checks](evals/loans/test/DeskTest.kt)
+distinguish the two wiring variants. Otherwise local checks report a skip. The [release checklist](docs/releasing.md)
 requires `sh scripts/check.sh --release`, which fails if either tool is unavailable. These
 fixtures do not exercise coroutine scheduling, Android, Compose rendering or a real product.
 

@@ -12,6 +12,9 @@ Read the [working agreement](../../workflows/delivery.md)
 and [focused guidance](../../guidelines/testing/evidence.md) relative to the real directory of this
 file. Resolve a symlinked skill directory first. If a reference is inaccessible, report the gap.
 
+For Android startup, navigation, entry bindings or lifecycle changes, consult
+[Android ownership](../../guidelines/android/runtime.md).
+
 ## Procedure
 
 1. Establish the comparison base and requested scope. Inspect tracked, staged and relevant new files
@@ -23,7 +26,8 @@ file. Resolve a symlinked skill directory first. If a reference is inaccessible,
    outcome. Check whether the tests would catch a wrong intermediate state.
 3. For changed Compose screens, check [state mapping and intents](../../guidelines/compose/state.md)
    even when tests pass. Trace one change through the contract, renderer, handler and test. Show
-   where decisions could diverge or ownership is hidden. A different file layout alone is fine.
+   where decisions could diverge or ownership is hidden. For a moved decision, check whether
+   the old caller still interprets the input. A different file layout alone is fine.
 4. Rank actionable findings by impact. Give file, line, triggering condition, consequence and
    smallest repair. Separate optional preferences. Review alone grants no edit authority.
 

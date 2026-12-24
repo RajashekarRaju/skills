@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Choose workflow owners and dependency lifetimes before wiring a feature. Clarify startup,
+  navigation, entry arguments and mapped actions. Check session isolation with shared and
+  copied inputs, delayed receipts and canceled prompts reopened on the same revision.
+  Require direct mapper tests and a rationale for local workflow state.
+  Add a compiler-checked proof review example,
+  paired ownership evaluations and Android guidance in standalone review and refactoring skills.
+
 - Check what confirms progress and restored edits, surface failures at the initiating screen
   and verify recovery across the full interaction. Add four paired synthetic evaluations.
 - Check existing behavior guarantees before changing supplied services or test doubles.

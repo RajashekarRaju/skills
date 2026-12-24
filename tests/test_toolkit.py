@@ -24,15 +24,19 @@ class SkillHeader(unittest.TestCase):
 
 
 class ReferenceExamples(unittest.TestCase):
-    def test_presentation_excerpts_match_kotlin(self):
-        page = (kit.ROOT / "guidelines/references/presentation.md").read_text()
+    def test_kotlin_excerpts_match_sources(self):
+        self.check_excerpts("presentation.md", "connection")
+        self.check_excerpts("entry.md", "proofs")
+
+    def check_excerpts(self, reference, fixture):
+        page = (kit.ROOT / "guidelines/references" / reference).read_text()
         blocks = re.findall(r"`((?:test/)?\w+\.kt)`\n\n```kotlin\n(.*?)```", page, re.S)
         self.assertTrue(blocks)
         self.assertEqual(len(blocks), page.count("```kotlin"))
         for path, code in blocks:
             with self.subTest(path=path):
                 self.assertTrue(code.strip())
-                self.assertIn(code, (kit.ROOT / "examples/connection" / path).read_text())
+                self.assertIn(code, (kit.ROOT / "examples" / fixture / path).read_text())
 
     def test_request_order_matches_python(self):
         page = (kit.ROOT / "guidelines/references/request-order.md").read_text()
@@ -121,6 +125,8 @@ class Sandbox(unittest.TestCase):
                         "implement-feature", "implement-figma-design", "refactor-code",
                         "investigate-bug", "review-changes", "verify-implementation"}
         ordering = {"kotlin-concurrency", "investigate-bug", "review-changes", "verify-implementation"}
+        android = {"implement-feature", "refactor-code", "review-changes",
+                   "compose-state-and-effects", "compose-ui-testing", "verify-implementation"}
         for name in self.names:
             dest = self.home / name
             kit.export(name, dest)
@@ -128,6 +134,8 @@ class Sandbox(unittest.TestCase):
             self.assertIn("references/guidelines/", (dest / "SKILL.md").read_text())
             self.assertNotIn("../", (dest / "SKILL.md").read_text())
             examples = dest / "references/guidelines/references"
+            self.assertEqual((examples.parent / "android/runtime.md").is_file(), name in android, name)
+            self.assertEqual((examples / "entry.md").is_file(), name in android, name)
             self.assertEqual((examples / "presentation.md").is_file(), name in presentation, name)
             self.assertEqual((examples / "request-order.md").is_file(), name in ordering, name)
             self.assertFalse(any(p.suffix in {".kt", ".py"} for p in dest.rglob("*")))

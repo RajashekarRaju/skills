@@ -1,8 +1,18 @@
 # Boundaries before layers
 
-For new features and structural changes, trace one real interaction in both directions. MUST
-identify who owns each mutable fact, who observes it and who ends the work. Simulation belongs in
-tests and previews. Production MUST expose unsupported capability honestly.
+Before wiring a feature or moving a responsibility, trace one real interaction in both directions.
+MUST identify who writes each mutable fact, who observes it and who ends the work. At each
+boundary, name the smallest input or action the receiver needs. Decide what survives leaving
+the screen, recreation and restart. Use this trace to choose owners before creating files.
+Simulation belongs in tests and previews. Production MUST expose unsupported capability honestly.
+
+For retained state, identify who creates it, how the same owner is recovered and what ends
+its lifetime. Use the host's session or entry boundary. Keep incoming values read-only.
+When each session handles a request independently, track the stable request ID in the
+receiving session. A flag on the request leaks across consumers and disappears on copying.
+A global cache keyed by a shared service conflates sessions. Weak references cannot define
+when a session ends. If the required lifetime is missing, explain what can replay or be lost
+and seek the smallest host change. Keep the unsupported guarantee explicit until agreed.
 
 ## When an operation can be refused or delayed
 
@@ -35,19 +45,28 @@ DEFAULT to grouping related contracts, mapping and UI by capability within a fea
 feature can stay flat. For several destinations, prefer `<feature>/<capability>` over global
 folders for unrelated states or mappers. Share components at their narrowest common owner.
 A ViewModel can span destinations when its lifetime does. A file layout alone never calls for
-another owner, scope or layer.
+another owner, scope or layer. Give a distinct responsibility a searchable name and a nearby
+file when burying it would obscure its policy, callers or tests. One consumer can justify that
+separation. Move only proven common behavior to a shared owner.
 
-Before finishing, pick a real interaction. Starting at its entry point, locate the state contract,
+Before finishing, retrace the interaction. Starting at its entry point, locate the state contract,
 mapping, rendering code, event handler and relevant test by name. Where a mapper has its own
 test, prefer `<Screen>StateMapperTest.kt` in the matching test package. Resolve unclear ownership
 within scope. Keep equally discoverable project conventions.
 
 ## Android baseline
 
-DEFAULT to constructor injection and assembly at the application boundary. Keep framework lookups
-out of business logic. A simple graph can use manual wiring. Koin is a candidate for new work, Hilt
-an alternative. Verify scope identities, substitutions and disposal in an isolated graph. Adopt
-existing compatible conventions. Changing the graph contract requires consultation.
+DEFAULT to constructor injection. Choose lifetimes before bindings. Identify the consumers that
+need one shared instance, the workflows that share an owner and the entries that need independent
+state. Bind multiple contracts to the same instance when they represent one authority.
+Let features declare their internal bindings where useful. Assemble the graph at the application
+boundary and resolve framework dependencies at platform or feature entry points. Keep lookup out
+of business logic and rendering. Supply per-entry values separately from long-lived dependencies.
+
+Keep compatible existing conventions. Simple graphs can use manual wiring. For new Android work
+that benefits from a framework, prefer Koin. Hilt is an alternative. Changing dependencies or the
+graph contract requires consultation. Verify identity, isolation, substitutions and cleanup in an
+isolated graph.
 
 PROJECT choices include supported platforms, SDKs, dependency versions and product capabilities.
 PREFER the smallest implementation that makes failure and ownership testable. Show a consumer, error

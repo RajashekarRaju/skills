@@ -19,7 +19,8 @@ depends on Android lifecycle, navigation, storage or platform interactions.
 
 1. Map each acceptance claim to an observable check and exact revision, variant or artifact. Inspect
    documented commands and prerequisites first.
-2. Run relevant safe checks. Capture exit status, test discovery and skipped cases. Distinguish
+2. For changes in ownership, check the real consumers and what happens when their lifetimes end.
+   Run relevant safe checks. Capture exit status, test discovery and skipped cases. Distinguish
    missing prerequisites, baseline failures and new failures.
 3. Resolve in-scope failures when implementation is authorized. For verification only, report
    failures without changing source. Repeat checks invalidated by later edits.

@@ -13,6 +13,10 @@ state need ownership. Consider a value class when two IDs can be swapped silentl
 Java access, validation, stored representation and migrations before changing existing signatures.
 Keep shared contracts platform independent. Add platform bindings only for real variation.
 
+Keep constants private to their owner. For constants used only by one ViewModel, including
+saved state keys, DEFAULT to its private companion. Keep shared keys with their contract.
+Preserve persisted values when moving declarations and follow equally clear project conventions.
+
 Prefer exhaustive mappings of closed outcomes. An unknown server value needs a deliberate fallback.
 Preserve unknown versus zero. Prefer smart casts and clear early returns, retaining cleanup
 guarantees. Use guard syntax only when supported by the configured language level. Treat bad
