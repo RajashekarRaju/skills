@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Check mapper placement during broad code reviews, including existing startup and navigation
+  owners. Add paired fixtures that isolate mapper discoverability from behavior.
+
 - Choose workflow owners and dependency lifetimes before wiring a feature. Clarify startup,
   navigation, entry arguments and mapped actions. Check session isolation with shared and
   copied inputs, delayed receipts and canceled prompts reopened on the same revision.

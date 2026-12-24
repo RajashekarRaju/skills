@@ -21,7 +21,8 @@ the inputs needed to recover it. A screen can keep a scroll controller locally w
 retains the position needed across visits.
 
 When several inputs determine related copy, status, visibility or enabled actions, or branches
-repeat a decision, DEFAULT to a named pure function in `<Screen>StateMapper.kt` beside the state.
+repeat a decision, use a named pure function, typically in `<Screen>StateMapper.kt`. Follow
+[mapper placement](../principles/architecture.md) for workflow decisions and shared callers.
 Map one coherent snapshot to a typed result. Reuse an authoritative outcome when available.
 Otherwise preserve the established precedence of overlapping inputs in one place. Cover closed
 outcomes exhaustively and distinguish absent, unknown and failed values where meaningful.

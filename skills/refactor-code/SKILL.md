@@ -25,6 +25,8 @@ navigation, entry bindings or lifecycle responsibilities.
    extraction, merge or deletion that addresses the problem.
 3. When separating presentation decisions, read dependencies in the owner and map the
    observed values in a pure function. This applies to plain Kotlin as well as Compose.
+   Follow [mapper placement](../../guidelines/principles/architecture.md). Move a shared or
+   workflow mapper out of the owner file even when the existing function is already pure.
    For mixed Compose responsibilities, use [state mapping and intents](../../guidelines/compose/state.md).
    Preserve precedence, resource arguments, event destinations and lifetimes. Moving repeated
    branches intact leaves the duplication. Leave a clear existing boundary alone.

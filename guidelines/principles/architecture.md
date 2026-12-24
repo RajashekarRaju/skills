@@ -49,6 +49,12 @@ another owner, scope or layer. Give a distinct responsibility a searchable name 
 file when burying it would obscure its policy, callers or tests. One consumer can justify that
 separation. Move only proven common behavior to a shared owner.
 
+MUST give a mapper its own named file when it combines inputs to resolve a workflow or when
+callers outside the owner use the decision. This applies to startup, navigation and screen
+presentation. Put it beside the relevant state or at the callers' narrowest common boundary.
+A flat package can contain separate files. The owner reads dependencies and applies effects.
+The mapper takes values. Small private formatting or rendering helpers can stay with their caller.
+
 Before finishing, retrace the interaction. Starting at its entry point, locate the state contract,
 mapping, rendering code, event handler and relevant test by name. Where a mapper has its own
 test, prefer `<Screen>StateMapperTest.kt` in the matching test package. Resolve unclear ownership

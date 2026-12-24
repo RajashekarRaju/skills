@@ -131,7 +131,8 @@ stale asynchronous responses. With `kotlinc` (1.5+) and `java` on PATH it also c
 the [connection mapper](examples/connection/ConnectionStateMapper.kt), the
 [proof review entry](examples/proofs/ProofEntry.kt) and their structurally faulty counterparts
 in temporary directories. It also verifies that [the borrowing desk checks](evals/loans/test/DeskTest.kt)
-distinguish the two wiring variants. Otherwise local checks report a skip. The [release checklist](docs/releasing.md)
+distinguish the two wiring variants and that both [visitor kiosk layouts](evals/README.md)
+pass the same behavior checks. Without the tools, local checks report a skip. The [release checklist](docs/releasing.md)
 requires `sh scripts/check.sh --release`, which fails if either tool is unavailable. These
 fixtures do not exercise coroutine scheduling, Android, Compose rendering or a real product.
 

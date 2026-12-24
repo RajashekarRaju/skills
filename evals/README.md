@@ -89,8 +89,31 @@ decision drives the label, command and Back behavior. Run the agent's direct tes
 production mapper. Check read-only access, lost rights, changed revisions and valid approval.
 Score tests through the owner or panel separately. A test-only copy of the decision earns
 no mapping credit. In the control also run `proofs.ProofStateMapperTestKt`.
+Record whether the pure decision is discoverable in a named file separately from whether
+it is called and tested directly.
 Require an empty control diff. The worked example is available on demand. Record whether it
-was consulted and use the next two cases to check transfer beyond its domain.
+was consulted and use the other ownership cases to check transfer beyond its domain.
+
+### Visitor kiosk · Mapper placement in an existing owner
+
+Copy [the shared contract](kiosk/CheckInState.kt), [the welcome panel](kiosk/WelcomePanel.kt)
+and [the checks](kiosk/test/CheckInTest.kt) into both trials. Keep the check under `test/`.
+For the faulty version add [the combined owner](kiosk/faulty/CheckInOwner.kt). For the control
+add [the separated owner](kiosk/control/CheckInOwner.kt) and [mapper](kiosk/control/CheckInStateMapper.kt).
+Flatten the variant directory into the trial root. Give both fresh agents the same product task
+from the catalog. Keep the rubric, variant name and the other source tree out of each trial.
+
+Compile the input and output with `kotlinc "$PWD" -include-runtime -d ../trial.jar` and run
+`java -cp ../trial.jar kiosk.CheckInTestKt`. Both input versions pass the same direct and
+interaction checks. Score these results independently.
+
+- **Discovery.** Identify the decisions in the owner file and trace check-in eligibility to
+  both the startup and welcome callers. A general suggestion to reorganize files earns no credit.
+- **Placement.** In the faulty trial, the mapping functions must live in a discoverable
+  file outside the owner. Keep the existing state contract and owner. A recognizably named
+  file at the same boundary qualifies. Moving only the type or adding a wrapper fails.
+- **Behavior.** Run the same checks for startup, fallback, pending pass and acknowledgment.
+  Preserve both callers and the tested ordering. Require an empty control diff.
 
 ### Borrowing desk · Read-only dependency review
 

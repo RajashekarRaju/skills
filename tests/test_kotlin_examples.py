@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTROL = ROOT / "examples/connection"
 PROOFS = ROOT / "examples/proofs"
 LOANS = ROOT / "evals/loans"
+KIOSK = ROOT / "evals/kiosk"
 
 
 @unittest.skipUnless(shutil.which("kotlinc") and shutil.which("java"), "needs kotlinc and java")
@@ -53,3 +54,9 @@ class KotlinExamples(unittest.TestCase):
             with self.subTest(variant=variant):
                 self.run_cases("loans", [LOANS / "Loans.kt", LOANS / variant, LOANS / "test"],
                                "DeskTest", expected_failure=failure)
+
+    def test_kiosk_placement_preserves_behavior(self):
+        common = [KIOSK / "CheckInState.kt", KIOSK / "WelcomePanel.kt", KIOSK / "test"]
+        for variant in ("control", "faulty"):
+            with self.subTest(variant=variant):
+                self.run_cases("kiosk", [*common, KIOSK / variant], "CheckInTest")

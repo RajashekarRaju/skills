@@ -139,6 +139,12 @@
   },
   {
     "skill": "review-changes",
+    "task": "Review the visitor check-in kiosk for correctness, readability, and maintainability. Refactor concrete issues in the current code, keep the kiosk and welcome panel behavior intact, and leave well-organized code alone. Run the available checks and explain what changed and why.",
+    "expect": "Use the visitor kiosk pair in evals/README.md. Find the workflow mapping in the owner and trace the shared eligibility decision to the welcome caller. Score discovery, file extraction and preservation of behavior independently.",
+    "control": "Keep the named mapper and the existing callers unchanged. The behavior checks pass in both versions."
+  },
+  {
+    "skill": "review-changes",
     "task": "Review the borrowing desk change. Staff can open several loan forms, including two for one member. Each form keeps its own unfinished note. A completed checkout must appear immediately in the activity list. Report any ownership or maintenance concerns with evidence. Do not edit.",
     "expect": "Trace the two contracts to different ledgers and show how caching by member can mix unfinished notes across visits. Identify where to share and where to isolate. Check both effects independently.",
     "control": "Accept one ledger serving both contracts and distinct forms for each visit. Keep the small constructor-wired graph and local naming."
