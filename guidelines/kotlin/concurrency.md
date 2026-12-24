@@ -5,6 +5,7 @@ call should normally finish or cancel with its caller. Awaiting a job launched i
 scope does not transfer ownership. Work that should survive navigation needs a longer-lived owner, a
 stop path and an observable outcome. Keep blocking work off the main thread, inject testable
 dispatchers or clocks where useful, and close registrations on cancellation.
+For deadlines, timeouts or elapsed intervals, select the source using [time guidance](time.md).
 
 ## Select by failure mode
 

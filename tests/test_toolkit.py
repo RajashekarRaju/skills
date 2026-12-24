@@ -27,6 +27,7 @@ class ReferenceExamples(unittest.TestCase):
     def test_kotlin_excerpts_match_sources(self):
         self.check_excerpts("presentation.md", "connection")
         self.check_excerpts("entry.md", "proofs")
+        self.check_excerpts("dispatch.md", "dispatch")
 
     def check_excerpts(self, reference, fixture):
         page = (kit.ROOT / "guidelines/references" / reference).read_text()
@@ -124,9 +125,13 @@ class Sandbox(unittest.TestCase):
         presentation = {"compose-state-and-effects", "compose-ui-testing", "kotlin-api-design",
                         "implement-feature", "implement-figma-design", "refactor-code",
                         "investigate-bug", "review-changes", "verify-implementation"}
-        ordering = {"kotlin-concurrency", "investigate-bug", "review-changes", "verify-implementation"}
+        ordering = {"implement-feature", "kotlin-concurrency", "investigate-bug", "review-changes",
+                    "verify-implementation"}
         android = {"implement-feature", "refactor-code", "review-changes",
                    "compose-state-and-effects", "compose-ui-testing", "verify-implementation"}
+        dispatch = {"compose-state-and-effects", "implement-feature", "implement-figma-design",
+                    "kotlin-api-design", "refactor-code", "review-changes"}
+        time = android | {"kotlin-concurrency"}
         for name in self.names:
             dest = self.home / name
             kit.export(name, dest)
@@ -135,6 +140,8 @@ class Sandbox(unittest.TestCase):
             self.assertNotIn("../", (dest / "SKILL.md").read_text())
             examples = dest / "references/guidelines/references"
             self.assertEqual((examples.parent / "android/runtime.md").is_file(), name in android, name)
+            self.assertEqual((examples.parent / "kotlin/time.md").is_file(), name in time, name)
+            self.assertEqual((examples / "dispatch.md").is_file(), name in dispatch, name)
             self.assertEqual((examples / "entry.md").is_file(), name in android, name)
             self.assertEqual((examples / "presentation.md").is_file(), name in presentation, name)
             self.assertEqual((examples / "request-order.md").is_file(), name in ordering, name)

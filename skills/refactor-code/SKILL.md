@@ -3,7 +3,7 @@ name: refactor-code
 description: "Use when simplifying existing code, reorganizing dependency wiring or navigation, moving responsibilities or removing duplication while preserving behavior. A request for review without edits is outside this skill."
 license: Apache-2.0
 metadata:
-  author: Raj
+    author: Raj
 ---
 
 # Refactor code
@@ -19,15 +19,17 @@ navigation, entry bindings or lifecycle responsibilities.
 ## Procedure
 
 1. Name the maintainability problem and identify callers, contracts, side effects, persistence and
-   concurrency order that must survive. Compare the current and intended owner of one real action
-   before moving code.
+   concurrency order that must survive. Search by capability name and compare the current and
+   intended owner of one real action before moving code. Check that callers share the same rules
+   before consolidating their implementations.
 2. Characterize current behavior with existing or focused tests. Choose the smallest coherent
    extraction, merge or deletion that addresses the problem.
 3. When separating presentation decisions, read dependencies in the owner and map the
    observed values in a pure function. This applies to plain Kotlin as well as Compose.
    Follow [mapper placement](../../guidelines/principles/architecture.md). Move a shared or
    workflow mapper out of the owner file even when the existing function is already pure.
-   For mixed Compose responsibilities, use [state mapping and intents](../../guidelines/compose/state.md).
+   For mixed Compose responsibilities,
+   use [state mapping and intents](../../guidelines/compose/state.md).
    Preserve precedence, resource arguments, event destinations and lifetimes. Moving repeated
    branches intact leaves the duplication. Leave a clear existing boundary alone.
 4. Apply one reversible step at a time. Preserve user edits. Pause for API changes, dependency

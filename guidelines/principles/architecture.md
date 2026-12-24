@@ -39,15 +39,38 @@ Keep reusable policy independent of SDK objects. Introduce a repository to own d
 an interface for a real boundary, a use case for shared or substantial policy and mapping for
 materially different models. Skip forwarding layers and speculative base classes.
 
+## Own and find a capability
+
+Before significant feature work or a move, search for the capability in the project's domain
+terms. Inspect the implementation, callers and tests. Reuse a suitable owner. When a responsibility
+has its own rules, lifecycle, failure handling or meaningful tests, give it a searchable name and
+a focused implementation wherever its lifetime belongs. One caller can justify that boundary.
+Keep simple one-off details local. Share proven common behavior at the narrowest common owner.
+
+Keep platform calls at adapters or entry points. Give callers a small contract that exposes
+what they need to invoke the capability and observe its outcome. Keep feature eligibility, content
+and presentation with the feature. Check the division using these examples.
+
+- **Permissions.** The platform boundary checks grants and requests access. The feature decides
+  when access is needed, what is optional and what recovery to show.
+- **Charts.** The renderer owns coordinates, axes and gaps. Each feature selects the series,
+  labels and accessible summary. Share drawing only when the rules match.
+- **Notifications.** A platform adapter handles channels, notification identity, posting,
+  cancellation and delivery of platform actions. The feature decides when to notify, what to
+  display and which actions are valid. Use an owner that survives the screen when the notification
+  must do so.
+
+Before finishing, start with the capability name and find its implementation, callers and tests.
+Follow one successful action and one relevant failure to the right caller. Explain surprising
+placement or intentional duplication that affects the change. An incidental similarity between
+callers is insufficient evidence that they share a policy.
+
 ## Find a presentation change
 
 DEFAULT to grouping related contracts, mapping and UI by capability within a feature. A small
 feature can stay flat. For several destinations, prefer `<feature>/<capability>` over global
-folders for unrelated states or mappers. Share components at their narrowest common owner.
-A ViewModel can span destinations when its lifetime does. A file layout alone never calls for
-another owner, scope or layer. Give a distinct responsibility a searchable name and a nearby
-file when burying it would obscure its policy, callers or tests. One consumer can justify that
-separation. Move only proven common behavior to a shared owner.
+folders for unrelated states or mappers. A ViewModel can span destinations when its lifetime
+does. A file layout alone never calls for another owner, scope or layer.
 
 MUST give a mapper its own named file when it combines inputs to resolve a workflow or when
 callers outside the owner use the decision. This applies to startup, navigation and screen

@@ -23,6 +23,22 @@ cleanup depends on a configuration change or another owner taking over. Keep per
 and launch helpers together by capability when they obscure the route. Sample platform facts
 at result callbacks and on return, even if the rendered state compares equal. Recomposition
 alone cannot tell you whether a permission or capability changed.
+Make required and optional access clear. Recheck the grant when performing the protected operation.
+
+## Time on Android
+
+Apply [Kotlin time guidance](../kotlin/time.md) to select the clock. For an interval that includes
+deep sleep, use an elapsed realtime source such as `SystemClock.elapsedRealtime()`. Use uptime when
+the interval should stop during deep sleep. Both are relative to the current boot.
+
+Keep timestamp and duration values until display. Format them using the relevant locale and zone.
+For a time of day that follows the device clock preference, Android's `DateFormat.getTimeFormat`
+uses the context's locale and the user's 12/24-hour preference. Apply the display zone required by
+the feature. When a display follows settings, recompute it after the relevant locale, zone or
+clock preference changes, including when the underlying data is unchanged.
+
+See [Android clocks](https://developer.android.com/reference/android/os/SystemClock) and
+[Android date and time formatting](https://developer.android.com/reference/android/text/format/DateFormat).
 
 ## Navigation and recovery
 
@@ -39,7 +55,8 @@ when a small app implements them in one file.
   current while the entry key stays fixed and withdraw it when the feature becomes inactive.
 
 For a concrete example of argument binding, mapped actions or Back interception, consult the
-[worked entry example](../references/entry.md) when needed. Test two entries with different arguments,
+[worked entry example](../references/entry.md) when needed. Test two entries with different
+arguments,
 updates under the same key, owner identity across recreation and cleanup after pop. Verify Back,
 deep links and process restoration separately. Evaluate Navigation 3 for new Compose work.
 Preserve a functioning existing stack.

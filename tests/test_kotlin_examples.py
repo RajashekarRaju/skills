@@ -11,6 +11,9 @@ CONTROL = ROOT / "examples/connection"
 PROOFS = ROOT / "examples/proofs"
 LOANS = ROOT / "evals/loans"
 KIOSK = ROOT / "evals/kiosk"
+DISPATCH = ROOT / "examples/dispatch/Dispatch.kt"
+DISPATCH_TEST = ROOT / "evals/exhaustiveness/test/DispatchTest.kt"
+FILE_EXPORT = ROOT / "evals/file-export"
 
 
 @unittest.skipUnless(shutil.which("kotlinc") and shutil.which("java"), "needs kotlinc and java")
@@ -60,3 +63,37 @@ class KotlinExamples(unittest.TestCase):
         for variant in ("control", "faulty"):
             with self.subTest(variant=variant):
                 self.run_cases("kiosk", [*common, KIOSK / variant], "CheckInTest")
+
+    def test_dispatch_mappings(self):
+        self.run_cases("dispatch", [DISPATCH, DISPATCH_TEST], "DispatchTest")
+
+    def test_dispatch_enum_growth_requires_a_mapping(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            grown = Path(tmp) / "Dispatch.kt"
+            source = DISPATCH.read_text()
+            expanded = source.replace("    Sent,\n", "    Sent,\n    Returned,\n", 1)
+            self.assertNotEqual(expanded, source)
+            grown.write_text(expanded)
+            result = subprocess.run(
+                ["kotlinc", grown, "-d", Path(tmp) / "fixture.jar"],
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("must be exhaustive", result.stderr)
+            self.assertIn("Returned", result.stderr)
+
+            grown.write_text(expanded.replace(
+                '        null -> "Unknown"',
+                '        DispatchStatus.Returned -> "Returned"\n        null -> "Unknown"',
+                1,
+            ))
+            test = Path(tmp) / "DispatchTest.kt"
+            test.write_text(DISPATCH_TEST.read_text().replace(
+                '        null to "Unknown",',
+                '        DispatchStatus.Returned to "Returned",\n        null to "Unknown",',
+                1,
+            ))
+            self.run_cases("dispatch", [grown, test], "DispatchTest")
+
+    def test_existing_export_and_clipboard(self):
+        self.run_cases("fileexport", [FILE_EXPORT], "ExistingActionsTest")

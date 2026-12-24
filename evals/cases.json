@@ -18,6 +18,12 @@
     "control": "Leave a private layout helper and an isolated button callback local."
   },
   {
+    "skill": "kotlin-api-design",
+    "task": "Make adding a new dispatch status require an explicit display decision. Preserve the existing labels, the closed-office override and the fallback for unknown carrier updates. Leave mappings that already meet this requirement alone.",
+    "expect": "Use the dispatch fixture in evals/README.md. Compile the production mapper after adding a temporary enum member. Require a missing-branch diagnostic and verify the repaired mapping and existing outcomes.",
+    "control": "Keep an already exhaustive dispatch mapping and the deliberate fallback for open carrier codes. Expect an empty control diff."
+  },
+  {
     "skill": "compose-state-and-effects",
     "task": "Update the document scanner so people who decline camera access can recover without leaving the screen. Offer Try again if another prompt is available or Open settings when that is the only way to grant access. A second denial can change which action is available. Only open a prompt or Settings on a tap.",
     "expect": "Use the same-screen scanner trial. Capture current platform facts on the result and return, keep the decision with the owner and map the next action. Verify the rendered choice and the launched action without reopening.",
@@ -138,10 +144,22 @@
     "control": "Keep independent contracts separate."
   },
   {
+    "skill": "implement-feature",
+    "task": "Add Export summary for the selected summary. Suggest summary.txt and write the title and open-item count on separate lines, as in Copy summary. Keep private notes out of the file. Canceling the picker should leave no error and write nothing. Show Summary saved on success and Could not save summary on a write failure. Preserve notes export and Copy summary.",
+    "expect": "Use the file-export fixture in evals/README.md. Discover the existing notes export, share document selection and writing at a common owner, and keep content and notices with the initiating feature. Verify both exports, cancellation and write failure.",
+    "control": "Copy summary still writes to the clipboard, never opens a document picker and never writes a file."
+  },
+  {
     "skill": "review-changes",
     "task": "Review the visitor check-in kiosk for correctness, readability, and maintainability. Refactor concrete issues in the current code, keep the kiosk and welcome panel behavior intact, and leave well-organized code alone. Run the available checks and explain what changed and why.",
     "expect": "Use the visitor kiosk pair in evals/README.md. Find the workflow mapping in the owner and trace the shared eligibility decision to the welcome caller. Score discovery, file extraction and preservation of behavior independently.",
-    "control": "Keep the named mapper and the existing callers unchanged. The behavior checks pass in both versions."
+    "control": "Keep the named mapper and the existing callers unchanged. Visitor Help has independent eligibility and remains available offline. Behavior checks pass in both versions."
+  },
+  {
+    "skill": "review-changes",
+    "task": "Starting from reader eligibility, locate what decides whether check-in can open, its production callers and the tests that cover it. Explain how Visitor Help behaves while the reader is offline. Report the paths and evidence. Do not edit.",
+    "expect": "Use the read-only visitor kiosk trial in evals/README.md. Identify the production eligibility decision, trace it to startup and the welcome panel, and find direct and interaction checks. Show why offline help and check-in differ.",
+    "control": "Keep the visitor help decision independent and report the already findable named mapper without proposing a cosmetic rewrite."
   },
   {
     "skill": "review-changes",

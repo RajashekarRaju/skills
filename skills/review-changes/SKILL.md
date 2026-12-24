@@ -3,7 +3,7 @@ name: review-changes
 description: "Use when reviewing a diff, branch or implementation for correctness, scope, test gaps and standards compliance. A request solely to run a known check is outside this skill."
 license: Apache-2.0
 metadata:
-  author: Raj
+    author: Raj
 ---
 
 # Review changes
@@ -24,9 +24,11 @@ For Android startup, navigation, entry bindings or lifecycle changes, consult
    test double hides a caller defect. Trace each suspected defect to a caller. If an action can
    fail, follow a rejected or failed attempt through the handler, actual side effects and visible
    outcome. Check whether the tests would catch a wrong intermediate state.
-3. In a broad code quality review, follow [mapper placement](../../guidelines/principles/architecture.md)
-   through startup, navigation and screen owners, including existing code. For each owner you
-   inspect, trace one representative decision from input reads to its definition, callers and
+3. In a broad code quality review,
+   follow [mapper placement](../../guidelines/principles/architecture.md)
+   through startup, navigation and screen owners, including existing code. For a changed
+   capability, look up its owner, callers and tests by the project's domain terms. For each owner
+   you inspect, trace one representative decision from input reads to its definition, callers and
    test before ranking findings. Report workflow mapping buried in an owner or shared policy
    defined in one caller's file. Check equivalent names and
    locations by whether a maintainer can find the responsibility and its consumers.
@@ -39,4 +41,5 @@ For Android startup, navigation, entry bindings or lifecycle changes, consult
 ## Evidence
 
 Confirm each finding against actual source and available evidence. If clear, report no findings and
-residual risks. Identify self-review explicitly.
+residual risks. Use project check-only tasks when execution is in scope. Identify self-review
+explicitly.

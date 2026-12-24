@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Guide exhaustive Kotlin mappings, clock selection, capability ownership and project check
+  discovery. Add dispatch and file export evals and extend the visitor kiosk ownership cases.
+
 - Check mapper placement during broad code reviews, including existing startup and navigation
   owners. Add paired fixtures that isolate mapper discoverability from behavior.
 

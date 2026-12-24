@@ -4,6 +4,7 @@ fun main() {
     for (status in ReaderStatus.values()) {
         val enabled = status == ReaderStatus.Available
         check(welcomePanel(status).checkInEnabled == enabled)
+        check(welcomePanel(status).visitorHelpEnabled == (enabled || status == ReaderStatus.Offline))
         for (pass in listOf(null, "X")) {
             val fresh = checkInState(status, mounted = false, pass)
             val restored = checkInState(status, mounted = true, pass)
@@ -35,5 +36,5 @@ fun main() {
     check(kiosk.state == CheckInState.Ready("Z"))
     kiosk.acknowledge("Z")
     check(kiosk.state == CheckInState.Ready(null))
-    println("Passed kiosk mapping, welcome availability and request delivery checks")
+    println("Passed kiosk mapping, independent welcome actions and request delivery checks")
 }

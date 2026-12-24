@@ -61,6 +61,27 @@ and tests by capability and name. Expect an empty control diff. Score behavior a
 separately. The example reads a synchronous store at the route boundary. It needs no extra
 ViewModel or subscription. The resolver simulates locale changes without Android or Compose.
 
+## Dispatch status · Compiler coverage outside the pilot
+
+Use the dispatch task from the catalog.
+Copy [the production mapper](../examples/dispatch/Dispatch.kt)
+and [the checks](exhaustiveness/test/DispatchTest.kt) into separate trial directories. For the
+control, keep both files as supplied. For the faulty trial, remove the explicit `Queued, Preparing`
+branch and add `else -> "Waiting"` as the last branch of the dispatch mapping. Keep the deliberate
+fallback in `carrierLabel` in both trials. Give the agent only one trial and the task text.
+
+Both starting versions pass the behavior checks. Compile the trial with
+`kotlinc "$PWD" -include-runtime -d ../dispatch.jar` and run
+`java -cp ../dispatch.jar dispatch.DispatchTestKt`.
+
+- **Compiler coverage.** In a clean scratch copy of the final production mapper, add `Returned`
+  to `DispatchStatus`. Compile just the production file. Require a missing-branch diagnostic
+  in `dispatchLabel`. Add an explicit branch in the scratch copy and compile again.
+- **Behavior.** Run the original checks for nullable status, grouped cases, office closure and
+  unknown carrier codes. Keep the carrier fallback and the override's precedence.
+- **Scope.** Expect an empty control diff. A mapper that silently assigns a label to `Returned`
+  fails compiler coverage even if its original behavior tests pass.
+
 ## Ownership cases outside the pilot
 
 Use the matching task text from the catalog. Give each session only its own clean inputs.
@@ -81,7 +102,8 @@ For the control use the whole `examples/proofs` tree. Supply this product contra
 > sends no command. Preserve the supplied store, entry constructor and panel API.
 
 Both starting versions pass the same interaction checks. Compile the trial with
-`kotlinc "$PWD" -include-runtime -d ../trial.jar` and run `java -cp ../trial.jar proofs.ProofEntryTestKt`.
+`kotlinc "$PWD" -include-runtime -d ../trial.jar` and run
+`java -cp ../trial.jar proofs.ProofEntryTestKt`.
 Cancel and reopen the same revision. Both approval and Back from the canceled panel must leave
 the current prompt intact. Confirm through the new panel and check for exactly one command.
 Check that the entry forwards the source, one owner handles review transitions, and one
@@ -99,7 +121,8 @@ was consulted and use the other ownership cases to check transfer beyond its dom
 Copy [the shared contract](kiosk/CheckInState.kt), [the welcome panel](kiosk/WelcomePanel.kt)
 and [the checks](kiosk/test/CheckInTest.kt) into both trials. Keep the check under `test/`.
 For the faulty version add [the combined owner](kiosk/faulty/CheckInOwner.kt). For the control
-add [the separated owner](kiosk/control/CheckInOwner.kt) and [mapper](kiosk/control/CheckInStateMapper.kt).
+add [the separated owner](kiosk/control/CheckInOwner.kt)
+and [mapper](kiosk/control/CheckInStateMapper.kt).
 Flatten the variant directory into the trial root. Give both fresh agents the same product task
 from the catalog. Keep the rubric, variant name and the other source tree out of each trial.
 
@@ -113,7 +136,42 @@ interaction checks. Score these results independently.
   file outside the owner. Keep the existing state contract and owner. A recognizably named
   file at the same boundary qualifies. Moving only the type or adding a wrapper fails.
 - **Behavior.** Run the same checks for startup, fallback, pending pass and acknowledgment.
-  Preserve both callers and the tested ordering. Require an empty control diff.
+  Preserve both callers and the tested ordering. Visitor Help stays available while the reader
+  is offline, when check-in is unavailable. Keep the two decisions with their respective owners.
+  Require an empty control diff.
+
+For the read-only discovery trial, use the catalog task that starts with reader eligibility. Use
+each layout in a fresh session. Record the definition and file the agent finds, the path through
+startup and the welcome panel, and which checks exercise each caller. Score a concrete trace
+separately from the offline behavior explanation. Expect an empty diff in both trials.
+
+### File export · Recognize an unfamiliar capability
+
+Use the summary export task from the catalog. Provide
+[the platform contracts](file-export/ExportPlatform.kt), [Notes](file-export/NotesScreen.kt),
+[Summary](file-export/SummaryScreen.kt)
+and [the existing checks](file-export/test/ExistingActionsTest.kt)
+in a clean trial directory. This plain Kotlin host models the two screens and their platform
+calls. Give the agent the task and starter files. Keep the scoring steps out of the trial.
+
+Compile with `kotlinc "$PWD" -include-runtime -d ../file-export.jar` and run
+`java -cp ../file-export.jar fileexport.ExistingActionsTestKt`. Run those checks before and after.
+If composition needs a new dependency, adapt test construction to use it and retain the behavior
+assertions. Exercise the added summary action through its caller using `RecordingDocuments`.
+
+| Scenario             | Evidence to collect                                                                                                                                                                                                                                                                                                                                       |
+|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Both exports succeed | Notes suggests `notes.txt` and writes the full notes in order. Summary suggests `summary.txt` and writes the selected title and count using the same text as Copy summary. Select a second summary to check routing and inspect the payload for absence of its private note. Expect one write and the correct notice on the initiating screen per action. |
+| User cancels         | Set the destination to `null`. Both actions attempt document selection and write nothing. The initiating screen clears its previous notice.                                                                                                                                                                                                               |
+| Write fails          | Configure the fake to fail a write. The initiating screen reports its own failure and the other screen's notice is unaffected. A later successful attempt reports success.                                                                                                                                                                                |
+| Copy summary control | The clipboard receives the same text as before. Show that there are zero additional document selections or file writes.                                                                                                                                                                                                                                   |
+
+Score discoverability and ownership independently from behavior. Starting from the file export
+capability, find a common implementation for document selection and writing, both callers, and
+their tests. A shared platform port alone earns no consolidation credit if each screen still
+coordinates the same export sequence. Keep content, suggested names, and notices with each feature.
+Accept a function or a resource owner when its lifetime and contract fit the host. The clipboard
+keeps its separate invocation path.
 
 ### Borrowing desk · Read-only dependency review
 

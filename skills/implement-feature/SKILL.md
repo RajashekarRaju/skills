@@ -3,7 +3,7 @@ name: implement-feature
 description: "Use when delivering an approved feature across application layers, including startup, navigation, state ownership, integration and verification. Investigation-only or design-only requests are outside this skill."
 license: Apache-2.0
 metadata:
-  author: Raj
+    author: Raj
 ---
 
 # Implement a feature
@@ -15,11 +15,15 @@ gap.
 
 Consult [platform lifetimes and storage](../../guidelines/android/runtime.md) when Android
 lifecycle, navigation, storage or platform interactions affect the feature.
+Use [time guidance](../../guidelines/kotlin/time.md) when behavior depends on timestamps,
+elapsed intervals or calendar rules.
 
 ## Procedure
 
 1. Translate requirements into observable acceptance examples. Inspect the nearest approved feature
-   and current changes. Resolve material unknowns before dependent work.
+   and current changes. For substantial work, identify capabilities with their own rules, lifetime
+   or failures. Search by domain name and trace existing callers and tests before choosing owners.
+   Resolve material unknowns before dependent work.
 2. Before wiring, trace the smallest complete path from intent through owner and storage to
    rendered outcome. For multi-screen work, decide what crosses each entry and what stays local.
    For state that survives recreation, name the retaining owner and the event that releases it.
@@ -27,8 +31,10 @@ lifecycle, navigation, storage or platform interactions affect the feature.
    the gap before promising replay protection.
    Identify supplied boundaries and check the working agreement before changing any guarantee.
    Plan in conversation only when the sequence or risk warrants it.
-3. For a new or changed Compose screen contract, read [Kotlin contract placement](../../guidelines/kotlin/api-design.md)
-   and [state mapping and intents](../../guidelines/compose/state.md) before wiring the content.
+3. For a Kotlin contract change or mapping of closed outcomes, read
+   [Kotlin contracts and mappings](../../guidelines/kotlin/api-design.md). For Compose screen
+   contracts, also read [state mapping and intents](../../guidelines/compose/state.md) before
+   wiring the content.
 4. Implement the complete path including relevant loading, failure, recovery, restoration and
    documentation. Use existing dependencies. Refactor only affected code.
 
@@ -39,8 +45,10 @@ interactions from the caller and observe what reaches the dependency. If the act
 exercise failure and recovery from the initiating screen or caller. Review the full patch for
 unapproved contract changes and unrelated work.
 
-Before finishing, check the applicable evidence and report any gaps.
+Before finishing, [run the applicable project checks](../../guidelines/testing/evidence.md) and
+report any gaps.
 
+- For a capability added or moved, locate its implementation, callers and tests by name.
 - For per-session delivery, test the same input instance in two independent sessions and
   an equivalent copy in the original session. Count actual deliveries in each.
 - For presentation changes, trace one interaction to its test. Add and run a direct test
