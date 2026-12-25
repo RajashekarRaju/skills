@@ -1,4 +1,5 @@
 """Compile each version independently against the same observable contract."""
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -8,13 +9,21 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTROL = ROOT / "examples/connection"
-PROOFS = ROOT / "examples/proofs"
-LOANS = ROOT / "evals/loans"
-KIOSK = ROOT / "evals/kiosk"
-DISPATCH = ROOT / "examples/dispatch/Dispatch.kt"
-DISPATCH_TEST = ROOT / "evals/exhaustiveness/test/DispatchTest.kt"
-FILE_EXPORT = ROOT / "evals/file-export"
-DEPOT = ROOT / "evals/depot"
+RESOLUTIONS = ROOT / "examples/resolutions"
+STATUS = ROOT / "examples/status/Status.kt"
+EXHAUSTIVENESS = ROOT / "evals/exhaustive-state-mapping"
+STATUS_TEST = EXHAUSTIVENESS / "test/StatusTest.kt"
+PLATFORM_REUSE = ROOT / "evals/platform-operation-reuse"
+CROSS_FEATURE_REVIEW = ROOT / "evals/cross-feature-review"
+
+
+class EvaluationCatalog(unittest.TestCase):
+    def test_fixture_names_match_the_suite(self):
+        suite = ROOT / "evals"
+        cases = json.loads((suite / "cases.json").read_text())
+        names = {case["fixture"] for case in cases if "fixture" in case}
+        directories = {p.name for p in suite.iterdir() if p.is_dir() and any(p.rglob("*.kt"))}
+        self.assertEqual(names, directories)
 
 
 @unittest.skipUnless(shutil.which("kotlinc") and shutil.which("java"), "needs kotlinc and java")
@@ -40,39 +49,56 @@ class KotlinExamples(unittest.TestCase):
             CONTROL / "Snapshot.kt",
             CONTROL / "Panel.kt",
             CONTROL / "test/ConnectionRouteTest.kt",
-            ROOT / "evals/connection",
+            ROOT / "evals/ui-state-mapping",
         ], "ConnectionRouteTest")
 
-    def test_proof_control(self):
-        self.run_cases("proofs", [PROOFS], "ProofStateMapperTest", "ProofEntryTest")
+    def test_resolution_control(self):
+        self.run_cases("resolutions", [RESOLUTIONS], "ResolutionStateMapperTest", "ResolutionEntryTest")
 
     def test_faulty_entry_preserves_behavior(self):
-        self.run_cases("proofs", [
-            PROOFS / "ProofContracts.kt",
-            PROOFS / "test/ProofEntryTest.kt",
-            ROOT / "evals/proofs",
-        ], "ProofEntryTest")
+        self.run_cases("resolutions", [
+            RESOLUTIONS / "ResolutionContracts.kt",
+            RESOLUTIONS / "test/ResolutionEntryTest.kt",
+            ROOT / "evals/workflow-ownership",
+        ], "ResolutionEntryTest")
 
-    def test_desk_identity(self):
+    def test_comment_feed_and_editor_scopes(self):
+        tracker = ROOT / "evals/dependency-scopes"
         for variant, failure in (("control", None), ("faulty", "independent=false visible=false")):
             with self.subTest(variant=variant):
-                self.run_cases("loans", [LOANS / "Loans.kt", LOANS / variant, LOANS / "test"],
-                               "DeskTest", expected_failure=failure)
+                self.run_cases("issues", [tracker / "Comments.kt", tracker / variant, tracker / "test"],
+                               "IssueTrackerTest", expected_failure=failure)
 
-    def test_kiosk_placement_preserves_behavior(self):
-        common = [KIOSK / "CheckInState.kt", KIOSK / "WelcomePanel.kt", KIOSK / "test"]
+    def test_startup_placement_preserves_behavior(self):
+        startup = ROOT / "evals/mapper-discoverability"
+        common = [startup / "BoardState.kt", startup / "HomePanel.kt", startup / "test"]
         for variant in ("control", "faulty"):
             with self.subTest(variant=variant):
-                self.run_cases("kiosk", [*common, KIOSK / variant], "CheckInTest")
+                self.run_cases("startup", [*common, startup / variant], "BoardTest")
 
-    def test_dispatch_mappings(self):
-        self.run_cases("dispatch", [DISPATCH, DISPATCH_TEST], "DispatchTest")
+    def test_status_mappings(self):
+        self.run_cases("status", [STATUS, STATUS_TEST], "StatusTest")
 
-    def test_dispatch_enum_growth_requires_a_mapping(self):
+    def test_status_assignment_silently_excludes_a_new_status(self):
         with tempfile.TemporaryDirectory() as tmp:
-            grown = Path(tmp) / "Dispatch.kt"
-            source = DISPATCH.read_text()
-            expanded = source.replace("    Sent,\n", "    Sent,\n    Returned,\n", 1)
+            project = shutil.copytree(EXHAUSTIVENESS / "assignment", Path(tmp) / "project")
+            mapper = project / "Status.kt"
+            shutil.copyfile(STATUS, mapper)
+            shutil.copyfile(STATUS_TEST, project / "test/StatusTest.kt")
+            self.run_cases("status", [project], "StatusTest", "AssignmentTest")
+            # The display decision has been made. Will the compiler still ask about assignment?
+            source = mapper.read_text().replace("    Closed,", "    Closed,\n    Blocked,", 1)
+            mapper.write_text(source.replace(
+                '        null -> "Unknown"',
+                '        IssueStatus.Blocked -> "Blocked"\n        null -> "Unknown"', 1,
+            ))
+            self.run_cases("status", [project, EXHAUSTIVENESS / "Growth.kt"], "StatusTest", "AssignmentTest", "Growth")
+
+    def test_status_enum_growth_requires_a_mapping(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            grown = Path(tmp) / "Status.kt"
+            source = STATUS.read_text()
+            expanded = source.replace("    Closed,\n", "    Closed,\n    Reopened,\n", 1)
             self.assertNotEqual(expanded, source)
             grown.write_text(expanded)
             result = subprocess.run(
@@ -81,33 +107,33 @@ class KotlinExamples(unittest.TestCase):
             )
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("must be exhaustive", result.stderr)
-            self.assertIn("Returned", result.stderr)
+            self.assertIn("Reopened", result.stderr)
 
             grown.write_text(expanded.replace(
                 '        null -> "Unknown"',
-                '        DispatchStatus.Returned -> "Returned"\n        null -> "Unknown"',
+                '        IssueStatus.Reopened -> "Reopened"\n        null -> "Unknown"',
                 1,
             ))
-            test = Path(tmp) / "DispatchTest.kt"
-            test.write_text(DISPATCH_TEST.read_text().replace(
+            test = Path(tmp) / "StatusTest.kt"
+            test.write_text(STATUS_TEST.read_text().replace(
                 '        null to "Unknown",',
-                '        DispatchStatus.Returned to "Returned",\n        null to "Unknown",',
+                '        IssueStatus.Reopened to "Reopened",\n        null to "Unknown",',
                 1,
             ))
-            self.run_cases("dispatch", [grown, test], "DispatchTest")
+            self.run_cases("status", [grown, test], "StatusTest")
 
     def test_existing_export_and_clipboard(self):
-        self.run_cases("fileexport", [FILE_EXPORT], "ExistingActionsTest")
+        self.run_cases("fileexport", [PLATFORM_REUSE], "ExistingActionsTest")
 
-    def test_depot_trial_in_isolation(self):
-        self.run_cases("depot", [DEPOT / "project"], "DeskTest")
+    def test_bulk_trial_in_isolation(self):
+        self.run_cases("bulk", [CROSS_FEATURE_REVIEW / "project"], "BulkTest")
 
-    def test_depot_review_evidence(self):
+    def test_bulk_review_evidence(self):
         with tempfile.TemporaryDirectory() as tmp:
-            src = shutil.copytree(DEPOT / "project/src", Path(tmp) / "src")
-            returns = src / "returns/Returns.kt"
-            source = returns.read_text()
-            expanded = source.replace("    Returned,\n", "    Returned,\n    Damaged,\n", 1)
+            src = shutil.copytree(CROSS_FEATURE_REVIEW / "project/src", Path(tmp) / "src")
+            retry = src / "retry/Retry.kt"
+            source = retry.read_text()
+            expanded = source.replace("    Done,\n", "    Done,\n    Canceled,\n", 1)
             self.assertNotEqual(expanded, source)
-            returns.write_text(expanded)
-            self.run_cases("depot", [src, DEPOT / "Probe.kt"], "Probe")
+            retry.write_text(expanded)
+            self.run_cases("bulk", [src, CROSS_FEATURE_REVIEW / "Probe.kt"], "Probe")

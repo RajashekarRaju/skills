@@ -2,12 +2,25 @@
 
 ## Unreleased
 
+- Organize the ten Kotlin evaluation directories by engineering purpose. Link each workflow
+  from the [suite index](evals/README.md) and its catalog cases. Assemble the same
+  sources as a runnable issue tracker and exercise one issue across all ten workflows.
+  The board review case IDs are now `board` and `board-sync`. Rebaseline agent scores
+  against the new tasks before comparing skill revisions.
+
+- Discover significant operations before choosing owners. Check what callers still implement
+  and which dependencies they can bypass. Add implementation, follow-up change, refactoring,
+  isolation and blind review trials with compiler-backed controls. Test shared and local
+  build coverage rules through fresh-agent handoffs. Compare review findings when a new provider
+  turns an implicit ordering assumption into a visible failure. Test whether reviewers
+  find the same eligibility rule in a helper and an inline condition.
+
 - Review existing codebases for correctness and maintainability in separate passes. Compare
   capabilities across features, select guidance from source evidence and report coverage.
-  Add a blind parcel desk review with compiler-checked scenarios and controls.
+  Add a blind bulk export review with compiler-checked scenarios and controls.
 
 - Guide exhaustive Kotlin mappings, clock selection, capability ownership and project check
-  discovery. Add dispatch and file export evals and extend the visitor kiosk ownership cases.
+  discovery. Add issue status and file export evals and extend the board startup ownership cases.
 
 - Check mapper placement during broad code reviews, including existing startup and navigation
   owners. Add paired fixtures that isolate mapper discoverability from behavior.
@@ -16,7 +29,7 @@
   navigation, entry arguments and mapped actions. Check session isolation with shared and
   copied inputs, delayed receipts and canceled prompts reopened on the same revision.
   Require direct mapper tests and a rationale for local workflow state.
-  Add a compiler-checked proof review example,
+  Add a compiler-checked resolution review example,
   paired ownership evaluations and Android guidance in standalone review and refactoring skills.
 
 - Check what confirms progress and restored edits, surface failures at the initiating screen

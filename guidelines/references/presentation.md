@@ -8,7 +8,7 @@ belong to this example. It uses a synchronous store and a simulated UI.
 
 A snapshot can report several flags at once. With both unsupported and failed set, the first
 branch selects both resources and leaves Retry disabled even if the store permits retries.
-Only two bodies need the device name. An unknown permission cannot enable Retry.
+Only two bodies need the workspace name. An unknown permission cannot enable Retry.
 
 `ConnectionState.kt`
 
@@ -16,7 +16,7 @@ Only two bodies need the device name. An unknown permission cannot enable Retry.
 internal data class ConnectionState(
     val title: Key,
     val body: Key,
-    val deviceArg: String? = null,
+    val workspaceArg: String? = null,
     val canRetry: Boolean = false,
 )
 ```
@@ -28,8 +28,8 @@ internal fun Snapshot.toConnectionState(): ConnectionState = when {
     unsupported -> ConnectionState(Unavailable, UnsupportedReason)
     failed -> ConnectionState(Failed, FailureReason, canRetry = retryAllowed == true)
     waiting -> ConnectionState(Waiting, WaitingHint)
-    reconnecting -> ConnectionState(Reconnecting, ReconnectingTo, device)
-    else -> ConnectionState(Connecting, ConnectingTo, device)
+    reconnecting -> ConnectionState(Reconnecting, ReconnectingTo, workspace)
+    else -> ConnectionState(Connecting, ConnectingTo, workspace)
 }
 ```
 
@@ -77,7 +77,7 @@ internal fun connectionScreen(
     onEvent: (ConnectionEvent) -> Unit,
 ) = Panel(
     title = resolve(state.title, null),
-    body = resolve(state.body, state.deviceArg),
+    body = resolve(state.body, state.workspaceArg),
     retryEnabled = state.canRetry,
     onRetry = { onEvent(ConnectionEvent.Retry) },
     onBack = { onEvent(ConnectionEvent.Back) },
@@ -87,7 +87,7 @@ internal fun connectionScreen(
 ## What would catch a regression?
 
 The mapper test exercises all 16 flag combinations with allowed, denied and unknown permission.
-Changing the device name should affect only the two formatted bodies.
+Changing the workspace name should affect only the two formatted bodies.
 
 `test/ConnectionStateMapperTest.kt`
 
@@ -97,8 +97,8 @@ fun main() {
         val expected = ConnectionState(title, body, arg, enabled)
         val actual = input.toConnectionState()
         check(actual == expected) { "$input mapped to $actual instead of $expected" }
-        val renamed = input.copy(device = "Kitchen")
-        check(renamed.toConnectionState() == expected.copy(deviceArg = arg?.let { renamed.device })) {
+        val renamed = input.copy(workspace = "Backend")
+        check(renamed.toConnectionState() == expected.copy(workspaceArg = arg?.let { renamed.workspace })) {
             renamed
         }
     }

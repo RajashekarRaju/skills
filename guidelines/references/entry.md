@@ -1,7 +1,7 @@
-# Worked example · Who owns a proof review?
+# Worked example · Who owns a resolution review?
 
-A designer can approve a proof from the inbox. The portfolio opens the same proof for reading.
-Back dismisses an open confirmation before leaving. These excerpts from `examples/proofs` use
+A maintainer can approve a resolution from the inbox. The archive opens the same resolution for reading.
+Back dismisses an open confirmation before leaving. These excerpts from `examples/resolutions` use
 synchronous Kotlin and a simulated panel. Adapt names and wiring to the project.
 
 ## What crosses the entry?
@@ -11,15 +11,15 @@ from the composition root. Each new entry owns its own review. The host supplies
 action. Binding the two fields directly would preserve the same meaning. Deciding that an inbox
 visit permits editing here would move feature policy into navigation.
 
-`ProofEntry.kt`
+`ResolutionEntry.kt`
 
 ```kotlin
-internal class ProofEntry(key: ProofKey, proofs: Proofs, private val leave: () -> Unit) {
-    private val owner = ProofOwner(key, proofs)
+internal class ResolutionEntry(key: ResolutionKey, resolutions: Resolutions, private val leave: () -> Unit) {
+    private val owner = ResolutionOwner(key, resolutions)
 
-    fun render(): ProofPanel {
+    fun render(): ResolutionPanel {
         val state = owner.state
-        return ProofPanel(
+        return ResolutionPanel(
             primaryLabel = state.primary?.label,
             confirming = state.confirming,
             tapPrimary = { state.primary?.let(owner::select) },
@@ -34,34 +34,34 @@ internal class ProofEntry(key: ProofKey, proofs: Proofs, private val leave: () -
 One typed action identifies both the resource key and the revision the user saw. The renderer
 and Back handler use the same confirmation decision. Resolve the key in the current UI locale.
 
-`ProofState.kt`
+`ResolutionState.kt`
 
 ```kotlin
-internal sealed class ProofAction(val label: Label) {
-    data class Review(val revision: Int) : ProofAction(Label.Review)
+internal sealed class ResolutionAction(val label: Label) {
+    data class Review(val revision: Int) : ResolutionAction(Label.Review)
 
     // Each prompt has its own identity, even when the same revision is reopened.
-    class Approve(val revision: Int) : ProofAction(Label.Approve)
+    class Approve(val revision: Int) : ResolutionAction(Label.Approve)
 }
 
-internal data class ProofState(val primary: ProofAction?) {
-    val confirming: Boolean get() = primary is ProofAction.Approve
+internal data class ResolutionState(val primary: ResolutionAction?) {
+    val confirming: Boolean get() = primary is ResolutionAction.Approve
 }
 ```
 
-`ProofStateMapper.kt`
+`ResolutionStateMapper.kt`
 
 ```kotlin
-internal fun proofState(source: Source, proof: Proof, confirmation: ProofAction.Approve?): ProofState {
+internal fun resolutionState(source: Source, resolution: Resolution, confirmation: ResolutionAction.Approve?): ResolutionState {
     val action = when (source) {
-        Source.Portfolio -> null
+        Source.Archive -> null
         Source.Inbox -> when {
-            !proof.canApprove -> null
-            confirmation?.revision == proof.revision -> confirmation
-            else -> ProofAction.Review(proof.revision)
+            !resolution.canApprove -> null
+            confirmation?.revision == resolution.revision -> confirmation
+            else -> ResolutionAction.Review(resolution.revision)
         }
     }
-    return ProofState(action)
+    return ResolutionState(action)
 }
 ```
 
@@ -73,33 +73,33 @@ approve or dismiss the new one. This identity works in memory. Across serializat
 explicit attempt ID if callbacks can survive. The owner rechecks the revision and rights,
 and the store checks both again when committing to protect against concurrent changes.
 
-`ProofOwner.kt`
+`ResolutionOwner.kt`
 
 ```kotlin
-internal class ProofOwner(private val key: ProofKey, private val proofs: Proofs) {
-    private var confirmation: ProofAction.Approve? = null
+internal class ResolutionOwner(private val key: ResolutionKey, private val resolutions: Resolutions) {
+    private var confirmation: ResolutionAction.Approve? = null
 
-    val state: ProofState
-        get() = proofState(key.source, proofs.read(key.id), confirmation)
+    val state: ResolutionState
+        get() = resolutionState(key.source, resolutions.read(key.id), confirmation)
 
-    fun cancelReview(displayed: ProofState) {
+    fun cancelReview(displayed: ResolutionState) {
         if (displayed.primary === confirmation) confirmation = null
     }
 
-    fun select(action: ProofAction) {
+    fun select(action: ResolutionAction) {
         if (state.primary != action) return
         when (action) {
-            is ProofAction.Review -> confirmation = ProofAction.Approve(action.revision)
-            is ProofAction.Approve -> {
+            is ResolutionAction.Review -> confirmation = ResolutionAction.Approve(action.revision)
+            is ResolutionAction.Approve -> {
                 confirmation = null
-                proofs.approve(key.id, action.revision)
+                resolutions.approve(key.id, action.revision)
             }
         }
     }
 }
 ```
 
-The entry tests open the same proof twice. Starting a review in one entry leaves the other
+The entry tests open the same resolution twice. Starting a review in one entry leaves the other
 independent. Approving a revision updates both on their next render. A separate mapper test
 covers read-only visits, permission changes and stale revisions. These checks model entry
 identity in memory. Android recreation and process restoration require their own host checks.

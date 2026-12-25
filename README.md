@@ -129,13 +129,18 @@ links, required reference cycles, coverage of evaluation cases, install conflict
 and standalone exports. It runs a [Python contract example](examples/request_generation.py) for
 stale asynchronous responses. With `kotlinc` (1.5+) and `java` on PATH it also compiles and runs
 the [connection mapper](examples/connection/ConnectionStateMapper.kt), the
-[proof review entry](examples/proofs/ProofEntry.kt) and their structurally faulty counterparts
-in temporary directories. It also verifies that [the borrowing desk checks](evals/loans/test/DeskTest.kt)
-distinguish the two wiring variants and that both [visitor kiosk layouts](evals/README.md)
-pass the same behavior checks. The suite checks that [dispatch enum growth](evals/README.md)
-requires a new mapping branch and runs the starting [file export fixture](evals/README.md).
-It verifies the inputs and controls for the [blind codebase review](evals/depot/README.md).
-Agent discovery and report quality are scored separately in fresh sessions.
+[resolution review entry](examples/resolutions/ResolutionEntry.kt) and their structurally faulty counterparts
+in temporary directories.
+
+The [engineering evaluation suite](evals/README.md) organizes ten Kotlin scenarios by the
+engineering decision under test. They form a single Kotlin issue tracker with a
+[workflow test](evals/TrackerFlow.kt). Start with the index to find an example of [dependency scopes](evals/dependency-scopes/test/IssueTrackerTest.kt),
+[exhaustive state mapping](evals/exhaustive-state-mapping/assignment/README.md) or
+[cross-feature review](evals/cross-feature-review/README.md).
+The [implementation and review trials](evals/capabilities.md) include passing one agent's
+code to another for a follow-up change. Local checks verify the supplied projects and
+controls. Agent discovery and report quality are scored separately in fresh sessions.
+
 Without the tools, local checks report a skip. The [release checklist](docs/releasing.md)
 requires `sh scripts/check.sh --release`, which fails if either tool is unavailable. These
 fixtures do not exercise coroutine scheduling, Android, Compose rendering or a real product.

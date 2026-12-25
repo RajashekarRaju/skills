@@ -11,6 +11,11 @@ Link optional worked examples from the relevant decision in a guideline. Keep ex
 `guidelines/references/` synchronized with tested sources. Add compiler-backed tests for new
 Kotlin fixtures and check which standalone exports receive each example.
 
+Name each Kotlin evaluation directory under `evals/` for the engineering decision it tests.
+Add it to the [suite index](evals/README.md) and use its directory name as the `fixture`
+in each matching [catalog case](evals/cases.json). Connect new tracker workflows to [the project check](evals/TrackerFlow.kt).
+Keep product behavior in the sample project and any hints about the expected solution in evaluator-only material.
+
 Runtime Markdown links use simple relative file paths with no spaces, fragments or reference
 definitions. Keep required links acyclic. Name related optional skills in plain code. Use external
 URLs for further reading only. The exporter currently supports Markdown-only skills. Update it and

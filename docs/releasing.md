@@ -16,8 +16,9 @@ as the Git tag. Follow the [operating decisions](decisions/0001-toolkit.md) and
    prerequisites, link preview and apply steps, rollback, and standalone export guidance.
 4. Run `sh scripts/check.sh --release` with Kotlin/JVM and Java on PATH. Record compiler and
    runtime versions, mapper results for both controls and shared behavior results for each
-   control and faulty counterpart. Confirm the loan checks accept the working graph and catch
-   both wiring errors in the faulty one. Missing tools, skipped Kotlin checks or failures block release.
+   control and faulty counterpart. Confirm the [issue tracker checks](../evals/dependency-scopes/test/IssueTrackerTest.kt)
+   accept independent drafts with a shared feed and catch both wiring errors in the faulty
+   version. Missing tools, skipped Kotlin checks or failures block release.
    When the Codex CLI is available, run `python3 -B scripts/discovery.py`. Use isolated homes for
    any installation checks. Record results and any skipped verification.
 5. Review the complete release diff, including new files, and run `git diff --check`. Confirm that

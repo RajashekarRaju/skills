@@ -33,7 +33,7 @@ conditions. Use an intentional fallback for open inputs such as unknown server s
 Keep overriding conditions and their precedence visible. Evaluate an independent override before
 the closed mapping when that preserves the contract. Test each outcome and meaningful overlaps,
 including when an override wins and when it stops applying. Compile affected callers after adding
-a case. The [worked dispatch example](../references/dispatch.md) shows a closed mapping, an
+a case. The [worked issue status example](../references/issue-status.md) shows a closed mapping, an
 independent override and a separate open input.
 
 ## Screen contracts

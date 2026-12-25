@@ -19,9 +19,9 @@ navigation, entry bindings or lifecycle responsibilities.
 ## Procedure
 
 1. Name the maintainability problem and identify callers, contracts, side effects, persistence and
-   concurrency order that must survive. Search by capability name and compare the current and
-   intended owner of one real action before moving code. Check that callers share the same rules
-   before consolidating their implementations.
+   concurrency order that must survive. Apply the capability search in the architecture guidance.
+   Compare the current and intended owner of one real action. Establish which rules move together
+   and which remain with individual callers before consolidating implementations.
 2. Characterize current behavior with existing or focused tests. Choose the smallest coherent
    extraction, merge or deletion that addresses the problem.
 3. When separating presentation decisions, read dependencies in the owner and map the

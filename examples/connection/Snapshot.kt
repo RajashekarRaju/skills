@@ -1,7 +1,7 @@
 package connection
 
 internal data class Snapshot(
-    val device: String,
+    val workspace: String,
     val unsupported: Boolean,
     val failed: Boolean,
     val waiting: Boolean,

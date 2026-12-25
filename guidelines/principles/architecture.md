@@ -41,21 +41,27 @@ materially different models. Skip forwarding layers and speculative base classes
 
 ## Own and find a capability
 
-When implementing, moving or reviewing a capability, search in the project's domain terms.
-Include existing code. Search again by related actions, shared input types, underlying API calls
-or operations such as drawing, converting or persisting. Different features may name the same
-responsibility differently. Follow matches across packages and modules to callers and tests.
+Start with the work a feature performs. Look for operations with their own rules, dependencies,
+lifetime, failures or reasons to change, even inside a well-organized caller. One consumer can
+justify a focused implementation. Keep simple one-off details local.
+
+For each substantial operation, search by domain terms and again by related actions, shared
+input types or underlying APIs. Follow matches across packages and modules to callers and tests.
+Different names can hide the same responsibility. Trace what existing helpers cover and what
+their callers still implement or bypass.
 
 Compare what each path promises for the same input, including units, ordering, lifetime and
-failure handling. Ask which implementations would need the same edit if a rule changed. Trace
-existing helpers through their consumers to see what they already cover and what callers still
-repeat. For example, two importers may need the same record decoding while their validation
-rules differ. Share the decoder if the format evolves together. Keep distinct policies separate.
+failure handling. Pick a plausible change to one rule. How many independent implementations
+would need editing? Give a shared guarantee one authoritative implementation at the narrowest
+common owner. For example, two importers may need the same record decoder when the format
+changes. Keep their independent validation rules with each importer.
 
-Reuse a suitable owner. When a responsibility has its own rules, lifecycle, failure handling or
-meaningful tests, give it a searchable name and a focused implementation wherever its lifetime
-belongs. One caller can justify that boundary.
-Keep simple one-off details local. Share proven common behavior at the narrowest common owner.
+Reuse or extend a suitable owner. Give new responsibilities searchable names where their
+lifetimes belong. Check the boundary from a caller. Which types, APIs or dependencies should
+the caller be able to use? Which details can visibility or dependency direction hide? Use
+the smallest approved boundary that protects the contract. A separate file alone cannot
+prevent direct access. If callers can bypass the owner, name the access path and the
+smallest restriction that would protect the rule.
 
 Keep platform calls at adapters or entry points. Give callers a small contract that exposes
 what they need to invoke the capability and observe its outcome. Keep feature eligibility, content

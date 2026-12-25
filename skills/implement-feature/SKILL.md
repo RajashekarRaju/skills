@@ -21,8 +21,10 @@ elapsed intervals or calendar rules.
 ## Procedure
 
 1. Translate requirements into observable acceptance examples. Inspect the nearest approved feature
-   and current changes. For substantial work, identify capabilities with their own rules, lifetime
-   or failures. Search by domain name and trace existing callers and tests before choosing owners.
+   and current changes. For substantial work, apply the capability search in the architecture
+   guidance before choosing files or dependencies. For new behavior, establish the contract
+   before wiring the first caller. For extensions, identify what the existing owner lacks
+   and whether callers already supply that behavior.
    Resolve material unknowns before dependent work.
 2. Before wiring, trace the smallest complete path from intent through owner and storage to
    rendered outcome. For multi-screen work, decide what crosses each entry and what stays local.
@@ -48,7 +50,8 @@ unapproved contract changes and unrelated work.
 Before finishing, [run the applicable project checks](../../guidelines/testing/evidence.md) and
 report any gaps.
 
-- For a capability added or moved, locate its implementation, callers and tests by name.
+- For a capability added, extended or moved, locate its implementation, callers and tests by
+  name. Check that affected callers use the contract and leave its shared decisions to the owner.
 - For per-session delivery, test the same input instance in two independent sessions and
   an equivalent copy in the original session. Count actual deliveries in each.
 - For presentation changes, trace one interaction to its test. Add and run a direct test

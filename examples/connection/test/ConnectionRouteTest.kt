@@ -4,23 +4,23 @@ import connection.Key.*
 
 // Group every four-bit combination by the outcome it must display.
 internal fun forEachCase(assertCase: (Snapshot, Key, Key, String?, Boolean) -> Unit) {
-    fun cases(masks: IntRange, title: Key, body: Key, deviceArg: String? = null) {
+    fun cases(masks: IntRange, title: Key, body: Key, workspaceArg: String? = null) {
         for (mask in masks) {
             for (allowed in listOf(true, false, null)) {
                 val input = Snapshot(
-                    device = "Studio",
+                    workspace = "Mobile",
                     unsupported = mask and 8 != 0,
                     failed = mask and 4 != 0,
                     waiting = mask and 2 != 0,
                     reconnecting = mask and 1 != 0,
                     retryAllowed = allowed,
                 )
-                assertCase(input, title, body, deviceArg, title == Failed && allowed == true)
+                assertCase(input, title, body, workspaceArg, title == Failed && allowed == true)
             }
         }
     }
-    cases(0..0, Connecting, ConnectingTo, "Studio")
-    cases(1..1, Reconnecting, ReconnectingTo, "Studio")
+    cases(0..0, Connecting, ConnectingTo, "Mobile")
+    cases(1..1, Reconnecting, ReconnectingTo, "Mobile")
     cases(2..3, Waiting, WaitingHint)
     cases(4..7, Failed, FailureReason)
     cases(8..15, Unavailable, UnsupportedReason)

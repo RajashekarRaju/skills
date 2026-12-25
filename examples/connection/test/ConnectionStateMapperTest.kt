@@ -5,8 +5,8 @@ fun main() {
         val expected = ConnectionState(title, body, arg, enabled)
         val actual = input.toConnectionState()
         check(actual == expected) { "$input mapped to $actual instead of $expected" }
-        val renamed = input.copy(device = "Kitchen")
-        check(renamed.toConnectionState() == expected.copy(deviceArg = arg?.let { renamed.device })) {
+        val renamed = input.copy(workspace = "Backend")
+        check(renamed.toConnectionState() == expected.copy(workspaceArg = arg?.let { renamed.workspace })) {
             renamed
         }
     }

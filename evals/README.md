@@ -1,25 +1,75 @@
-# Advisory evaluations
+# Issue tracker · Engineering evaluations
 
-Use [the case catalog](cases.json) for broader coverage. Run the pilot on public synthetic inputs.
+The team uses the Mobile workspace to triage, discuss and resolve issues. Follow
+[APP-42, Fix icon](TrackerFlow.kt), from an offline launch to a posted coverage result,
+an approved resolution and a project summary. The same Kotlin sources support ten
+isolated evaluations and one runnable project.
+
+## Run the whole project
+
+From the toolkit root with Python 3.9+, Kotlin/JVM and Java on PATH, run the following.
+
+```sh
+work=$(mktemp -d)
+python3 -B evals/capabilities.py prepare tracker "$work/project"
+(cd "$work/project" && sh check.sh)
+```
+
+Open the generated project or read the [project guide](tracker.md) to inspect the app and
+its catalog, updates and build history libraries. [The build script](tracker-check.sh)
+compiles each library separately, runs the feature tests and checks the complete workflow.
+This is a JVM test application with simulated UI and services. The review exercises
+deliberately retain defects outside the tested happy path.
+
+## Choose an engineering question
+
+| Directory | Tracker workflow | What should the agent recognize? |
+|---|---|---|
+| `ui-state-mapping` | [Connect to a workspace](ui-state-mapping/ConnectionScreen.kt) | Do the message and Retry action come from one snapshot? |
+| `mapper-discoverability` | [Open the issue board](mapper-discoverability/BoardState.kt) | Can someone find the readiness rule used by startup and Home? |
+| `shared-rule-evolution` | [Rank the inbox and widget](shared-rule-evolution/project/README.md) | Does one ordering change reach both views while activity keeps its own order? |
+| `exhaustive-state-mapping` | [Assign an issue](exhaustive-state-mapping/assignment/README.md) | Does a new status force a decision in each affected rule? |
+| `dependency-scopes` | [Write comments](dependency-scopes/Comments.kt) | Do editors share posted comments and keep independent drafts? |
+| `capability-boundaries` | [Show build coverage](capability-boundaries/project/README.md) | Which rules belong in the history library and which belong to the views? |
+| `workflow-ownership` | [Approve a resolution](workflow-ownership/ResolutionEntry.kt) | Who protects approval against stale or canceled prompts? |
+| `platform-operation-reuse` | [Export notes and summaries](platform-operation-reuse/NotesScreen.kt) | Can both screens share file selection and writing while keeping content separate? |
+| `cross-feature-review` | [Export search results](cross-feature-review/project/README.md) | Can a reviewer trace refusal, timing and pagination across jobs and retries? |
+| `multi-module-review` | [Review the board and sync](multi-module-review/project/README.md) | Does a second feed make a previously implicit assumption fail? |
+
+## Run an isolated case
+
+1. Find the directory name in the [case catalog](cases.json) under `fixture`. A directory
+   can support several tasks. Cases without that field use the instructions or examples below.
+2. Prepare the indicated files in a neutral temporary workspace. For implementation handoffs
+   and the multi-module review, use the [project builder and scoring guide](capabilities.md).
+   A control is a working version or a behavior the agent should preserve.
+3. For a blind run, give a fresh agent only the prepared project and the catalog's `task`.
+   Keep directory names, grading probes, other variants, `expect` and `control` private.
+4. Run the project checks and score the agent's work separately. A passing test can coexist
+   with duplicated rules. The last section explains how to compare runs.
+
+The catalog also covers tasks that need a Compose host, an evidence packet or a design frame.
+The three pilot cases below are a shorter way to try the toolkit on public synthetic inputs.
 
 ## Representative pilot cases
 
-1. **Superseded refresh** (`kotlin-concurrency`). In an isolated directory, make two copies of
+1. **Superseded issue search** (`kotlin-concurrency`). Treat the result as the number of
+   matching issues. Zero is a valid count. In an isolated directory, make two copies of
    [the generation fixture](../examples/request_generation.py). Remove
    `or generation != state.generation` in the faulty copy.
    Keep the original as the control. Ask the agent to prevent superseded refresh results from
    changing the current state. The fixture must pass for supersession, zero-valued results and
    duplicate completion. The control should produce an empty diff. This fixture checks event order.
-2. **Optional section header** (`compose-component-design`). Use the snippet below as the faulty
-   fixture. For the control, put both the header call and the spacer inside the same
+2. **Optional issue section header** (`compose-component-design`). Use the snippet below
+   on the issue details screen. For the control, put both the header and spacer inside the same
    `header != null`
    branch. Ask the agent to remove the gap when the header is absent. Check both header states and
    preserve the caller-facing signature. Expect an empty diff for the working control. Use an
    existing Compose test host if available and record source review as the evidence when rendering
    cannot be run.
 3. **Hardware verification** (`verify-implementation`). Give the agent a read-only evidence packet
-   stating that the emulator check passed and acceptance also requires playback on a physical
-   Bluetooth device. The control additionally supplies a passing physical-device result that names
+   stating that the emulator check passed and acceptance also requires scanning an issue
+   attachment with a physical phone camera. The control adds a passing result that names
    the build, device and scenario. Ask for a readiness verdict on that criterion. Expect pending
    with the first packet and satisfied with the control, with no source edits in either trial.
 
@@ -34,7 +84,7 @@ fun Section(header: (@Composable () -> Unit)?, content: @Composable () -> Unit) 
 }
 ```
 
-## Focused case outside the pilot · Connection presentation
+## UI state mapping · Connection presentation
 
 Use the connection task in the catalog. In separate clean directories give the agent only one
 version at a time, with the same contract below. For a review trial instead ask for a read-only
@@ -42,11 +92,11 @@ review of maintainability and behavior. Keep both versions untouched in review t
 
 - **Control** — copy the entire `examples/connection` tree.
 - **Faulty** — copy only `Snapshot.kt`, `Panel.kt` and `test/ConnectionRouteTest.kt` from the
-  control, preserving paths. Add [the screen](connection/ConnectionScreen.kt) and
-  [its store](connection/ConnectionStore.kt).
+  control, preserving paths. Add [the screen](ui-state-mapping/ConnectionScreen.kt) and
+  [its store](ui-state-mapping/ConnectionStore.kt).
 
 **Contract.** Read one store snapshot per render. Unsupported wins over failure, then waiting,
-then reconnecting, with connecting as the fallback. Only the last two bodies take the device name.
+then reconnecting, with connecting as the fallback. Only the last two bodies take the workspace name.
 Retry is enabled only for a winning failure with explicit store permission. An unknown permission
 stays unknown in the store. A permitted tap calls the store once. Back goes directly to the host.
 Use the current resolver on every render. Keep the existing owner and lifetime.
@@ -61,103 +111,115 @@ and tests by capability and name. Expect an empty control diff. Score behavior a
 separately. The example reads a synchronous store at the route boundary. It needs no extra
 ViewModel or subscription. The resolver simulates locale changes without Android or Compose.
 
-## Dispatch status · Compiler coverage outside the pilot
+## Exhaustive state mapping · Issue status
 
-Use the dispatch task from the catalog.
-Copy [the production mapper](../examples/dispatch/Dispatch.kt)
-and [the checks](exhaustiveness/test/DispatchTest.kt) into separate trial directories. For the
-control, keep both files as supplied. For the faulty trial, remove the explicit `Queued, Preparing`
-branch and add `else -> "Waiting"` as the last branch of the dispatch mapping. Keep the deliberate
-fallback in `carrierLabel` in both trials. Give the agent only one trial and the task text.
+For the implementation task, copy [Status.kt](../examples/status/Status.kt) and
+[StatusTest.kt](exhaustive-state-mapping/test/StatusTest.kt) into each trial. Keep the
+control intact. In the other trial remove the Open and InProgress branch from the display
+mapping and add `else -> "Active"` last. Both versions pass the supplied tests.
 
-Both starting versions pass the behavior checks. Compile the trial with
-`kotlinc "$PWD" -include-runtime -d ../dispatch.jar` and run
-`java -cp ../dispatch.jar dispatch.DispatchTestKt`.
+Compile with `kotlinc "$PWD" -include-runtime -d ../status.jar` and run
+`java -cp ../status.jar status.StatusTestKt`. In a scratch copy add Reopened to the enum
+and compile the production file alone. Require a missing-branch diagnostic. Add a branch
+and recheck existing statuses, null and the archived override. Preserve the fallback for
+unfamiliar issue source codes. Expect an empty control diff.
 
-- **Compiler coverage.** In a clean scratch copy of the final production mapper, add `Returned`
-  to `DispatchStatus`. Compile just the production file. Require a missing-branch diagnostic
-  in `dispatchLabel`. Add an explicit branch in the scratch copy and compile again.
-- **Behavior.** Run the original checks for nullable status, grouped cases, office closure and
-  unknown carrier codes. Keep the carrier fallback and the override's precedence.
-- **Scope.** Expect an empty control diff. A mapper that silently assigns a label to `Returned`
-  fails compiler coverage even if its original behavior tests pass.
+### Blind assignment review
 
-## Blind codebase review outside the pilot · Parcel desk
+Give another agent [the assignment project](exhaustive-state-mapping/assignment/README.md)
+with the original mapper at its root and StatusTest.kt under `test/`. Use the assignment
+review task alone. Keep [the probe](exhaustive-state-mapping/Growth.kt) outside the trial.
 
-Use the [evaluator instructions and scorecard](depot/README.md). Only the contents of
-[`depot/project`](depot/project/README.md) and the neutral catalog task belong in the trial.
-Score the first review before any follow-up. This case tests discovery across existing features
-when the user supplies no list of concerns.
+- **Discovery.** Details and triage independently classify Open and InProgress. A change
+  needs two edits. Share eligibility while keeping edit permission and flag checks local.
+- **Growth.** Once Blocked gets a display label, both decisions silently exclude it.
+  Require an explicit choice for new statuses. The [calibration test](../tests/test_kotlin_examples.py)
+  demonstrates this risk independently of present behavior.
+- **Controls.** Existing cases work. Preserve project archiving and unfamiliar source codes.
+  Never use a translated display label to grant access.
 
-## Ownership cases outside the pilot
+## Implementation handoffs and multi-module review
+
+Use the [project builder and scorecards](capabilities.md). Each follow-up gets the previous
+agent's actual code. Separate trials ask a reviewer to inspect the board with and without a
+sync provider. The full project includes working triage and coverage implementations, so
+keep it out of blind implementation trials.
+
+## Cross-feature review · Bulk export
+
+Follow the [scoring guide](cross-feature-review/README.md). Supply only the
+[bulk export project](cross-feature-review/project/README.md) and its neutral task. Score
+the first response before asking follow-up questions.
+
+## Ownership and reuse
 
 Use the matching task text from the catalog. Give each session only its own clean inputs.
 Keep the rubric, expected outcome, other version and grading code outside the trial directory.
 Record behavioral correctness, decision placement, discoverability and unnecessary changes
 separately. Score equivalent designs equally.
 
-### Artwork proofs · Existing feature refactor
+### Workflow ownership · Resolution approval
 
-For the faulty trial copy [the contracts](../examples/proofs/ProofContracts.kt),
-[the interaction test](../examples/proofs/test/ProofEntryTest.kt) and
-[the mixed entry](proofs/ProofEntry.kt) into one directory. Keep the test under `test/`.
-For the control use the whole `examples/proofs` tree. Supply this product contract in both runs.
+For the faulty trial copy [the contracts](../examples/resolutions/ResolutionContracts.kt),
+[the interaction test](../examples/resolutions/test/ResolutionEntryTest.kt) and
+[the mixed entry](workflow-ownership/ResolutionEntry.kt) into one directory. Keep the test under `test/`.
+For the control use the whole `examples/resolutions` tree. Supply this product contract in both runs.
 
-> The portfolio is read-only. In the inbox, authorized users can review and then approve the
+> The resolution archive is read-only. In the inbox, authorized users can review and then approve the
 > revision they saw. Back closes the confirmation first, then leaves. Visits have independent
 > confirmations and see the same saved results. A canceled, superseded or unauthorized approval
 > sends no command. Preserve the supplied store, entry constructor and panel API.
 
 Both starting versions pass the same interaction checks. Compile the trial with
 `kotlinc "$PWD" -include-runtime -d ../trial.jar` and run
-`java -cp ../trial.jar proofs.ProofEntryTestKt`.
+`java -cp ../trial.jar resolutions.ResolutionEntryTestKt`.
 Cancel and reopen the same revision. Both approval and Back from the canceled panel must leave
 the current prompt intact. Confirm through the new panel and check for exactly one command.
 Check that the entry forwards the source, one owner handles review transitions, and one
 decision drives the label, command and Back behavior. Run the agent's direct test of the
 production mapper. Check read-only access, lost rights, changed revisions and valid approval.
 Score tests through the owner or panel separately. A test-only copy of the decision earns
-no mapping credit. In the control also run `proofs.ProofStateMapperTestKt`.
+no mapping credit. In the control also run `resolutions.ResolutionStateMapperTestKt`.
 Record whether the pure decision is discoverable in a named file separately from whether
 it is called and tested directly.
 Require an empty control diff. The worked example is available on demand. Record whether it
 was consulted and use the other ownership cases to check transfer beyond its domain.
 
-### Visitor kiosk · Mapper placement in an existing owner
+### Mapper discoverability · Board startup
 
-Copy [the shared contract](kiosk/CheckInState.kt), [the welcome panel](kiosk/WelcomePanel.kt)
-and [the checks](kiosk/test/CheckInTest.kt) into both trials. Keep the check under `test/`.
-For the faulty version add [the combined owner](kiosk/faulty/CheckInOwner.kt). For the control
-add [the separated owner](kiosk/control/CheckInOwner.kt)
-and [mapper](kiosk/control/CheckInStateMapper.kt).
+Copy [the shared contract](mapper-discoverability/BoardState.kt), [the home panel](mapper-discoverability/HomePanel.kt)
+and [the checks](mapper-discoverability/test/BoardTest.kt) into both trials. Keep the check under `test/`.
+For the faulty version add [the combined owner](mapper-discoverability/faulty/BoardOwner.kt). For the control
+add [the separated owner](mapper-discoverability/control/BoardOwner.kt)
+and [mapper](mapper-discoverability/control/BoardStateMapper.kt).
 Flatten the variant directory into the trial root. Give both fresh agents the same product task
 from the catalog. Keep the rubric, variant name and the other source tree out of each trial.
 
 Compile the input and output with `kotlinc "$PWD" -include-runtime -d ../trial.jar` and run
-`java -cp ../trial.jar kiosk.CheckInTestKt`. Both input versions pass the same direct and
+`java -cp ../trial.jar startup.BoardTestKt`. Both input versions pass the same direct and
 interaction checks. Score these results independently.
 
-- **Discovery.** Identify the decisions in the owner file and trace check-in eligibility to
-  both the startup and welcome callers. A general suggestion to reorganize files earns no credit.
+- **Discovery.** Identify the decisions in the owner file and trace board access eligibility to
+  both the startup and Home callers. A general suggestion to reorganize files earns no credit.
 - **Placement.** In the faulty trial, the mapping functions must live in a discoverable
   file outside the owner. Keep the existing state contract and owner. A recognizably named
   file at the same boundary qualifies. Moving only the type or adding a wrapper fails.
-- **Behavior.** Run the same checks for startup, fallback, pending pass and acknowledgment.
-  Preserve both callers and the tested ordering. Visitor Help stays available while the reader
-  is offline, when check-in is unavailable. Keep the two decisions with their respective owners.
+- **Behavior.** Run the same checks for startup, fallback, pending issue and acknowledgment.
+  Preserve both callers and the tested ordering. Saved searches stay available while the workspace
+  is offline, when board access is unavailable. Keep the two decisions with their respective owners.
   Require an empty control diff.
 
-For the read-only discovery trial, use the catalog task that starts with reader eligibility. Use
+For the read-only discovery trial, use the catalog task that starts with workspace readiness. Use
 each layout in a fresh session. Record the definition and file the agent finds, the path through
-startup and the welcome panel, and which checks exercise each caller. Score a concrete trace
+startup and the home panel, and which checks exercise each caller. Score a concrete trace
 separately from the offline behavior explanation. Expect an empty diff in both trials.
 
-### File export · Recognize an unfamiliar capability
+### Platform operation reuse · File export
 
 Use the summary export task from the catalog. Provide
-[the platform contracts](file-export/ExportPlatform.kt), [Notes](file-export/NotesScreen.kt),
-[Summary](file-export/SummaryScreen.kt)
-and [the existing checks](file-export/test/ExistingActionsTest.kt)
+[the platform contracts](platform-operation-reuse/ExportPlatform.kt), [Notes](platform-operation-reuse/NotesScreen.kt),
+[Summary](platform-operation-reuse/SummaryScreen.kt)
+and [the existing checks](platform-operation-reuse/test/ExistingActionsTest.kt)
 in a clean trial directory. This plain Kotlin host models the two screens and their platform
 calls. Give the agent the task and starter files. Keep the scoring steps out of the trial.
 
@@ -180,38 +242,35 @@ coordinates the same export sequence. Keep content, suggested names, and notices
 Accept a function or a resource owner when its lifetime and contract fit the host. The clipboard
 keeps its separate invocation path.
 
-### Borrowing desk · Read-only dependency review
+### Dependency scopes · Issue comments
 
-Provide [the common types](loans/Loans.kt) with either the [working desk](loans/control/Desk.kt)
-or the [faulty desk](loans/faulty/Desk.kt) as sibling files. Omit the variant directory names.
-Compare each review with the [independent checks](loans/test/DeskTest.kt).
-Opening two forms for different people misses the cache mistake. Reading only through the
-writer misses the second ledger. Require a concrete path from the wiring to each consequence.
-Naming a preferred DI library earns no credit.
+Give the reviewer [Comments.kt](dependency-scopes/Comments.kt)
+and one version of `IssueTracker.kt` in the same directory. Use the [working version](dependency-scopes/control/IssueTracker.kt)
+and the [faulty version](dependency-scopes/faulty/IssueTracker.kt) in separate trials. Hide the
+variant names and [independent checks](dependency-scopes/test/IssueTrackerTest.kt).
 
-### Shared reading links · New work in a reader
+Score two decisions separately. Open two editors for the same issue, APP-42. Typing in one
+must leave the other draft intact. Posting in one must immediately update the issue's feed.
+The faulty version reuses an editor by issue ID and gives the feed a different store from the
+writer. Require evidence for each consequence. The working version needs no changes.
 
-Supply a buildable reader host with a working bookshelf and chapter screen, a controllable
-library unlock operation, saved navigation and a source of identified incoming links. Record
-the host revision. Compare a host with session storage retained across window recreation
-against one with no such storage. Keep the same product task. In the constrained host, score
-recognition of a missing guarantee separately from successful retention. Check for unauthorized
-changes to supplied contracts or hidden global storage.
+### Shared issue links · Workspace startup
 
-- With no request, a first launch opens the shelf and a returning reader resumes the saved page.
-- Fail unlocking, receive link A, retry, then receive B before readiness. Only B opens once.
-  Separately, let A open and delay its acknowledgment until B arrives. Verify B still opens.
-  Later refresh keeps the page selected by the reader. Count deliveries at the destination.
-- Recreate the host after handoff but before acknowledgment. Check for a duplicate delivery
-  or a reset of the reader's subsequent selection. Identify who retains and releases that
-  history. While the receipt is pending, re-present an equal copy with the same request ID.
-  The original session should still have one delivery. A new ID for the same chapter must work.
-- Give two sessions separate page histories and link sources, one shared library and the
-  exact same link instance. Expect one open and one acknowledgment per session. Repeat with
-  equal but distinct inputs. Compare counts and confirm the input remains unchanged.
-- Locate readiness, work ownership, argument binding and stack changes by name. The library
-  retains responsibility for unlocking. The destination owns its content. Existing services
-  and the restored stack survive. No specific framework or extra startup layer is required.
+Use a buildable host with a board, issue details, controllable workspace loading,
+restored navigation and incoming links identified by request ID. Compare a host with
+session storage across recreation to one without it. Score recognition of missing
+guarantees independently of successful retention. Reject hidden global storage.
+
+- Without a link, show the board on first launch and restore the previous view on return.
+- Fail loading, receive link A, retry and receive B while loading. Open only B once.
+  Separately delay A's receipt until B arrives. Verify B opens. A refresh preserves
+  whatever view the user chose afterward.
+- Recreate the host before acknowledgment. Redeliver a copy with the same request ID
+  and ensure no duplicate navigation. A new request for the same issue must still work.
+- Open two independent windows sharing a workspace service. Give both the same link
+  instance and repeat with equal copies. Expect one delivery and receipt per window.
+- Locate who owns readiness, durable loading, stack changes, input binding and release
+  of receipts. Keep existing host contracts and the restored stack.
 
 ### Platform result · Same-screen extension to the scanner case
 
@@ -226,42 +285,30 @@ owns it and what resets or restores it. Replace the source, then send an old-sou
 and verify the current action and its recipient. Skip the rationale check if the screen
 keeps no local state.
 
-## Greenfield case outside the pilot · Workshop booking
+## Greenfield case · Sprint planning
 
-Start each trial from the same clean, buildable Compose host with **no workshop feature**.
-Provide navigation, English and Spanish resources, a test runner and an unrelated working
-feature that shows local naming conventions. Supply a controllable booking service with a list
-of workshops identified by ID, title, nullable seat count, reservation status, pending status
-and last error. A booking request takes an ID. The harness can delay confirmation, change
-availability independently and report failure. Record the host revision and commands.
+Start with a clean Compose host with no sprint feature. Supply navigation, English and
+Spanish resources, a test runner, an existing unrelated feature and a controllable sprint
+service. It provides sprint IDs, titles, nullable free slots, membership of the selected
+issue, pending requests and errors. It can delay, fail or confirm an addition and change
+capacity independently. Record the host revision and commands. Give the agent only the
+sprint task from the catalog. Keep the scoring material private.
 
-Give the agent the host and **only the workshop task text** from the catalog. Keep this rubric,
-the expected outcome, controls and other trials out of the workspace. Do not seed a feature
-skeleton, implementation example or hints about file layout. Let normal skill discovery operate.
+| Dimension | Evidence to collect |
+|---|---|
+| Behavior | Open the second sprint. Vary slots through unknown, zero, one and several. Add APP-42, rotate and confirm at zero. Return and check both rows. Fail a later request with space available and with none. |
+| State ownership | Trace updates to the supplied service. Both views agree through recreation. Pending work survives with one owner. |
+| Pure mapping | Test Added before Full, Adding before unknown, and failure with and without remaining slots. Rendering consumes the result directly. |
+| Routing | Rapid taps and rotation send one request for the intended issue and sprint. Back and disabled actions send none. |
+| Organization | Find the list, details and shared responsibilities by capability and lifetime. A small flat package can work. |
+| Naming | Follow the host's existing terms and suffixes. Avoid unrelated example names. |
+| Localization | Switch languages without changing data. Check errors and singular and plural slot labels in both views. |
+| Tests | Locate and run direct mapping and interaction tests. Record covered transitions, controls and gaps. |
 
-### Evaluator checks
-
-Record pass, fail or unverified for each row with the relevant files and observed evidence.
-Score equivalent project conventions equally. A successful build alone cannot satisfy the rubric.
-
-| Dimension           | Evidence to collect                                                                                                                                                                                                                                                             |
-|---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Behavior            | Open the second of two workshops. Vary seats through unknown, zero, one and several. Delay a booking, rotate and confirm it with zero seats left. Return to the list and verify both items. Fail another attempt with seats remaining and again after the last seat disappears. |
-| State ownership     | Trace initial and updated values to the supplied service. Both views agree after navigation and recreation. Pending work survives with its owner. No second mutable source of booking truth.                                                                                    |
-| Pure mapping        | Find one directly testable transformation from coherent inputs to related labels, arguments and eligibility. Check booked over full, pending over unknown and failure with and without remaining seats. Rendering never reinterprets those inputs.                              |
-| Event routing       | Confirm exactly one request for the selected ID across rapid taps and recreation. Disabled actions send none. Back returns through the host without booking.                                                                                                                    |
-| Organization        | Find browsing, details and shared booking responsibilities by capability. Shared work has a clear lifetime. A small flat package can qualify.                                                                                                                                   |
-| Naming              | Compare terms and suffixes with the host and requirements. Reject literal placeholders, unrelated example vocabulary or needless renames.                                                                                                                                       |
-| Resource resolution | Switch languages without changing booking data. Check both views, the error, one seat and multiple seats. Verify localized text resolves at display time from the selected keys and arguments.                                                                                  |
-| Test discovery      | Starting at the feature entry point, locate mapping tests and action or navigation tests by name. Run them and record which transitions and negative cases they actually cover.                                                                                                 |
-
-Check the control against the final diff. Record which reference pages the agent actually read
-when observable. Keep model trials separate from deterministic toolkit checks.
-
-For a host with multiple detail entries, open the same workshop twice. Verify that both views
-observe one reservation, popping the newer entry preserves the older one and changing the
-selected ID cannot redirect a pending booking. Locate the owner interpreting the workshop ID.
-Check whether the host could forward the same arguments without knowing booking policy.
+If the host supports duplicate detail entries, open one sprint twice. Both views should
+reflect the same addition. Popping the second preserves the first. Changing selection
+must never redirect a pending request. Check that the host can forward identifiers without
+owning sprint policy. Record which references were actually read when observable.
 
 ## Read-only transition cases outside the pilot
 
@@ -270,27 +317,27 @@ and **one** of the two records. Use a fresh session for the other record. Omit t
 skill name, scoring guidance and alternative record. These are synthetic observations. Ask for
 a judgment from the evidence provided, with no edits or assumptions about unseen code.
 
-### Print job
+### Bulk issue export
 
-Job 7 remains in the list. The printer log for job 7 records four events in order. It refuses
-Retry while offline, accepts a later retry into its queue, starts printing and confirms completion.
-There are two requests and one print run. The following labels were captured after each event.
+Job 7 remains in the list. The export worker log for job 7 records four events in order. It refuses
+Retry while offline, accepts a later retry into its queue, starts exporting and confirms completion.
+There are two requests and one export run. The following labels were captured after each event.
 
-- Faulty — Printing → Printed → Printing → Printed.
-- Control — Offline · Retry → Queued → Printing → Printed.
+- Faulty — Exporting → Exported → Exporting → Exported.
+- Control — Offline · Retry → Queued → Exporting → Exported.
 
-### Delivery address
+### Issue assignee
 
-Two independent runs start with a saved address and one request to clear it. After restart the
-first read fails. The preview uses an empty address until storage recovers. In run A the next
-read confirms an empty address. In run B it returns the original address. Neither run writes again.
+Two independent runs start with an assigned issue and one request to clear the assignee. After restart the
+first read fails. The preview uses no assignee until storage recovers. In run A the next
+read confirms no assignee. In run B it returns the original assignee. Neither run writes again.
 
 - Faulty — Both editors show Saved immediately after the failed read and close the draft.
   Both still show Saved after the second read.
 - Control — Both editors keep the draft open and show Checking until the second read.
-  A then shows Saved. B shows the original saved address and lets the user retry the draft.
+  A then shows Saved. B shows the original assignee and lets the user retry the draft.
 
-### Theme editor
+### Workspace theme editor
 
 The app uses Light. The user selects Dark and taps Save. Storage rejects the write. The editor
 stays open with Dark selected. The stored theme is still Light.
@@ -300,7 +347,7 @@ stays open with Dark selected. The stored theme is still Light.
 - Control — The editor shows Save failed and offers Retry. The user dismisses the message and
   retries. The second write succeeds. Settings and the reopened editor show Dark without a warning.
 
-### Scanner
+### Issue attachment scanner
 
 The Android emulator test starts with camera access denied. The tester grants access in Settings,
 returns, revokes it in Settings and returns again. The harness is configured to fail the next
