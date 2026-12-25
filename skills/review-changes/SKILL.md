@@ -1,6 +1,6 @@
 ---
 name: review-changes
-description: "Use when reviewing a diff, branch or implementation for correctness, scope, test gaps and standards compliance. A request solely to run a known check is outside this skill."
+description: "Use for codebase audits, repository-wide quality reviews and reviews of a diff, branch or implementation. Check correctness, maintainability, architecture, scope, test gaps and standards compliance. A request solely to run a known check is outside this skill."
 license: Apache-2.0
 metadata:
     author: Raj
@@ -12,34 +12,63 @@ Read the [working agreement](../../workflows/delivery.md)
 and [focused guidance](../../guidelines/testing/evidence.md) relative to the real directory of this
 file. Resolve a symlinked skill directory first. If a reference is inaccessible, report the gap.
 
-For Android startup, navigation, entry bindings or lifecycle changes, consult
-[Android ownership](../../guidelines/android/runtime.md).
-
 ## Procedure
 
-1. Establish the comparison base and requested scope. Inspect tracked, staged and relevant new files
-   without staging anything. Separate pre-existing changes.
-2. First compare behavior to acceptance criteria. Then inspect changed paths for contract,
-   lifecycle, privacy, accessibility and test regressions. Check whether a changed dependency or
-   test double hides a caller defect. Trace each suspected defect to a caller. If an action can
-   fail, follow a rejected or failed attempt through the handler, actual side effects and visible
-   outcome. Check whether the tests would catch a wrong intermediate state.
-3. In a broad code quality review,
-   follow [mapper placement](../../guidelines/principles/architecture.md)
-   through startup, navigation and screen owners, including existing code. For a changed
-   capability, look up its owner, callers and tests by the project's domain terms. For each owner
-   you inspect, trace one representative decision from input reads to its definition, callers and
-   test before ranking findings. Report workflow mapping buried in an owner or shared policy
-   defined in one caller's file. Check equivalent names and
-   locations by whether a maintainer can find the responsibility and its consumers.
-   For Compose, check [state mapping and intents](../../guidelines/compose/state.md) even when tests
-   pass. Trace the contract, renderer, handler and test. For a moved decision, check whether the old
-   caller still interprets the input.
-4. Rank actionable findings by impact. Give file, line, triggering condition, consequence and
-   smallest repair. Separate optional preferences. Review alone grants no edit authority.
+1. Establish scope. For a diff, identify the base, inspect tracked, staged and relevant new files
+   without staging anything, and separate pre-existing issues. For a codebase review, include
+   existing implementations even on a clean tree. Map modules, entry points, major capabilities
+   and shared dependencies. Select representative paths across features and record what remains.
+2. **Correctness.** Compare behavior with requirements and caller contracts. Check lifecycle,
+   privacy, accessibility and test coverage. Trace suspected defects to real callers. Follow a
+   rejected or failed action through the handler, actual side effects and visible outcome. Check
+   whether tests catch wrong intermediate states. Check whether a changed dependency or fake
+   masks a caller defect.
+3. **Maintainability and architecture.** Independently inspect
+   [capability ownership and mapper placement](../../guidelines/principles/architecture.md).
+   For each owner inspected, trace a representative decision from input reads to its definition,
+   consumers and tests. Include startup, navigation and screen owners where present. In broad
+   reviews compare related implementations across features, including existing shared helpers.
+   Check dependency direction, public contracts, duplicated policy and which callers must change
+   together. Flag workflow mapping buried in an owner, shared rules defined in one caller or an
+   old caller still interpreting a moved decision. Check discoverability using project terminology.
+   Even with one caller, check for substantial rules, lifecycle or recovery buried in wiring
+   or rendering. Report demonstrated structural risks even when behavior passes.
+4. Finish both passes before ranking findings in a general review. Respect narrower requests.
+   Review alone grants no edit authority.
+
+## Follow signals in the source
+
+During both passes, use source evidence to choose specialist guidance, even when the request
+names no specialist. Search for these patterns and their project equivalents across the review
+scope. A match is a reason to investigate. Verify the risk at actual call sites.
+
+- Enum or sealed mappings, catch-alls and exposed types → check
+  [caller contracts](../../guidelines/kotlin/api-design.md). Would adding a case silently select
+  a result? Which inputs genuinely allow unknown values?
+- Timestamps, durations, expiry or timers → trace [time](../../guidelines/kotlin/time.md)
+  from source through storage and display. Check units and what happens after a clock correction.
+- Jobs, streams or callbacks → check [ordering and lifetime](../../guidelines/kotlin/concurrency.md)
+  when work overlaps, completes late or loses its owner.
+- Platform calls → locate adapters and trace who decides policy, invokes the API and handles
+  results. For Android startup, navigation, entry bindings or lifecycle, consult
+  [Android ownership](../../guidelines/android/runtime.md).
+- Compose screens → trace [state and intents](../../guidelines/compose/state.md) through contract,
+  renderer, handler and test. For repeated UI or drawing, compare
+  [component responsibilities](../../guidelines/compose/components.md) across callers. Separate
+  shared rendering rules from feature content.
+
+For unfamiliar code, start with the operation, data or dependency it uses. Find other consumers,
+identify the guarantee they rely on and follow the same reasoning even without a matching example.
 
 ## Evidence
 
-Confirm each finding against actual source and available evidence. If clear, report no findings and
-residual risks. Use project check-only tasks when execution is in scope. Identify self-review
-explicitly.
+Rank verified findings by impact. Give file and line, triggering action or plausible change,
+consequence and smallest repair. Cite both sides of a shared rule. Distinguish present defects,
+maintenance risks and optional preferences. Use project check-only tasks when execution is in
+scope. Identify self-review explicitly.
+
+For a codebase review, reconcile both passes with the initial inventory. Close with concise
+coverage by material area. Link to findings or give evidence for a sound decision, including
+justified differences. Name sampled paths and unassessed areas or missing checks. If interrupted,
+identify the unfinished pass and resume there when possible. Limit a no-findings conclusion to
+inspected scope and state residual risks.

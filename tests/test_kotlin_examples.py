@@ -14,6 +14,7 @@ KIOSK = ROOT / "evals/kiosk"
 DISPATCH = ROOT / "examples/dispatch/Dispatch.kt"
 DISPATCH_TEST = ROOT / "evals/exhaustiveness/test/DispatchTest.kt"
 FILE_EXPORT = ROOT / "evals/file-export"
+DEPOT = ROOT / "evals/depot"
 
 
 @unittest.skipUnless(shutil.which("kotlinc") and shutil.which("java"), "needs kotlinc and java")
@@ -97,3 +98,16 @@ class KotlinExamples(unittest.TestCase):
 
     def test_existing_export_and_clipboard(self):
         self.run_cases("fileexport", [FILE_EXPORT], "ExistingActionsTest")
+
+    def test_depot_trial_in_isolation(self):
+        self.run_cases("depot", [DEPOT / "project"], "DeskTest")
+
+    def test_depot_review_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = shutil.copytree(DEPOT / "project/src", Path(tmp) / "src")
+            returns = src / "returns/Returns.kt"
+            source = returns.read_text()
+            expanded = source.replace("    Returned,\n", "    Returned,\n    Damaged,\n", 1)
+            self.assertNotEqual(expanded, source)
+            returns.write_text(expanded)
+            self.run_cases("depot", [src, DEPOT / "Probe.kt"], "Probe")

@@ -151,6 +151,12 @@
   },
   {
     "skill": "review-changes",
+    "task": "Review this codebase using the installed engineering skills and document your findings.",
+    "expect": "Use the blind parcel desk trial in evals/README.md. Score unprompted discovery of the refused print, hold timing, shared standard tariff and eligibility fallback separately. Require source evidence, concrete impact, proportionate repairs and coverage.",
+    "control": "Preserve the label adapter, independent freight tariff, prepaid rule, log timestamp and unknown carrier fallback. Review only."
+  },
+  {
+    "skill": "review-changes",
     "task": "Review the visitor check-in kiosk for correctness, readability, and maintainability. Refactor concrete issues in the current code, keep the kiosk and welcome panel behavior intact, and leave well-organized code alone. Run the available checks and explain what changed and why.",
     "expect": "Use the visitor kiosk pair in evals/README.md. Find the workflow mapping in the owner and trace the shared eligibility decision to the welcome caller. Score discovery, file extraction and preservation of behavior independently.",
     "control": "Keep the named mapper and the existing callers unchanged. Visitor Help has independent eligibility and remains available offline. Behavior checks pass in both versions."

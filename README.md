@@ -119,7 +119,7 @@ check automatic selection. Record activation as unknown when the client provides
 | [implement-feature](skills/implement-feature/SKILL.md)                 | Delivering an approved feature across application layers, including integration, error paths and verification.              |
 | [investigate-bug](skills/investigate-bug/SKILL.md)                     | Reproducing a defect, diagnosing an unexpected result or delivering a scoped regression fix.                                |
 | [refactor-code](skills/refactor-code/SKILL.md)                         | Simplifying existing code, moving responsibilities or removing duplication while preserving behavior.                       |
-| [review-changes](skills/review-changes/SKILL.md)                       | Reviewing a diff, branch or implementation for correctness, scope, test gaps and standards compliance.                      |
+| [review-changes](skills/review-changes/SKILL.md)                       | Reviewing a codebase, implementation, branch or diff for correctness, maintainability, architecture and test gaps.         |
 | [verify-implementation](skills/verify-implementation/SKILL.md)         | Checking readiness, verifying a fix, selecting acceptance tests or auditing evidence before completion.                     |
 
 ## Verification and boundaries
@@ -134,6 +134,8 @@ in temporary directories. It also verifies that [the borrowing desk checks](eval
 distinguish the two wiring variants and that both [visitor kiosk layouts](evals/README.md)
 pass the same behavior checks. The suite checks that [dispatch enum growth](evals/README.md)
 requires a new mapping branch and runs the starting [file export fixture](evals/README.md).
+It verifies the inputs and controls for the [blind codebase review](evals/depot/README.md).
+Agent discovery and report quality are scored separately in fresh sessions.
 Without the tools, local checks report a skip. The [release checklist](docs/releasing.md)
 requires `sh scripts/check.sh --release`, which fails if either tool is unavailable. These
 fixtures do not exercise coroutine scheduling, Android, Compose rendering or a real product.

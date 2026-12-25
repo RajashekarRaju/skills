@@ -41,10 +41,20 @@ materially different models. Skip forwarding layers and speculative base classes
 
 ## Own and find a capability
 
-Before significant feature work or a move, search for the capability in the project's domain
-terms. Inspect the implementation, callers and tests. Reuse a suitable owner. When a responsibility
-has its own rules, lifecycle, failure handling or meaningful tests, give it a searchable name and
-a focused implementation wherever its lifetime belongs. One caller can justify that boundary.
+When implementing, moving or reviewing a capability, search in the project's domain terms.
+Include existing code. Search again by related actions, shared input types, underlying API calls
+or operations such as drawing, converting or persisting. Different features may name the same
+responsibility differently. Follow matches across packages and modules to callers and tests.
+
+Compare what each path promises for the same input, including units, ordering, lifetime and
+failure handling. Ask which implementations would need the same edit if a rule changed. Trace
+existing helpers through their consumers to see what they already cover and what callers still
+repeat. For example, two importers may need the same record decoding while their validation
+rules differ. Share the decoder if the format evolves together. Keep distinct policies separate.
+
+Reuse a suitable owner. When a responsibility has its own rules, lifecycle, failure handling or
+meaningful tests, give it a searchable name and a focused implementation wherever its lifetime
+belongs. One caller can justify that boundary.
 Keep simple one-off details local. Share proven common behavior at the narrowest common owner.
 
 Keep platform calls at adapters or entry points. Give callers a small contract that exposes

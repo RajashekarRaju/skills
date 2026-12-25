@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Review existing codebases for correctness and maintainability in separate passes. Compare
+  capabilities across features, select guidance from source evidence and report coverage.
+  Add a blind parcel desk review with compiler-checked scenarios and controls.
+
 - Guide exhaustive Kotlin mappings, clock selection, capability ownership and project check
   discovery. Add dispatch and file export evals and extend the visitor kiosk ownership cases.
 

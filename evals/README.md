@@ -82,6 +82,13 @@ Both starting versions pass the behavior checks. Compile the trial with
 - **Scope.** Expect an empty control diff. A mapper that silently assigns a label to `Returned`
   fails compiler coverage even if its original behavior tests pass.
 
+## Blind codebase review outside the pilot · Parcel desk
+
+Use the [evaluator instructions and scorecard](depot/README.md). Only the contents of
+[`depot/project`](depot/project/README.md) and the neutral catalog task belong in the trial.
+Score the first review before any follow-up. This case tests discovery across existing features
+when the user supplies no list of concerns.
+
 ## Ownership cases outside the pilot
 
 Use the matching task text from the catalog. Give each session only its own clean inputs.
