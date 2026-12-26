@@ -6,14 +6,17 @@ import random
 import shutil
 import tempfile
 
-from evals.capabilities import ROOT, SESSION, prepare
+from evals.capabilities import ROOT, SESSION, VIEWS, prepare
 
 SUITES = {
     "pilot": ("search", "header", "hardware"),
     "challenge": ("connection", "settings", "links", "retry", "coverage", "triage", "board", "scanner"),
+    "handoff": ("widget", "coverage", "views"),
 }
 MODES = ("baseline", "automatic", "explicit")
 VARIANTS = {
+    "widget": ("A", "A-ready"),
+    "views": ("partial", "shared"),
     "coverage": ("C", "C-local"),
     "triage": ("D", "F"),
     "board": ("board", "board-sync"),
@@ -22,12 +25,12 @@ VARIANTS = {
 EXAMPLES = ROOT.parent / "examples"
 
 
-def catalog():
+def catalog(key="comparison", expected=None):
     cases = json.loads((ROOT / "cases.json").read_text())
-    rows = [case for case in cases if "comparison" in case]
-    mapping = {case["comparison"]: case for case in rows}
-    if len(mapping) != len(rows) or set(mapping) != set(sum(SUITES.values(), ())):
-        raise ValueError("Each comparison must match one catalog task")
+    rows = [case for case in cases if key in case]
+    mapping = {case[key]: case for case in rows}
+    if len(mapping) != len(rows) or set(mapping) != set(expected or sum(SUITES.values(), ())):
+        raise ValueError(f"Each {key} must match one catalog task")
     return mapping
 
 
@@ -47,12 +50,17 @@ def excerpt(start, end):
 
 def write_input(name, variant, project):
     """Only the project and the task go to the agent. All probes stay in the checkout."""
-    if name in ("coverage", "triage", "board"):
+    if name in ("coverage", "triage", "board", "widget"):
         prepare(variant, project)
         return
     project.mkdir()
     control = variant == "control"
-    if name == "search":
+    if name == "views":
+        shutil.copytree(VIEWS / "project", project, dirs_exist_ok=True)
+        if variant == "partial":
+            path = project / "src/SavedView.kt"
+            path.write_text(replace_once(path.read_text(), "toIntOrNull()", "toIntOrNull() ?: 20"))
+    elif name == "search":
         source = (EXAMPLES / "request_generation.py").read_text()
         if not control:
             source = replace_once(source, " or generation != state.generation", "")
@@ -131,11 +139,14 @@ def snapshot(path):
     return files
 
 
-def matrix(suite):
+def matrix(suite, revisions=()):
+    if revisions and (len(set(revisions)) != 2 or len(revisions) != 2 or not all(revisions)):
+        raise ValueError("Supply two distinct revisions")
     for name in SUITES[suite]:
         for variant in VARIANTS.get(name, ("faulty", "control")):
             for mode in MODES:
-                yield name, variant, mode
+                for revision in (revisions if mode != "baseline" and revisions else ("",)):
+                    yield name, variant, mode, revision
 
 
 def prompt(case, mode):
@@ -143,33 +154,35 @@ def prompt(case, mode):
     return prefix + case["task"] + "\n"
 
 
-def build(suite, destination):
+def build(suite, destination, revisions=()):
     if destination.resolve().is_relative_to(ROOT.parent):
         raise ValueError("Choose a new directory outside the checkout")
     cases = catalog()
+    schedule = list(matrix(suite, revisions))
     destination.mkdir()
-    schedule = list(matrix(suite))
     random.SystemRandom().shuffle(schedule)
     rows = []
-    for index, (name, variant, mode) in enumerate(schedule, 1):
+    for index, (name, variant, mode, revision) in enumerate(schedule, 1):
         packet = destination / f"{index:02}"
         packet.mkdir()
         write_input(name, variant, packet / "project")
         (packet / "task.txt").write_text(prompt(cases[name], mode))
         rows.append(dict(case=name, variant=variant, mode=mode))
+        if revision:
+            rows[-1]["revision"] = revision
     (destination / "schedule.json").write_text(json.dumps(rows, indent=2) + "\n")
-    check(suite, destination)
+    return check(suite, destination, revisions)
 
 
-def check(suite, destination):
+def check(suite, destination, revisions=()):
     cases = catalog()
     rows = json.loads((destination / "schedule.json").read_text())
-    actual = [(row["case"], row["variant"], row["mode"]) for row in rows]
-    if sorted(actual) != sorted(matrix(suite)):
+    actual = [(row["case"], row["variant"], row["mode"], row.get("revision", "")) for row in rows]
+    if sorted(actual) != sorted(matrix(suite, revisions)):
         raise ValueError("Incomplete or repeated comparison")
     originals = {}
     with tempfile.TemporaryDirectory() as tmp:
-        for index, (name, variant, mode) in enumerate(actual, 1):
+        for index, (name, variant, mode, _) in enumerate(actual, 1):
             pair = originals.setdefault(name, {})
             if variant not in pair:
                 source = Path(tmp) / str(index)
@@ -183,6 +196,7 @@ def check(suite, destination):
         first, second = pair.values()
         if not first or not second or first == second:
             raise ValueError(f"Indistinguishable or empty variants for {name}")
+    return rows
 
 
 if __name__ == "__main__":
@@ -190,7 +204,8 @@ if __name__ == "__main__":
     parser.add_argument("action", choices=("prepare", "check"))
     parser.add_argument("suite", choices=SUITES)
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--revisions", nargs=2, default=(), metavar=("BEFORE", "AFTER"))
     args = parser.parse_args()
     action = build if args.action == "prepare" else check
-    action(args.suite, args.destination)
-    print(f"Validated {len(list(matrix(args.suite)))} packets. Keep schedule.json private.")
+    rows = action(args.suite, args.destination, args.revisions)
+    print(f"Validated {len(rows)} packets. Keep schedule.json private.")

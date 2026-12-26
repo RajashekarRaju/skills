@@ -13,7 +13,8 @@ defects. Passing checks cover the supplied scenarios, including the main workflo
    opens the shared link. Redelivery after recreation leaves the issue open once.
    Saved searches can open offline.
 2. The inbox and widget rank open issues by priority and use oldest first for ties.
-   The widget hides muted keys. Activity preserves the order it receives.
+   The inbox reads the page size from the saved board view. The widget hides muted
+   keys. Activity preserves the order it receives.
 3. An editor can assign an open or in-progress issue. The team reviews the project's
    test coverage. The score is the median of the latest three builds. A score below
    80 percent shows Low. In this example the score is 88 percent.

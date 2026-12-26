@@ -16,8 +16,8 @@ class ComparisonInputs(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
 
-    def test_both_suites_are_matched_and_blind(self):
-        for suite, expected in (("pilot", 18), ("challenge", 48)):
+    def test_all_suites_are_matched_and_blind(self):
+        for suite, expected in (("pilot", 18), ("challenge", 48), ("handoff", 18)):
             batch = self.root / suite
             build(suite, batch)
             schedule = json.loads((batch / "schedule.json").read_text())

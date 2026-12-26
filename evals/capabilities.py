@@ -14,6 +14,7 @@ BOUNDARIES = ROOT / "capability-boundaries"
 SHARED_RULES = ROOT / "shared-rule-evolution"
 MODULE_REVIEW = ROOT / "multi-module-review"
 SESSION = ROOT / "session-lifetime"
+VIEWS = ROOT / "default-propagation"
 BRIEFS = {
     "C": "The coverage service publishes one project score, the median of the latest three "
          "build percentages in one session. Every consumer uses that score. Individual build "
@@ -67,6 +68,8 @@ def assemble_tracker(project):
         feature(ROOT / folder, name)
         feature(ROOT / folder / "control", name)
     feature(ROOT / "platform-operation-reuse", "fileexport")
+    feature(VIEWS / "project/src", "board")
+    shutil.copy2(VIEWS / "project/test/BoardViewTest.kt", tests)
     feature(SESSION / "project/src", "preferences")
     shutil.copy2(SESSION / "project/test/SettingsTest.kt", tests)
     for name in ("Window.kt", "IssueLinks.kt"):

@@ -9,8 +9,9 @@ Start at the entry point the product uses. When adding an alternative, verify wh
 adopt it. A test that constructs the new owner directly establishes only that path. If the
 host is unavailable, report integration separately from the behavior you verified.
 
-For operations that can fail, trace a failure through recovery. Record which calls reached
-the dependency, which it accepted and what the user saw at each step. When work can outlive
+Trace failures through recovery. At each rejection or failure, assert which effects have
+not started before allowing recovery. Count attempts, accepted operations and completions
+separately when they can differ. Check what the user sees at each step. When work can outlive
 a caller, hold the result pending across the relevant transition. Check the replacement
 caller before releasing the result, then verify the authoritative outcome and count effects.
 Repeat after completion when replay is a risk. If the host lacks a required lifetime, separate

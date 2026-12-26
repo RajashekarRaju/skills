@@ -42,7 +42,8 @@ fun main() {
 
     val items = listOf(TriageItem(key, priority = 3, created = 1))
     val workspace = Workspace(listOf(issue)) { }
-    check(inbox.inboxKeys(items, 1) == workspace.backlog())
+    val view = board.restoreView(mapOf("pageSize" to "1"))
+    check(inbox.inboxKeys(items, view.pageSize) == workspace.backlog())
     check(widget.widgetKeys(items, emptySet()).single() == key)
     check(showAssign(IssueStatus.Open, canEdit = true))
     val tracker = IssueTracker()

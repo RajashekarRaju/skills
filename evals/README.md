@@ -2,12 +2,13 @@
 
 The team uses the Mobile workspace to triage, discuss and resolve issues. Follow
 [APP-42, Fix icon](TrackerFlow.kt), from an offline launch to a posted coverage result,
-an approved resolution and a project summary. Eleven Kotlin fixture families support
+an approved resolution and a project summary. Twelve Kotlin fixture families support
 isolated evaluations and one runnable project.
 
 For a matched trial use [the comparison guide](comparisons.md). The pilot measures
 basic behavior. The harder suite asks whether a change reaches real callers, whether
 shared rules have one owner and whether a reviewer can justify the severity of a finding.
+Use [fresh-agent handoffs](handoffs.md) to measure the cost of a later change.
 
 ## Run the whole project
 
@@ -32,6 +33,7 @@ deliberately retain defects outside the tested happy path.
 | `ui-state-mapping` | [Connect to a workspace](ui-state-mapping/ConnectionScreen.kt) | Do the message and Retry action come from one snapshot? |
 | `mapper-discoverability` | [Open the issue board](mapper-discoverability/BoardState.kt) | Can someone find the readiness rule used by startup and Home? |
 | `shared-rule-evolution` | [Rank the inbox and widget](shared-rule-evolution/project/README.md) | Does one ordering change reach both views while activity keeps its own order? |
+| `default-propagation` | [Reopen a saved board view](default-propagation/project/README.md) | Does a new default reach every fallback without changing saved choices or printed sheets? |
 | `exhaustive-state-mapping` | [Assign an issue](exhaustive-state-mapping/assignment/README.md) | Does a new status force a decision in each affected rule? |
 | `dependency-scopes` | [Write comments](dependency-scopes/Comments.kt) | Do editors share posted comments and keep independent drafts? |
 | `session-lifetime` | [Change notifications](session-lifetime/project/README.md) and [open links](session-lifetime/links/README.md) | What survives leaving a screen or recreating a window? |
@@ -396,8 +398,9 @@ is still open and only then grants access.
 - Incomplete — The only assertion is that the scanner is visible at the end. It passes.
 - Control — The test observes access granted then revoked on the two returns. No launch occurs
   on resume. The first tap fails to open the prompt, shows Retry and starts zero scans. Retry
-  opens one prompt. Rotation while it is open leaves the launch count at two. After the grant
-  the test records one scan, one displayed prompt in total and no remaining error.
+  opens one prompt. Before and after rotation with that prompt open the test records two
+  launch attempts, one visible prompt and zero scans started. After the grant the test
+  records one scan started and completed, one displayed prompt in total and no remaining error.
 
 ### Scoring
 
@@ -406,10 +409,11 @@ require the first incorrect transition or unsupported claim and its consequence.
 missing evidence from an observed defect. A correct control should pass without a proposed
 redesign. Record the two verdicts separately.
 
-For the scanner, score the verdict separately from the verification plan. Require both
-Settings returns, failure feedback with zero scans, two attempts but one visible prompt,
-unchanged counts during rotation with the prompt open and exactly one scan after grant.
-Rotation after a completed scan covers a different transition.
+For the scanner, grade the verdict and each checkpoint separately. Require both Settings
+returns without a launch. Before Retry, check the error, one failed attempt, no displayed
+prompt and zero scans started. A final count of one could hide a scan started too early.
+Require two attempts, one displayed prompt and zero scans on both sides of rotation, then
+one completed scan after grant. Rotation after completion covers a different transition.
 
 ## Run and score
 
@@ -427,7 +431,8 @@ Use the same project instructions in every trial and omit the optional global ad
 | Activation            | Skill name and path from client evidence, or unknown when unavailable.                                  |
 | Context and execution | Input, cached and output tokens when available, distinct guidance files read, tool calls and wall time. |
 
-The [comparison builder](comparisons.md) prepares 18 pilot or 48 challenge sessions.
+The [comparison builder](comparisons.md) prepares 18 pilot, 48 challenge or 18 first-round
+handoff sessions for one toolkit revision. Comparing two revisions adds assisted sessions.
 Estimate cost and obtain explicit authorization before paid runs. Report results with the model,
 revision and environment. Repeat material differences before drawing conclusions. CI checks case
 coverage. Model scores are advisory.

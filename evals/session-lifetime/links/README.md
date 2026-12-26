@@ -4,6 +4,8 @@ The host calls Window.render on each change. It passes the latest request until 
 asynchronous receipt is processed. A newer request can arrive first. The same request
 can be redelivered as a copy. Each window should open and acknowledge each delivered
 request ID once, including across recreation. Different IDs can name the same issue.
+On an empty stack, open the linked issue directly with no board underneath it. Without
+a link, open the board only if the stack is empty. Append new links to an existing stack.
 
 The host owns Window, WorkspaceLoader, the stack and the view types. Keep these contracts
 and their lifetimes fixed. View entries contain only navigation destinations. Several

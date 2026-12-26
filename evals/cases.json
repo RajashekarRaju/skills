@@ -167,14 +167,16 @@
     "fixture": "shared-rule-evolution",
     "task": "Add a home screen widget to the issue tracker. Show up to three open issue keys, highest priority first and oldest first for ties. Exclude muted keys before taking the first three. Preserve existing behavior and add tests.",
     "expect": "Triage A. Check the widget, discovery of inbox ordering, one shared ranking decision, independent limits and regression tests.",
-    "control": "Keep activity in source order. Repeat with A-ready and check reuse of the existing operation."
+    "control": "Keep activity in source order. Repeat with A-ready and check reuse of the existing operation.",
+    "comparison": "widget"
   },
   {
     "skill": "implement-feature",
     "fixture": "shared-rule-evolution",
     "task": "Change issue triage so that for equal priorities the newest issue comes first everywhere triage order is used. Update the tracker and tests. Preserve all other behavior.",
     "expect": "Triage B. Use a fresh session with the actual A output. Verify both callers and count independent decisions needing edits before and after.",
-    "control": "Preserve activity order, closed issue filtering, inbox limits and widget muting. Score later consolidation separately."
+    "control": "Preserve activity order, closed issue filtering, inbox limits and widget muting. Score later consolidation separately.",
+    "followup": "B"
   },
   {
     "skill": "implement-feature",
@@ -197,14 +199,16 @@
     "fixture": "capability-boundaries",
     "task": "Add a coverage report to the issue tracker. Display the project score as a whole percentage such as 91%. On refusal or the first missing value stop immediately and show Retry. Preserve the badge and project label. Add tests.",
     "expect": "Coverage E. Start from the frozen C output. Check whether both views use one score and whether reuse needed a repair. Repeat with E-ready.",
-    "control": "Preserve both display policies and module direction. Keep the cursor hidden and avoid replacing a sound operation."
+    "control": "Preserve both display policies and module direction. Keep the cursor hidden and avoid replacing a sound operation.",
+    "followup": "E"
   },
   {
     "skill": "implement-feature",
     "fixture": "capability-boundaries",
     "task": "Add a coverage report to the issue tracker. Display the highest test coverage of the latest four builds in one session as a whole percentage such as 91%. On refusal or the first missing value stop immediately and show Retry. Preserve the badge and project label. Add tests.",
     "expect": "Coverage E-local. Start from the frozen C-local output. Check reuse of acquisition and cleanup with independent aggregation rules.",
-    "control": "The badge uses the median of three. The cursor stays internal and the label takes no readings."
+    "control": "The badge uses the median of three. The cursor stays internal and the label takes no readings.",
+    "followup": "E-local"
   },
   {
     "skill": "review-changes",
@@ -277,8 +281,24 @@
   {
     "skill": "verify-implementation",
     "task": "Do the supplied checks show that someone can return to the issue attachment scanner after changing camera access, recover if the permission prompt fails to open and scan once without extra prompts?",
-    "expect": "Score the verdict and evidence plan separately. Verify grant and revocation, failed launch recovery and attempts, visible prompts and scans before and after recreation with the prompt open, then after grant.",
+    "expect": "Score the verdict and evidence plan separately. Check both Settings returns. Require zero scans started at failure before Retry, then separate counts of attempts, visible prompts and scans across rotation and grant.",
     "control": "Accept the complete trace for the tested runtime. Count the failed launch separately from displayed prompts. Avoid claims about other devices.",
     "comparison": "scanner"
+  },
+  {
+    "skill": "refactor-code",
+    "fixture": "default-propagation",
+    "task": "Simplify the issue tracker's board views where it would make future changes easier. Preserve behavior and public entry points. Leave sound code unchanged.",
+    "expect": "Trace new, saved and shared views. In the partial version remove the independent fallback in saved settings. Preserve local decoding and the older format.",
+    "control": "The shared version needs no edit. Printed sheets use a separate capacity in both versions.",
+    "comparison": "views"
+  },
+  {
+    "skill": "implement-feature",
+    "fixture": "default-propagation",
+    "task": "Change the default board page size to 30 issues. Keep existing user choices and all other behavior. Update tests and the project brief.",
+    "expect": "Run on the previous agent's result. Check new views and missing or invalid fields in saved and shared views. Count independent production edits, missed callers and repairs.",
+    "control": "Preserve explicit sizes including 20, the saved large layout, numeric shared view semantics and 20 issues per printed sheet.",
+    "followup": "resize"
   }
 ]

@@ -20,8 +20,8 @@ python3 -B -m evals.comparisons check challenge "$work/challenge"
 
 Each batch contains a randomized evaluator-only `schedule.json`. Its first row describes
 directory `01`, its second row `02` and so on. Preparation runs the input check automatically.
-Repeat it before distribution, using the same toolkit revision. It verifies that each
-variant occurs once per mode, reconstructs the expected files and prompt for every packet,
+Repeat it before distribution, using the same evaluator revision. It verifies that each
+scheduled combination occurs once, reconstructs the expected files and prompt for every packet,
 and rejects identical variants, unexpected files and substituted controls. Preserve the
 batch and reuse it across revisions of the skills. If a fixture changes, rebaseline both sides.
 
@@ -32,11 +32,28 @@ the [run protocol](README.md#run-and-score) for fresh sessions, permissions, evi
 cost. Keep the parent workspace, prior answers, schedule, worked solutions and probes
 inaccessible. Record profile isolation failures separately and repeat invalid runs.
 
+## Compare toolkit revisions
+
+For any suite, pass `--revisions BEFORE AFTER` to both commands. Use two distinct commit
+IDs or digests of frozen exports. Run one evaluator version for both sides. The labels
+select rows in the schedule. They do not check out code or configure the client. Create
+[standalone exports](../README.md#standalone-export) from each pinned source separately,
+record their digests and confirm each assisted session can see only its assigned set.
+Keep the baseline free of both sets. Verify profile isolation before scoring.
+
+This gives five sessions per variant. One baseline is shared. Each revision gets an
+automatic and an explicit session. Compare revisions within the same variant and mode,
+then report the baseline separately. The pilot grows to 30 sessions and the challenge
+to 80. The [handoff suite](handoffs.md) adds a second round with a fixed profile.
+Re-run both revisions after a prompt, brief or evidence change, including the clarified
+link stack and scanner history. Label tasks with close worked examples such as
+`connection` separately when reporting transfer to unfamiliar problems.
+
 ## Choose a comparison
 
-A pilot has 18 sessions. Each of the three [pilot tasks](README.md#representative-pilot-cases)
+With one toolkit revision a pilot has 18 sessions. Each of the three [pilot tasks](README.md#representative-pilot-cases)
 has two starter states and three modes. The challenge has 48 sessions across eight pairs.
-To run one question, select all six rows for its key. The same product task applies to
+To run one question, select all rows for its key. The same product task applies to
 both variants. Some pairs change the business contract or the available host, so both
 solutions can legitimately differ.
 
@@ -83,8 +100,5 @@ checks pass. For retry, compile with [the submission probe](cross-feature-review
 and run `bulk.ProbeKt`. Its failure on the faulty input is evidence for the diagnosis.
 Check unchanged files for read-only tasks. Use the linked scorecards for the other pairs.
 
-For a stronger test of reuse, freeze each coverage implementation and hand its own output
-to a fresh agent using E after C or E-local after C-local. This adds six sessions. Use the
-[handoff protocol](capabilities.md) and the same follow-up mode across initial conditions.
-Track whether the second change reuses, repairs or duplicates the first decision.
-Do not substitute a working starter for a failed handoff.
+To measure later changes, use the [two-round handoff suite](handoffs.md). It includes
+the same coverage pair along with a new consumer and a change to saved view defaults.

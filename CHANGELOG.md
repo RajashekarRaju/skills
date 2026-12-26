@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Check which effects have started before recovery. Clarify link startup and scanner evidence.
+  Compare two toolkit revisions on identical tasks and [hand off real results](evals/handoffs.md)
+  for changes to issue ordering, coverage reports and saved board views.
+
 - Trace pending work through production callers, distinguish reachable failures from risks,
   and request a regression check in diagnosis-only reports. Add session lifetime trials and
   [matched comparisons](evals/comparisons.md) with validated starting inputs.
