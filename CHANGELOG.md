@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 2026.12.26
+
+**Upgrade.** All 16 skill names and installer commands are unchanged. Update the pinned
+checkout and restart the client. Regenerate standalone exports to include the revised
+guidance and examples. For evaluation scripts, update fixture paths using the
+[suite index](evals/README.md) and the case IDs below. Start new comparisons with
+the same inputs on both revisions.
+
+### Changes
+
 - Check which effects have started before recovery. Clarify link startup and scanner evidence.
   Compare two toolkit revisions on identical tasks and [hand off real results](evals/handoffs.md)
   for changes to issue ordering, coverage reports and saved board views.

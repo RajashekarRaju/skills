@@ -4,18 +4,18 @@ A personal engineering toolkit for Kotlin, Android, Jetpack Compose and Material
 one agent and sixteen focused skills. The toolkit lives outside your apps. It adds no runtime
 dependency to a consuming project.
 
-**2026.12.22 · Apache 2.0 · Codex first**
+**2026.12.26 · Apache 2.0 · Codex first**
 
 [Decisions](docs/decisions/0001-toolkit.md) · [Engineering baseline](docs/decisions/0002-engineering.md) · [Working agreement](workflows/delivery.md) · [Evaluation strategy](evals/README.md)
 
-## Install 2026.12.22
+## Install 2026.12.26
 
 Use Git, Python 3.9+ and a POSIX shell on macOS or Linux. For a fresh install, clone the release tag
 into a stable path outside your applications. Then run the local checks and preview the skill links.
 
 ```sh
 mkdir -p ~/Developer
-git clone --branch 2026.12.22 https://github.com/RajashekarRaju/skills.git ~/Developer/skills
+git clone --branch 2026.12.26 https://github.com/RajashekarRaju/skills.git ~/Developer/skills
 cd ~/Developer/skills
 sh scripts/check.sh
 sh install.sh
@@ -53,12 +53,12 @@ Changes in the linked checkout become visible on reload. Keep everyday edits in 
 development checkout.
 
 From the checkout your skills link to, record the current commit with `git rev-parse HEAD`. Fetch
-the chosen release with `git fetch origin tag 2026.12.22`. Review its diff, including scripts and
+the chosen release with `git fetch origin tag 2026.12.26`. Review its diff, including scripts and
 permission changes, and run the checks in a separate checkout at the candidate tag. Then switch
 the linked checkout to the verified tag and check it again.
 
 ```sh
-git switch --detach refs/tags/2026.12.22
+git switch --detach refs/tags/2026.12.26
 sh scripts/check.sh
 sh install.sh
 ```
