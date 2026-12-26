@@ -4,18 +4,18 @@ A personal engineering toolkit for Kotlin, Android, Jetpack Compose and Material
 one agent and sixteen focused skills. The toolkit lives outside your apps. It adds no runtime
 dependency to a consuming project.
 
-**2026.12.22 · Apache 2.0 · Codex first**
+**2026.12.26 · Apache 2.0 · Codex first**
 
 [Decisions](docs/decisions/0001-toolkit.md) · [Engineering baseline](docs/decisions/0002-engineering.md) · [Working agreement](workflows/delivery.md) · [Evaluation strategy](evals/README.md)
 
-## Install 2026.12.22
+## Install 2026.12.26
 
 Use Git, Python 3.9+ and a POSIX shell on macOS or Linux. For a fresh install, clone the release tag
 into a stable path outside your applications. Then run the local checks and preview the skill links.
 
 ```sh
 mkdir -p ~/Developer
-git clone --branch 2026.12.22 https://github.com/RajashekarRaju/skills.git ~/Developer/skills
+git clone --branch 2026.12.26 https://github.com/RajashekarRaju/skills.git ~/Developer/skills
 cd ~/Developer/skills
 sh scripts/check.sh
 sh install.sh
@@ -53,12 +53,12 @@ Changes in the linked checkout become visible on reload. Keep everyday edits in 
 development checkout.
 
 From the checkout your skills link to, record the current commit with `git rev-parse HEAD`. Fetch
-the chosen release with `git fetch origin tag 2026.12.22`. Review its diff, including scripts and
+the chosen release with `git fetch origin tag 2026.12.26`. Review its diff, including scripts and
 permission changes, and run the checks in a separate checkout at the candidate tag. Then switch
 the linked checkout to the verified tag and check it again.
 
 ```sh
-git switch --detach refs/tags/2026.12.22
+git switch --detach refs/tags/2026.12.26
 sh scripts/check.sh
 sh install.sh
 ```
@@ -87,9 +87,10 @@ Export outside the checkout into a new directory whose final name matches the sk
 python3 scripts/toolkit.py export kotlin-concurrency ../dist/kotlin-concurrency
 ```
 
-The result includes focused references, the agreement, license and attribution. Export is local
-only. Regenerate after changes. Do not install duplicate names. Direct copying of the source skill
-directory alone omits shared references.
+The result includes focused references, the agreement, license and attribution. Relevant guidance
+links to optional worked examples in Markdown. Their excerpts are checked against the executable
+fixtures and can be read offline. Export is local only. Regenerate after changes. Do not install
+duplicate names. Direct copying of the source skill directory alone omits shared references.
 
 ## Choose an entry point
 
@@ -106,7 +107,7 @@ check automatic selection. Record activation as unknown when the client provides
 |------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
 | [kotlin-concurrency](skills/kotlin-concurrency/SKILL.md)               | Reviewing cancellation, stale callbacks, coroutine lifetimes, data races, or Flow and Channel delivery in Kotlin.           |
 | [kotlin-api-design](skills/kotlin-api-design/SKILL.md)                 | Designing or reviewing Kotlin signatures, type boundaries, public visibility, extension receivers, or caller compatibility. |
-| [compose-state-and-effects](skills/compose-state-and-effects/SKILL.md) | Diagnosing lost actions, duplicate launches, incorrect Compose state ownership, restoration, or effect restarts.            |
+| [compose-state-and-effects](skills/compose-state-and-effects/SKILL.md) | Mapping Compose screen state and UI intents or diagnosing ownership, lost actions, launches, restoration and effects.       |
 | [compose-component-design](skills/compose-component-design/SKILL.md)   | Designing a reusable composable, reviewing modifier placement, public parameters, optional slots or component ownership.    |
 | [compose-performance](skills/compose-performance/SKILL.md)             | Diagnosing jank, unnecessary recomposition, expensive layout or drawing, or a suspected stability regression.               |
 | [compose-animations](skills/compose-animations/SKILL.md)               | Choosing Compose motion APIs, coordinating transitions or fixing interruptions, gesture handoff and exit behavior.          |
@@ -118,7 +119,7 @@ check automatic selection. Record activation as unknown when the client provides
 | [implement-feature](skills/implement-feature/SKILL.md)                 | Delivering an approved feature across application layers, including integration, error paths and verification.              |
 | [investigate-bug](skills/investigate-bug/SKILL.md)                     | Reproducing a defect, diagnosing an unexpected result or delivering a scoped regression fix.                                |
 | [refactor-code](skills/refactor-code/SKILL.md)                         | Simplifying existing code, moving responsibilities or removing duplication while preserving behavior.                       |
-| [review-changes](skills/review-changes/SKILL.md)                       | Reviewing a diff, branch or implementation for correctness, scope, test gaps and standards compliance.                      |
+| [review-changes](skills/review-changes/SKILL.md)                       | Reviewing a codebase, implementation, branch or diff for correctness, maintainability, architecture and test gaps.         |
 | [verify-implementation](skills/verify-implementation/SKILL.md)         | Checking readiness, verifying a fix, selecting acceptance tests or auditing evidence before completion.                     |
 
 ## Verification and boundaries
@@ -126,9 +127,25 @@ check automatic selection. Record activation as unknown when the client provides
 The local suite checks this repository's restricted metadata format, simple local Markdown file
 links, required reference cycles, coverage of evaluation cases, install conflict handling, rollback
 and standalone exports. It runs a [Python contract example](examples/request_generation.py) for
-stale asynchronous responses. This models event order only. It does not test coroutine scheduling,
-Android or a real product. Add compiler-backed Kotlin fixtures when a supported build environment is
-available.
+stale asynchronous responses. With `kotlinc` (1.5+) and `java` on PATH it also compiles and runs
+the [connection mapper](examples/connection/ConnectionStateMapper.kt), the
+[resolution review entry](examples/resolutions/ResolutionEntry.kt) and their structurally faulty counterparts
+in temporary directories.
+
+The [engineering evaluation suite](evals/README.md) organizes twelve Kotlin fixture families by the
+engineering decision under test. They form a single Kotlin issue tracker with a
+[workflow test](evals/TrackerFlow.kt). Start with the index to find an example of [dependency scopes](evals/dependency-scopes/test/IssueTrackerTest.kt),
+[exhaustive state mapping](evals/exhaustive-state-mapping/assignment/README.md) or
+[cross-feature review](evals/cross-feature-review/README.md).
+The [implementation and review trials](evals/capabilities.md) include passing one agent's
+code to another for a follow-up change. Local checks verify the supplied projects and
+controls. The [matched comparisons](evals/comparisons.md) hold inputs fixed across toolkit
+revisions and skill-selection modes. [Fresh-agent handoffs](evals/handoffs.md) measure whether
+another agent can safely change the resulting code.
+
+Without the tools, local checks report a skip. The [release checklist](docs/releasing.md)
+requires `sh scripts/check.sh --release`, which fails if either tool is unavailable. These
+fixtures do not exercise coroutine scheduling, Android, Compose rendering or a real product.
 
 With the Codex CLI on PATH, optionally run `python3 -B scripts/discovery.py`. This probes the
 experimental app-server skill list in an isolated profile without running a model task. Discovery

@@ -10,7 +10,10 @@ optional controls and a trailing content lambda where useful. Apply the caller m
 root on every path. Order sizing, clipping, interaction and padding intentionally. A caller's outer
 margin and a control's inner hit area are different responsibilities.
 
-Keep product art local unless it represents a shared contract. Extract for cohesive responsibility,
-reuse, independent testing or complex drawing. Avoid wrappers that only forward arguments. Verify
-optional content, long labels, disabled state, accessibility and caller-supplied constraints.
-Preserve API compatibility.
+Keep product art local unless it represents a shared contract. For example, a chart can accept
+points, gaps and axis bounds. The feature selects the series, labels and accessible summary.
+The renderer computes pixel coordinates. Share the renderer when those drawing rules coincide.
+
+Extract for cohesive responsibility, reuse, independent testing or complex drawing. Avoid wrappers
+that only forward arguments. Verify optional content, long labels, disabled state, accessibility
+and caller-supplied constraints. Preserve API compatibility.

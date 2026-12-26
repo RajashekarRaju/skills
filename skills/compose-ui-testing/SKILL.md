@@ -12,6 +12,9 @@ Read the [working agreement](../../workflows/delivery.md)
 and [focused guidance](../../guidelines/testing/compose.md) relative to the real directory of this
 file. Resolve a symlinked skill directory first. If a reference is inaccessible, report the gap.
 
+Consult [Android ownership](../../guidelines/android/runtime.md) when testing destination
+lifetimes, platform results or restoration.
+
 ## Procedure
 
 1. State the behavior a user can observe and the smallest rendering or integration boundary that can
@@ -24,4 +27,5 @@ file. Resolve a symlinked skill directory first. If a reference is inaccessible,
 ## Evidence
 
 Prove the assertion would fail for a plausible defect. Check a negative case such as a disabled
-action. Report runtime, variant and any device coverage gap.
+action. For in-place recovery, assert the failure before navigating away. If retry is available,
+check its result and call count. Report runtime, variant and any device coverage gap.
