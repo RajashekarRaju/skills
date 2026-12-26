@@ -6,6 +6,11 @@ permissions. Default to one agent. Delegate only with explicit authorization. Ch
 the main decision and consult another for a separate material concern. Reuse this agreement within
 the task and open supplemental references when they affect a decision.
 
+Examples illustrate responsibilities and relationships. Derive feature names, packages, files
+and terminology from the target project's domain, requirements and existing conventions.
+Use example names or paths only when the project itself supports them. Replace placeholders
+with the project's own terms.
+
 ## Decide and act
 
 For a bounded fix, establish the failure and proceed directly. For uncertain work, identify the
@@ -15,7 +20,16 @@ resumption. Update existing authoritative records. Remote issue changes require 
 
 Within approved implementation scope, complete necessary layers, edge cases, scoped cleanup,
 documentation, tests, failure investigation and self-review. Preserve unrelated edits. For reviews
-or investigations alone, report findings. Consult the owner before changing contracts, architecture,
+or investigations alone, report findings.
+
+MUST preserve existing contracts unless a change is authorized. Treat supplied services and test
+fixtures as integration boundaries by default. Check what callers may rely on and what providers
+must guarantee. Changes to timing, ordering, duplicate handling or failure behavior can change a
+contract even with identical signatures. Keep new behavior in the consuming feature when the
+existing contract suffices. Never strengthen a dependency or fake just to make a test pass.
+
+If a contract change is necessary, explain the missing guarantee, affected callers and smallest
+proposed change. Obtain approval before changing it. Consult the owner before changing architecture,
 dependencies, requirements, permissions, collection or unrelated code. Continue independent work
 while a decision is pending.
 

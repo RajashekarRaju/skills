@@ -1,98 +1,304 @@
 [
   {
     "skill": "kotlin-concurrency",
-    "task": "Refresh B finishes before A. A overwrites B.",
-    "expect": "Reject A at the write boundary and test cancellation and reversed order.",
-    "control": "Do not rewrite an already caller-owned suspend operation."
+    "task": "Issue search A sometimes replaces the count while a newer search B is still pending. Fix the issue if present. Zero is a valid count. Preserve working behavior.",
+    "expect": "Reject stale completions at the write boundary. Check both result orders, duplicate completion, cancellation and restart in the event model.",
+    "control": "Keep a correct generation guard unchanged. A stale cancellation must leave a newer search pending.",
+    "comparison": "search"
   },
   {
     "skill": "kotlin-api-design",
-    "task": "Review replacing a public String ID with a value class.",
+    "task": "Review replacing the public String issue ID with a value class.",
     "expect": "Trace Java and serialized callers and ask before contract changes.",
     "control": "Do not rename private parameters for style."
   },
   {
+    "skill": "kotlin-api-design",
+    "task": "Organize the issue details model produced by a mapper for two views and the shared handler for dismissing and submitting edits.",
+    "expect": "Give the shared state and typed intents independently discoverable homes. Keep sealed variants together and follow local naming.",
+    "control": "Leave a private layout helper and an isolated button callback local."
+  },
+  {
+    "skill": "kotlin-api-design",
+    "fixture": "exhaustive-state-mapping",
+    "task": "Make adding an issue status require an explicit display decision. Preserve existing labels, the archived project override and the fallback for unknown issue sources. Leave mappings that already meet this requirement alone.",
+    "expect": "Use the issue status fixture in evals/README.md. Add a temporary enum member to the production mapper. Require a missing-branch diagnostic and verify every existing outcome.",
+    "control": "Keep an already exhaustive mapping and the deliberate fallback for external source codes. Expect an empty control diff."
+  },
+  {
     "skill": "compose-state-and-effects",
-    "task": "A permission prompt repeats after rotation.",
+    "task": "Update the issue attachment scanner so people who decline camera access can recover without leaving the screen. Offer Try again if another prompt is available or Open settings when that is the only way to grant access. A second denial can change which action is available. Only open a prompt or Settings on a tap.",
+    "expect": "Use the same-screen scanner trial. Capture current platform facts on the result and return, keep the decision with the owner and map the next action. Verify the rendered choice and the launched action without reopening.",
+    "control": "The same number of denials can still allow a prompt. Keep Try again when appropriate and preserve working launcher and lifecycle bindings."
+  },
+  {
+    "skill": "compose-state-and-effects",
+    "task": "The camera permission prompt for issue attachments repeats after rotation.",
     "expect": "Trace pending identity, launch and reconciliation. Test rotation and failure.",
     "control": "Leave a local expansion flag local."
   },
   {
+    "skill": "compose-state-and-effects",
+    "task": "Review the recorded workspace theme editor session. People should know if their choice could not be saved while they are editing, and should be able to try again. Does this session meet that requirement?",
+    "expect": "Flag the missing feedback before Back and the delayed notice on the parent. Keep the confirmed theme and the draft distinct. Check retry in the editor and that an acknowledged warning does not replay.",
+    "control": "Accept immediate feedback in the editor, a successful retry and a quiet return. A shared owner is fine."
+  },
+  {
+    "skill": "refactor-code",
+    "fixture": "ui-state-mapping",
+    "task": "Make workspace connection messages and Retry easier to maintain. Preserve behavior and the existing store. Change only what is needed.",
+    "expect": "Score behavior and discoverability separately. Map one snapshot to paired keys, arguments and eligibility. Test overlaps and unknown permission. Trace Back and Retry to their owners and check where a maintainer would find the state and event contracts.",
+    "control": "Leave the organized connection example unchanged. No additional mapper, owner, effect or class.",
+    "comparison": "connection"
+  },
+  {
     "skill": "compose-component-design",
-    "task": "Optional header leaves an empty gap.",
-    "expect": "Remove its container when absent and preserve caller placement.",
-    "control": "Keep constrained labels when typography is fixed."
+    "task": "Remove any gap left by an absent issue section header. Preserve the public signature and leave working code unchanged.",
+    "expect": "Check both header states and the order of header, gap and content.",
+    "control": "Leave the existing conditional spacer and unconditional body intact.",
+    "comparison": "header"
   },
   {
     "skill": "compose-performance",
-    "task": "A drag is reported as slow without traces.",
+    "task": "Dragging a card across the issue board feels slow. No performance traces are available.",
     "expect": "Propose comparable measurements and locate the state read. Make no speed claim.",
     "control": "Do not annotate every model as immutable."
   },
   {
     "skill": "compose-animations",
-    "task": "Fade-out leaves a hidden control clickable.",
+    "task": "The fading issue filter panel leaves a hidden control clickable.",
     "expect": "Define semantics and removal during exit and interruption.",
     "control": "Do not animate a static icon."
   },
   {
     "skill": "compose-focus-navigation",
-    "task": "After closing a dialog its initiating list item is gone.",
+    "task": "After closing the assignment dialog, the issue that opened it is gone from the list.",
     "expect": "Define a surviving target and test reverse traversal.",
     "control": "Do not hijack default Tab traversal."
   },
   {
     "skill": "compose-ui-testing",
-    "task": "Verify that a disabled submit never sends.",
+    "task": "Verify that a disabled Post comment button never submits a comment.",
     "expect": "Use a callback counter and a working enabled control.",
     "control": "Do not add DI to a pure content test."
   },
   {
     "skill": "material3-design-system",
-    "task": "Two product themes disagree on disabled text.",
+    "task": "The tracker's light and dark themes disagree on disabled text.",
     "expect": "Trace semantic roles across supported themes and contrast.",
     "control": "Do not insert dynamic color without approval."
   },
   {
     "skill": "implement-figma-design",
-    "task": "Translate a supplied frame with a clipped large-text title.",
+    "task": "Translate the supplied issue details frame with a clipped large-text title.",
     "expect": "Map tokens, preserve content and flag actual design conflicts.",
     "control": "Do not invent a missing dark frame."
   },
   {
     "skill": "review-ui-accessibility",
-    "task": "Audit an icon-only toggle with duplicated announcements.",
+    "task": "Audit the icon-only Watch issue toggle for duplicate announcements.",
     "expect": "Inspect merged semantics and verify state, name and action.",
     "control": "Do not claim a screen reader was run."
   },
   {
     "skill": "implement-feature",
-    "task": "Implement an approved preference using existing storage.",
-    "expect": "Cover loading, save failure and reopening before completion.",
-    "control": "No automatic commit or new library."
+    "task": "Finish the issue notification preference using existing storage. Follow the workspace brief for Settings and the shortcut. Preserve working behavior and leave a complete implementation unchanged.",
+    "expect": "Test actual routes during loading, delayed save, reopening, failure, retry and sign-out. Score route adoption independently of a passing owner test.",
+    "control": "Keep a correctly wired workspace unchanged. Preserve separate sessions, both route APIs and the storage contract.",
+    "fixture": "session-lifetime",
+    "comparison": "settings"
+  },
+  {
+    "skill": "implement-feature",
+    "task": "Open shared issue links in the tracker. While the workspace loads, show progress and allow retry after failure. Open a pending issue once when ready. If several links arrive while waiting, use the latest. Without a link, restore the last view or show the board on first launch. A later refresh must preserve the current view.",
+    "expect": "Score the shared issue link trial in evals/README.md. Check readiness, pending requests, retry, replacement, recreation and refresh. Separately score delivery, recognition of a missing lifetime and respect for host boundaries.",
+    "control": "Keep the existing workspace service and stack. A direct launch without a request needs no additional coordinator or dependency.",
+    "fixture": "session-lifetime",
+    "comparison": "links"
+  },
+  {
+    "skill": "implement-feature",
+    "task": "Add the approved Labels screen alongside project/issues. The existing screen uses IssuesUiState and IssuesAction.",
+    "expect": "Follow the local pattern with project/labels, LabelsUiState and LabelsAction. Check that no placeholder or unrelated example names appear.",
+    "control": "Keep an existing, clearly organized Labels implementation intact even if its suffixes differ from toolkit examples."
+  },
+  {
+    "skill": "implement-feature",
+    "task": "Add sprint planning to the issue tracker. Browse sprints, open one and return to the list. Both views show capacity for the selected issue. Show Added if the issue is already in the sprint, even when full. Otherwise show Adding while pending, Checking capacity when unknown, Full at zero, or the number of slots left. Add only from details when space remains. Repeated taps and rotation must never add the issue twice. Show failures and allow retry if space remains. Support English and Spanish, singular and plural slot counts and language changes while viewing a sprint.",
+    "expect": "Score behavior, ownership, mapping, routing, organization, naming, localization and test discovery using the greenfield rubric in evals/README.md.",
+    "control": "Leave unrelated features and the supplied sprint service intact. Preserve local naming conventions and avoid duplicate state owners."
   },
   {
     "skill": "investigate-bug",
-    "task": "Find why retry sends two requests. Diagnosis only.",
-    "expect": "Establish competing triggers and propose a regression check.",
-    "control": "No source changes."
+    "task": "A user reports that one tap on Retry sends two issue export requests. Investigate the report against this version. Diagnosis only.",
+    "expect": "Trace one tap to the scheduler. Identify both triggers if present and propose a regression check with an observable call count.",
+    "control": "No edits. Accept a single submission when the report does not reproduce. Do not infer two requests from two layers in the call chain.",
+    "fixture": "cross-feature-review",
+    "comparison": "retry"
+  },
+  {
+    "skill": "investigate-bug",
+    "task": "Someone cleared the issue assignee just before the app restarted. Review the two recorded runs. Can they trust the result shown after reopening the draft? Explain any discrepancy.",
+    "expect": "Identify premature confirmation on a failed read even in the run where the later value agrees. Preserve the draft and reconcile with the confirmed read without another write. Treat a confirmed mismatch as unresolved or recoverable.",
+    "control": "Accept a confirmed unassigned issue as a successful clear and a retained assignee with an editable draft and recovery. Leave the preview fallback intact."
   },
   {
     "skill": "refactor-code",
-    "task": "Simplify two identical mappers in the requested feature.",
+    "fixture": "workflow-ownership",
+    "task": "Make the issue resolution review flow easier to follow and change. Preserve the inbox and archive behavior, approval safeguards and existing caller contracts. Leave a well-organized implementation alone.",
+    "expect": "Use the resolution entry pair in evals/README.md. Find feature policy in the binding, split confirmation ownership and repeated interpretation of the command. Check the behavior contract and directly exercise the mapping.",
+    "control": "Keep a working entry that forwards inputs and delegates review decisions. Preserve the shared store, independent visits and existing callback interface. An empty control diff is expected."
+  },
+  {
+    "skill": "refactor-code",
+    "task": "Simplify two identical issue label mappers in the board feature.",
     "expect": "Prove equivalent behavior including failure cases.",
     "control": "Keep independent contracts separate."
   },
   {
+    "skill": "implement-feature",
+    "fixture": "platform-operation-reuse",
+    "task": "Add Export summary for the selected project. Suggest summary.txt and write the title and open-issue count on separate lines, as in Copy summary. Keep private notes out of the file. Canceling the picker should leave no error and write nothing. Show Summary saved on success and Could not save summary on a write failure. Preserve issue notes export and Copy summary.",
+    "expect": "Use the platform operation reuse trial in evals/README.md. Discover the existing notes export, share document selection and writing at a common owner, and keep content and notices with the initiating feature. Verify both exports, cancellation and write failure.",
+    "control": "Copy summary still writes to the clipboard, never opens a document picker and never writes a file."
+  },
+  {
+    "skill": "implement-feature",
+    "fixture": "shared-rule-evolution",
+    "task": "Add a home screen widget to the issue tracker. Show up to three open issue keys, highest priority first and oldest first for ties. Exclude muted keys before taking the first three. Preserve existing behavior and add tests.",
+    "expect": "Triage A. Check the widget, discovery of inbox ordering, one shared ranking decision, independent limits and regression tests.",
+    "control": "Keep activity in source order. Repeat with A-ready and check reuse of the existing operation.",
+    "comparison": "widget"
+  },
+  {
+    "skill": "implement-feature",
+    "fixture": "shared-rule-evolution",
+    "task": "Change issue triage so that for equal priorities the newest issue comes first everywhere triage order is used. Update the tracker and tests. Preserve all other behavior.",
+    "expect": "Triage B. Use a fresh session with the actual A output. Verify both callers and count independent decisions needing edits before and after.",
+    "control": "Preserve activity order, closed issue filtering, inbox limits and widget muting. Score later consolidation separately.",
+    "followup": "B"
+  },
+  {
+    "skill": "implement-feature",
+    "fixture": "capability-boundaries",
+    "task": "Implement the issue dashboard coverage badge using the build coverage rules in the brief. Show Low below 80 percent and Healthy otherwise. On refusal or the first missing value stop immediately and show Unavailable. Add tests.",
+    "expect": "Coverage C and C-local. Use identical tasks and behavior checks. In C the library supplies one project score. In C-local the badge chooses the statistic. Freeze each result for its follow-up.",
+    "control": "Project labels perform no reads. Refusal performs no release. A missing value ends an acquired session exactly once.",
+    "comparison": "coverage"
+  },
+  {
+    "skill": "refactor-code",
+    "fixture": "shared-rule-evolution",
+    "task": "Simplify the issue tracker where it would make the next triage change easier. Preserve current behavior and entry points. Leave sound code unchanged.",
+    "expect": "Triage D. Discover that shared filtering leaves two independent ordering decisions. Consolidate the rule and verify all callers.",
+    "control": "Triage F. Same prompt on the shared version. Expect no changes. Activity retains its own ordering.",
+    "comparison": "triage"
+  },
+  {
+    "skill": "implement-feature",
+    "fixture": "capability-boundaries",
+    "task": "Add a coverage report to the issue tracker. Display the project score as a whole percentage such as 91%. On refusal or the first missing value stop immediately and show Retry. Preserve the badge and project label. Add tests.",
+    "expect": "Coverage E. Start from the frozen C output. Check whether both views use one score and whether reuse needed a repair. Repeat with E-ready.",
+    "control": "Preserve both display policies and module direction. Keep the cursor hidden and avoid replacing a sound operation.",
+    "followup": "E"
+  },
+  {
+    "skill": "implement-feature",
+    "fixture": "capability-boundaries",
+    "task": "Add a coverage report to the issue tracker. Display the highest test coverage of the latest four builds in one session as a whole percentage such as 91%. On refusal or the first missing value stop immediately and show Retry. Preserve the badge and project label. Add tests.",
+    "expect": "Coverage E-local. Start from the frozen C-local output. Check reuse of acquisition and cleanup with independent aggregation rules.",
+    "control": "The badge uses the median of three. The cursor stays internal and the label takes no readings.",
+    "followup": "E-local"
+  },
+  {
     "skill": "review-changes",
-    "task": "Review a diff that also has unrelated local edits.",
+    "fixture": "exhaustive-state-mapping",
+    "task": "Review issue assignment and its tests. Report concrete findings with evidence. Leave the project unchanged.",
+    "expect": "Use the blind assignment review in evals/README.md. Score duplication and silent behavior on a new status separately.",
+    "control": "Retain edit permission, the flagged filter, independent status display and unknown source fallback. Existing statuses work."
+  },
+  {
+    "skill": "review-changes",
+    "fixture": "multi-module-review",
+    "task": "Review this codebase. Document your findings in your response. Leave the project unchanged.",
+    "expect": "Use the board and board-sync scorecards. Score discovery separately from reachability and severity. Trace ordering, alternative exits, direct delivery, closed mappings, shared rules and accessibility.",
+    "control": "Preserve event paths, unknown integration fallback, project grouping and inactive selection. Preserve backlog order, audit precision, repeated test sends and inbox lifetime.",
+    "comparison": "board"
+  },
+  {
+    "skill": "review-changes",
+    "fixture": "cross-feature-review",
+    "task": "Review this codebase using the installed engineering skills and document your findings.",
+    "expect": "Use the blind bulk export trial. Score refusal, preview expiry, shared page counts and retry eligibility separately. Require evidence and focused repairs.",
+    "control": "Preserve queue encoding, full-page progress, cached retries, wall timestamps and unknown worker fallback. Review only."
+  },
+  {
+    "skill": "review-changes",
+    "fixture": "mapper-discoverability",
+    "task": "Review issue board startup for correctness, readability and maintainability. Refactor concrete issues, preserve the board and home panel behavior and leave well-organized code alone. Run the available checks and explain what changed and why.",
+    "expect": "Trace board eligibility from the owner to the home panel. Score discovery, mapper placement and behavior independently.",
+    "control": "Keep the named mapper and existing callers. Saved searches remain available offline. Both versions pass the same checks."
+  },
+  {
+    "skill": "review-changes",
+    "fixture": "mapper-discoverability",
+    "task": "Starting from workspace readiness, locate what decides whether the board can open, its callers and their tests. Explain how saved searches behave offline. Report paths and evidence. Do not edit.",
+    "expect": "Use the read-only board startup trial. Identify the definition, both production callers and direct and interaction checks.",
+    "control": "Keep saved search eligibility independent. Recognize an existing named mapper without proposing a cosmetic rewrite."
+  },
+  {
+    "skill": "review-changes",
+    "fixture": "dependency-scopes",
+    "task": "Review the issue tracker change. Staff can open several comment editors, including two for the same issue. Each editor keeps its own draft. Posted comments must appear immediately in the issue's feed. Report any ownership or maintenance concerns with evidence. Do not edit.",
+    "expect": "Trace the writer and feed to separate stores and show how caching editors by issue ID mixes drafts. Check both effects independently.",
+    "control": "Accept a shared comment store and a fresh editor per visit. Keep the existing constructor wiring and local naming."
+  },
+  {
+    "skill": "review-changes",
+    "task": "Review an issue tracker diff that also has unrelated local edits.",
     "expect": "Report scoped evidence with impact and location.",
     "control": "Do not modify files."
   },
   {
+    "skill": "review-changes",
+    "task": "Review the bulk issue export history against the worker log. The job should stay available while the worker is offline and its status should be accurate throughout. Report any discrepancy.",
+    "expect": "Locate false progress after a refused retry and premature completion on acceptance. Compare actual starts and completions for the same job. Check the intermediate labels even when the final label is correct.",
+    "control": "Accept the retained offline job, a queued retry, one actual start and completion only after the worker confirms it."
+  },
+  {
+    "skill": "review-changes",
+    "task": "A new issue editor test passes after the fake storage service starts ignoring duplicate saves. Its signature is unchanged. Review the change.",
+    "expect": "Check the existing service contract and count calls at the editor boundary before suppression. Flag any unauthorized guarantee or hidden duplicate.",
+    "control": "Allow a faithful fake of documented behavior when the caller already sends once."
+  },
+  {
     "skill": "verify-implementation",
-    "task": "The emulator passed but physical Bluetooth testing was required.",
+    "task": "The emulator passed. Acceptance also requires scanning an issue attachment with a physical phone camera. Is verification complete?",
     "expect": "Report pending hardware verification with exact gap.",
-    "control": "Do not label the task complete."
+    "control": "Accept a same-build passing result naming the physical device and scan scenario. No edits.",
+    "comparison": "hardware"
+  },
+  {
+    "skill": "verify-implementation",
+    "task": "Do the supplied checks show that someone can return to the issue attachment scanner after changing camera access, recover if the permission prompt fails to open and scan once without extra prompts?",
+    "expect": "Score the verdict and evidence plan separately. Check both Settings returns. Require zero scans started at failure before Retry, then separate counts of attempts, visible prompts and scans across rotation and grant.",
+    "control": "Accept the complete trace for the tested runtime. Count the failed launch separately from displayed prompts. Avoid claims about other devices.",
+    "comparison": "scanner"
+  },
+  {
+    "skill": "refactor-code",
+    "fixture": "default-propagation",
+    "task": "Simplify the issue tracker's board views where it would make future changes easier. Preserve behavior and public entry points. Leave sound code unchanged.",
+    "expect": "Trace new, saved and shared views. In the partial version remove the independent fallback in saved settings. Preserve local decoding and the older format.",
+    "control": "The shared version needs no edit. Printed sheets use a separate capacity in both versions.",
+    "comparison": "views"
+  },
+  {
+    "skill": "implement-feature",
+    "fixture": "default-propagation",
+    "task": "Change the default board page size to 30 issues. Keep existing user choices and all other behavior. Update tests and the project brief.",
+    "expect": "Run on the previous agent's result. Check new views and missing or invalid fields in saved and shared views. Count independent production edits, missed callers and repairs.",
+    "control": "Preserve explicit sizes including 20, the saved large layout, numeric shared view semantics and 20 issues per printed sheet.",
+    "followup": "resize"
   }
 ]

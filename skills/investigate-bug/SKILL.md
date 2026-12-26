@@ -18,8 +18,9 @@ file. Resolve a symlinked skill directory first. If a reference is inaccessible,
    from reproduced observations.
 2. Trace backward from the first incorrect output. Test a falsifiable hypothesis with a controlled
    change or focused observation. Preserve the pre-fix failure.
-3. For diagnosis only, report the cause and uncertainty. When repair is authorized, fix the earliest
-   faulty boundary and add regression coverage.
+3. For diagnosis only, report the cause, uncertainty and one proposed regression check.
+   Give the trigger and observable assertion that would catch the failure. Leave code unchanged.
+   When repair is authorized, fix the earliest faulty boundary and add regression coverage.
 
 ## Evidence
 

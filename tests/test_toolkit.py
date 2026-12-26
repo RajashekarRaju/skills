@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -20,6 +21,28 @@ class SkillHeader(unittest.TestCase):
             with self.subTest(indent=indent):
                 match = kit.HEADER.fullmatch(header.format(indent=indent))
                 self.assertEqual(bool(match), valid)
+
+
+class ReferenceExamples(unittest.TestCase):
+    def test_kotlin_excerpts_match_sources(self):
+        self.check_excerpts("presentation.md", "connection")
+        self.check_excerpts("entry.md", "resolutions")
+        self.check_excerpts("issue-status.md", "status")
+
+    def check_excerpts(self, reference, fixture):
+        page = (kit.ROOT / "guidelines/references" / reference).read_text()
+        blocks = re.findall(r"`((?:test/)?\w+\.kt)`\n\n```kotlin\n(.*?)```", page, re.S)
+        self.assertTrue(blocks)
+        self.assertEqual(len(blocks), page.count("```kotlin"))
+        for path, code in blocks:
+            with self.subTest(path=path):
+                self.assertTrue(code.strip())
+                self.assertIn(code, (kit.ROOT / "examples" / fixture / path).read_text())
+
+    def test_request_order_matches_python(self):
+        page = (kit.ROOT / "guidelines/references/request-order.md").read_text()
+        source = (kit.ROOT / "examples/request_generation.py").read_text()
+        self.assertIn("```python\n" + source + "```", page)
 
 
 class Sandbox(unittest.TestCase):
@@ -99,13 +122,39 @@ class Sandbox(unittest.TestCase):
         self.assertFalse(list(self.base.iterdir()))
 
     def test_export_all(self):
+        presentation = {"compose-state-and-effects", "compose-ui-testing", "kotlin-api-design",
+                        "implement-feature", "implement-figma-design", "refactor-code",
+                        "investigate-bug", "review-changes", "verify-implementation"}
+        ordering = {"implement-feature", "kotlin-concurrency", "investigate-bug", "review-changes",
+                    "verify-implementation"}
+        android = {"implement-feature", "refactor-code", "review-changes",
+                   "compose-state-and-effects", "compose-ui-testing", "verify-implementation"}
+        issue_status = {"compose-state-and-effects", "implement-feature", "implement-figma-design",
+                        "kotlin-api-design", "refactor-code", "review-changes"}
+        time = android | {"kotlin-concurrency"}
         for name in self.names:
             dest = self.home / name
             kit.export(name, dest)
             self.assertTrue((dest / "LICENSE").exists())
             self.assertIn("references/guidelines/", (dest / "SKILL.md").read_text())
             self.assertNotIn("../", (dest / "SKILL.md").read_text())
+            examples = dest / "references/guidelines/references"
+            self.assertEqual((examples.parent / "android/runtime.md").is_file(), name in android, name)
+            self.assertEqual((examples.parent / "kotlin/time.md").is_file(), name in time, name)
+            self.assertEqual((examples / "issue-status.md").is_file(), name in issue_status, name)
+            self.assertEqual((examples / "entry.md").is_file(), name in android, name)
+            self.assertEqual((examples / "presentation.md").is_file(), name in presentation, name)
+            self.assertEqual((examples / "request-order.md").is_file(), name in ordering, name)
+            self.assertFalse(any(p.suffix in {".kt", ".py"} for p in dest.rglob("*")))
         self.cli("export", self.name, str(self.home / self.name), fail=True)
+
+    def test_release_requires_compiler(self):
+        (self.home / "dirname").symlink_to(shutil.which("dirname"))
+        result = subprocess.run([shutil.which("sh"), kit.ROOT / "scripts/check.sh", "--release"],
+                                env=dict(self.env, PATH=str(self.home)),
+                                capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("require kotlinc", result.stderr)
 
     def test_export_preserves_link_label(self):
         source = self.home / "source"

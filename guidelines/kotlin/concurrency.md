@@ -5,6 +5,7 @@ call should normally finish or cancel with its caller. Awaiting a job launched i
 scope does not transfer ownership. Work that should survive navigation needs a longer-lived owner, a
 stop path and an observable outcome. Keep blocking work off the main thread, inject testable
 dispatchers or clocks where useful, and close registrations on cancellation.
+For deadlines, timeouts or elapsed intervals, select the source using [time guidance](time.md).
 
 ## Select by failure mode
 
@@ -28,3 +29,6 @@ Reject stale asynchronous results by request identity at the write boundary. Do 
 cancellation into a business failure. Narrow error catches and preserve cancellation in broad
 handlers. Bound cleanup work. Test a late result, duplicate callback, consumer gap, partial failure
 and teardown with controlled scheduling.
+
+When a late completion can overwrite a newer result, consult the
+[request ordering example](../references/request-order.md) if the write boundary is unclear.
