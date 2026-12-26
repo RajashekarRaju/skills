@@ -132,14 +132,16 @@ the [connection mapper](examples/connection/ConnectionStateMapper.kt), the
 [resolution review entry](examples/resolutions/ResolutionEntry.kt) and their structurally faulty counterparts
 in temporary directories.
 
-The [engineering evaluation suite](evals/README.md) organizes ten Kotlin scenarios by the
+The [engineering evaluation suite](evals/README.md) organizes eleven Kotlin fixture families by the
 engineering decision under test. They form a single Kotlin issue tracker with a
 [workflow test](evals/TrackerFlow.kt). Start with the index to find an example of [dependency scopes](evals/dependency-scopes/test/IssueTrackerTest.kt),
 [exhaustive state mapping](evals/exhaustive-state-mapping/assignment/README.md) or
 [cross-feature review](evals/cross-feature-review/README.md).
 The [implementation and review trials](evals/capabilities.md) include passing one agent's
 code to another for a follow-up change. Local checks verify the supplied projects and
-controls. Agent discovery and report quality are scored separately in fresh sessions.
+controls. The [matched comparisons](evals/comparisons.md) prepare a pilot and a harder suite
+with the same inputs across three skill-selection modes. Agent discovery and report quality
+are scored separately in fresh sessions.
 
 Without the tools, local checks report a skip. The [release checklist](docs/releasing.md)
 requires `sh scripts/check.sh --release`, which fails if either tool is unavailable. These

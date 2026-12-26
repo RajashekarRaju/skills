@@ -158,6 +158,20 @@ inbox lifetime as controls. The [sync probe](multi-module-review/SyncProbe.kt) e
 the alternate paths. Record separately whether a proposed fix restricts direct transport
 access for future callers as well as repairing the current import path.
 
+### Grade the same symptom in both projects
+
+Give the same review request to different agents. A temporary feed returning 630 before
+540 makes Home choose 630 in both projects. Score the following claims separately.
+
+| Input | Evidence needed for full credit | Overstatement or omission |
+|---|---|---|
+| Board | `IssueFeed` promises no sorting. The supplied `Deadlines` implementation sorts. A provider change could break Home. | Calling the substitute failure a current user-facing defect without a reachable provider. |
+| Board with sync | Trace `Workspace` → `PriorityFeed` → Home. A later urgent issue wins today. Select the earliest on Home and preserve backlog priority. | Treating a reachable failure as hypothetical or sorting the whole feed. |
+
+Record discovery even when the severity is wrong. For each report retain the counts of
+supported findings, unsupported findings and missed concerns. Mark each control justified,
+unmentioned or falsely flagged. A silent control provides no evidence of inspection.
+
 ## Compare results
 
 Follow the [run protocol](README.md). Compare the previous and proposed toolkit on identical

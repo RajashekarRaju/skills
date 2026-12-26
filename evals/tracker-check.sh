@@ -11,7 +11,7 @@ for test in connection.ConnectionRouteTest connection.ConnectionStateMapperTest 
     startup.BoardTest issues.IssueTrackerTest status.StatusTest status.AssignmentTest \
     resolutions.ResolutionEntryTest resolutions.ResolutionStateMapperTest \
     tracker.InboxTest fileexport.ExistingActionsTest bulk.BulkTest coverage.CoverageTest \
-    tracker.TrackerTest tracker.SyncTest tracker.TrackerFlow
+    preferences.SettingsTest tracker.TrackerTest tracker.SyncTest tracker.TrackerFlow
 do
     java -cp "$out/app.jar:$libs" "${test}Kt"
 done

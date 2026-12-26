@@ -13,6 +13,7 @@ PROJECTS = CASES + REVIEWS + ("tracker",)
 BOUNDARIES = ROOT / "capability-boundaries"
 SHARED_RULES = ROOT / "shared-rule-evolution"
 MODULE_REVIEW = ROOT / "multi-module-review"
+SESSION = ROOT / "session-lifetime"
 BRIEFS = {
     "C": "The coverage service publishes one project score, the median of the latest three "
          "build percentages in one session. Every consumer uses that score. Individual build "
@@ -66,6 +67,10 @@ def assemble_tracker(project):
         feature(ROOT / folder, name)
         feature(ROOT / folder / "control", name)
     feature(ROOT / "platform-operation-reuse", "fileexport")
+    feature(SESSION / "project/src", "preferences")
+    shutil.copy2(SESSION / "project/test/SettingsTest.kt", tests)
+    for name in ("Window.kt", "IssueLinks.kt"):
+        shutil.copy2(SESSION / "links" / name, app / "startup")
     shutil.copy2(ROOT / "exhaustive-state-mapping/test/StatusTest.kt", tests)
     assignment = ROOT / "exhaustive-state-mapping/assignment"
     for name in ("details", "triage"):
@@ -73,6 +78,7 @@ def assemble_tracker(project):
     shutil.copy2(assignment / "test/AssignmentTest.kt", tests)
     bulk = ROOT / "cross-feature-review/project"
     shutil.copytree(bulk / "src", app / "bulk")
+    shutil.copy2(ROOT / "cross-feature-review/retry/RetryPanel.kt", app / "bulk/retry")
     shutil.copy2(bulk / "test/BulkTest.kt", tests)
 
     with tempfile.TemporaryDirectory() as tmp:

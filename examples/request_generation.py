@@ -14,6 +14,12 @@ def start(state):
     return State(state.generation + 1, True)
 
 
+def cancel(state, generation):
+    if generation != state.generation:
+        return state
+    return replace(state, pending=False)
+
+
 def complete(state, generation, value):
     if not state.pending or generation != state.generation:
         return state
@@ -28,4 +34,10 @@ if __name__ == "__main__":
     assert result.value == 0 and not result.pending
     assert complete(result, first.generation, 2) == result
     assert complete(result, second.generation, 3) == result
-    print("Passed: supersession, zero, late result and duplicate completion")
+    assert cancel(second, first.generation) == second
+    canceled = cancel(second, second.generation)
+    assert not canceled.pending
+    assert complete(canceled, second.generation, 8) == canceled
+    restarted = start(canceled)
+    assert complete(restarted, second.generation, 8) == restarted
+    print("Passed supersession, zero, duplicates, cancellation and restart")

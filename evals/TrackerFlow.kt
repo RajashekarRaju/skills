@@ -12,8 +12,11 @@ import resolutions.ResolutionEntry
 import resolutions.ResolutionKey
 import resolutions.Resolutions
 import resolutions.Source
-import startup.BoardOwner
 import startup.BoardState
+import startup.Link
+import startup.View
+import startup.Window
+import startup.WorkspaceLoader
 import startup.WorkspaceStatus
 import status.IssueStatus
 import status.details.showAssign
@@ -22,13 +25,20 @@ import workspace.Workspace
 // A team opens a linked issue, reviews a fix and shares the result.
 fun main() {
     val issue = Issue("APP-42", "Fix icon", dueMinute = 540)
-    val board = BoardOwner(WorkspaceStatus.Offline, pending = issue.key)
+    val service = WorkspaceLoader(WorkspaceStatus.Offline)
+    val receipts = mutableListOf<String>()
+    val window = Window(service, { receipts.add(it) })
+    val link = Link("open-42", issue.key)
     val offline = Snapshot("Mobile", unsupported = false, failed = true, waiting = false,
         reconnecting = false, retryAllowed = true)
-    check(offline.toConnectionState().canRetry && board.state == BoardState.Retry)
-    board.workspaceChanged(WorkspaceStatus.Available)
-    val key = checkNotNull((board.state as BoardState.Ready).pendingIssue)
-    board.acknowledge(key)
+    check(offline.toConnectionState().canRetry && window.render(link) == BoardState.Retry)
+    window.retry()
+    service.status = WorkspaceStatus.Available
+    window.render(link)
+    val restored = window.recreate()
+    restored.render(link.copy())
+    val key = (restored.stack.single() as View.Details).issue
+    check(key == issue.key && receipts == listOf(link.requestId))
 
     val items = listOf(TriageItem(key, priority = 3, created = 1))
     val workspace = Workspace(listOf(issue)) { }
@@ -62,5 +72,9 @@ fun main() {
     fileexport.SummaryScreen { clipboard.add(it) }.copySummary(summary)
     check(clipboard == listOf("Mobile\nOpen issues: 0"))
     check(bulk.startExport(bulk.JobQueue { true }, key, items.size) == "Queued")
+    // A background export failed. Retry it once from the project summary.
+    val attempts = mutableListOf<String>()
+    check(bulk.RetryPanel(bulk.JobQueue { attempts.add(it) }, key, items.size).tapRetry() == "Export queued")
+    check(attempts.size == 1)
     println("Passed $key from workspace startup through review and export")
 }

@@ -42,13 +42,9 @@ elapsed intervals or calendar rules.
 
 ## Evidence
 
-Exercise the accepted behavior through the real integration boundary where available. Drive
-interactions from the caller and observe what reaches the dependency. If the action can fail,
-exercise failure and recovery from the initiating screen or caller. Review the full patch for
-unapproved contract changes and unrelated work.
-
-Before finishing, [run the applicable project checks](../../guidelines/testing/evidence.md) and
-report any gaps.
+Use the [evidence guide](../../guidelines/testing/evidence.md) to test caller adoption,
+pending work and recovery through the product entry point. Run the applicable project checks
+and report any gaps. Review the full patch for unapproved contract changes and unrelated work.
 
 - For a capability added, extended or moved, locate its implementation, callers and tests by
   name. Check that affected callers use the contract and leave its shared decisions to the owner.

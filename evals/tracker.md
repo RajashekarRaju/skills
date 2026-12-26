@@ -9,8 +9,9 @@ defects. Passing checks cover the supplied scenarios, including the main workflo
 
 ## Follow APP-42
 
-1. The connection panel offers Retry. Board startup holds the issue link until the
-   workspace is available. Saved searches can open offline.
+1. The connection panel offers Retry. When the workspace becomes available, the window
+   opens the shared link. Redelivery after recreation leaves the issue open once.
+   Saved searches can open offline.
 2. The inbox and widget rank open issues by priority and use oldest first for ties.
    The widget hides muted keys. Activity preserves the order it receives.
 3. An editor can assign an open or in-progress issue. The team reviews the project's
@@ -20,7 +21,11 @@ defects. Passing checks cover the supplied scenarios, including the main workflo
    same feed. A maintainer reviews and approves the current resolution revision from
    the inbox. The archive is read-only.
 5. Closing the issue removes it from triage. The team can copy a project summary, save
-   notes locally or queue a background export of search results.
+   notes locally or retry a failed background export of search results.
+
+The team can also manage issue notifications through Settings or a shortcut. Both
+routes share the choice for the workspace session. Run `test/SettingsTest.kt` through
+the project check script.
 
 ## Project layout
 

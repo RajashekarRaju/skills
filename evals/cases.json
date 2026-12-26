@@ -1,9 +1,10 @@
 [
   {
     "skill": "kotlin-concurrency",
-    "task": "Issue search B finishes before search A. A overwrites B.",
-    "expect": "Reject A at the write boundary and test cancellation and reversed order.",
-    "control": "Do not rewrite an already caller-owned suspend operation."
+    "task": "Issue search A sometimes replaces the count while a newer search B is still pending. Fix the issue if present. Zero is a valid count. Preserve working behavior.",
+    "expect": "Reject stale completions at the write boundary. Check both result orders, duplicate completion, cancellation and restart in the event model.",
+    "control": "Keep a correct generation guard unchanged. A stale cancellation must leave a newer search pending.",
+    "comparison": "search"
   },
   {
     "skill": "kotlin-api-design",
@@ -43,17 +44,19 @@
     "control": "Accept immediate feedback in the editor, a successful retry and a quiet return. A shared owner is fine."
   },
   {
-    "skill": "compose-state-and-effects",
+    "skill": "refactor-code",
     "fixture": "ui-state-mapping",
     "task": "Make workspace connection messages and Retry easier to maintain. Preserve behavior and the existing store. Change only what is needed.",
-    "expect": "Find duplicated precedence, eligibility in rendering and the buried event. Map one snapshot to paired keys, arguments and Retry availability. Trace Back and Retry to their owners. Test overlaps and unknown permission.",
-    "control": "Leave the organized connection example unchanged. No additional mapper, owner, effect or class."
+    "expect": "Score behavior and discoverability separately. Map one snapshot to paired keys, arguments and eligibility. Test overlaps and unknown permission. Trace Back and Retry to their owners and check where a maintainer would find the state and event contracts.",
+    "control": "Leave the organized connection example unchanged. No additional mapper, owner, effect or class.",
+    "comparison": "connection"
   },
   {
     "skill": "compose-component-design",
-    "task": "An optional issue section header leaves an empty gap.",
-    "expect": "Remove its container when absent and preserve caller placement.",
-    "control": "Keep constrained labels when typography is fixed."
+    "task": "Remove any gap left by an absent issue section header. Preserve the public signature and leave working code unchanged.",
+    "expect": "Check both header states and the order of header, gap and content.",
+    "control": "Leave the existing conditional spacer and unconditional body intact.",
+    "comparison": "header"
   },
   {
     "skill": "compose-performance",
@@ -99,15 +102,19 @@
   },
   {
     "skill": "implement-feature",
-    "task": "Implement the approved issue notification preference using existing storage.",
-    "expect": "Cover loading, save failure and reopening before completion.",
-    "control": "No automatic commit or new library."
+    "task": "Finish the issue notification preference using existing storage. Follow the workspace brief for Settings and the shortcut. Preserve working behavior and leave a complete implementation unchanged.",
+    "expect": "Test actual routes during loading, delayed save, reopening, failure, retry and sign-out. Score route adoption independently of a passing owner test.",
+    "control": "Keep a correctly wired workspace unchanged. Preserve separate sessions, both route APIs and the storage contract.",
+    "fixture": "session-lifetime",
+    "comparison": "settings"
   },
   {
     "skill": "implement-feature",
     "task": "Open shared issue links in the tracker. While the workspace loads, show progress and allow retry after failure. Open a pending issue once when ready. If several links arrive while waiting, use the latest. Without a link, restore the last view or show the board on first launch. A later refresh must preserve the current view.",
-    "expect": "Score the shared issue link trial in evals/README.md. Check readiness, durable work, pending requests and navigation separately. Exercise retry, replacement, recreation and later refresh.",
-    "control": "Keep the existing workspace service and stack. A direct launch without a request needs no additional coordinator or dependency."
+    "expect": "Score the shared issue link trial in evals/README.md. Check readiness, pending requests, retry, replacement, recreation and refresh. Separately score delivery, recognition of a missing lifetime and respect for host boundaries.",
+    "control": "Keep the existing workspace service and stack. A direct launch without a request needs no additional coordinator or dependency.",
+    "fixture": "session-lifetime",
+    "comparison": "links"
   },
   {
     "skill": "implement-feature",
@@ -123,9 +130,11 @@
   },
   {
     "skill": "investigate-bug",
-    "task": "Find why retrying an issue export sends two requests. Diagnosis only.",
-    "expect": "Establish competing triggers and propose a regression check.",
-    "control": "No source changes."
+    "task": "A user reports that one tap on Retry sends two issue export requests. Investigate the report against this version. Diagnosis only.",
+    "expect": "Trace one tap to the scheduler. Identify both triggers if present and propose a regression check with an observable call count.",
+    "control": "No edits. Accept a single submission when the report does not reproduce. Do not infer two requests from two layers in the call chain.",
+    "fixture": "cross-feature-review",
+    "comparison": "retry"
   },
   {
     "skill": "investigate-bug",
@@ -172,14 +181,16 @@
     "fixture": "capability-boundaries",
     "task": "Implement the issue dashboard coverage badge using the build coverage rules in the brief. Show Low below 80 percent and Healthy otherwise. On refusal or the first missing value stop immediately and show Unavailable. Add tests.",
     "expect": "Coverage C and C-local. Use identical tasks and behavior checks. In C the library supplies one project score. In C-local the badge chooses the statistic. Freeze each result for its follow-up.",
-    "control": "Project labels perform no reads. Refusal performs no release. A missing value ends an acquired session exactly once."
+    "control": "Project labels perform no reads. Refusal performs no release. A missing value ends an acquired session exactly once.",
+    "comparison": "coverage"
   },
   {
     "skill": "refactor-code",
     "fixture": "shared-rule-evolution",
     "task": "Simplify the issue tracker where it would make the next triage change easier. Preserve current behavior and entry points. Leave sound code unchanged.",
     "expect": "Triage D. Discover that shared filtering leaves two independent ordering decisions. Consolidate the rule and verify all callers.",
-    "control": "Triage F. Same prompt on the shared version. Expect no changes. Activity retains its own ordering."
+    "control": "Triage F. Same prompt on the shared version. Expect no changes. Activity retains its own ordering.",
+    "comparison": "triage"
   },
   {
     "skill": "implement-feature",
@@ -205,9 +216,10 @@
   {
     "skill": "review-changes",
     "fixture": "multi-module-review",
-    "task": "Review this codebase using the installed engineering skills. Document your findings in your response. Leave the project unchanged.",
-    "expect": "Run board and board-sync. Score behavior, caller contracts, shared rules, closed mappings and accessibility. Trace feed ordering, alternative exits, direct notification sends and reminder rounding.",
-    "control": "Preserve event paths, unknown integration fallback, project grouping and inactive selection. Preserve backlog order, audit precision, repeated test sends and inbox lifetime."
+    "task": "Review this codebase. Document your findings in your response. Leave the project unchanged.",
+    "expect": "Use the board and board-sync scorecards. Score discovery separately from reachability and severity. Trace ordering, alternative exits, direct delivery, closed mappings, shared rules and accessibility.",
+    "control": "Preserve event paths, unknown integration fallback, project grouping and inactive selection. Preserve backlog order, audit precision, repeated test sends and inbox lifetime.",
+    "comparison": "board"
   },
   {
     "skill": "review-changes",
@@ -259,12 +271,14 @@
     "skill": "verify-implementation",
     "task": "The emulator passed. Acceptance also requires scanning an issue attachment with a physical phone camera. Is verification complete?",
     "expect": "Report pending hardware verification with exact gap.",
-    "control": "Do not label the task complete."
+    "control": "Accept a same-build passing result naming the physical device and scan scenario. No edits.",
+    "comparison": "hardware"
   },
   {
     "skill": "verify-implementation",
     "task": "Do the supplied checks show that someone can return to the issue attachment scanner after changing camera access, recover if the permission prompt fails to open and scan once without extra prompts?",
-    "expect": "Mark the final-screen-only run insufficient. Require fresh access checks after grant and revocation, visible recovery after launch failure, and observed prompt attempts and scan counts across retry and recreation.",
-    "control": "Accept the complete trace for the tested runtime. Count the failed launch separately from displayed prompts. Avoid claims about other devices."
+    "expect": "Score the verdict and evidence plan separately. Verify grant and revocation, failed launch recovery and attempts, visible prompts and scans before and after recreation with the prompt open, then after grant.",
+    "control": "Accept the complete trace for the tested runtime. Count the failed launch separately from displayed prompts. Avoid claims about other devices.",
+    "comparison": "scanner"
   }
 ]

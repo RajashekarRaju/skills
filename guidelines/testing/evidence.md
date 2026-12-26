@@ -5,10 +5,17 @@ the narrowest suitable boundary, adding integration when ownership crosses layer
 deterministic clocks. Record the failure before a fix or explain equivalent regression evidence. A
 no-change control catches gratuitous rewrites.
 
-For actions that can fail, trace a failure through recovery. Record which calls reached the
-dependency, which it accepted and what the user saw at each step.
-Check the final result and side-effect counts after retry or recreation. For uncertain outcomes,
-check [what confirms the operation](../principles/architecture.md) before choosing assertions.
+Start at the entry point the product uses. When adding an alternative, verify which callers
+adopt it. A test that constructs the new owner directly establishes only that path. If the
+host is unavailable, report integration separately from the behavior you verified.
+
+For operations that can fail, trace a failure through recovery. Record which calls reached
+the dependency, which it accepted and what the user saw at each step. When work can outlive
+a caller, hold the result pending across the relevant transition. Check the replacement
+caller before releasing the result, then verify the authoritative outcome and count effects.
+Repeat after completion when replay is a risk. If the host lacks a required lifetime, separate
+the observed loss or replay from the proposed remedy. For uncertain outcomes, check
+[what confirms the operation](../principles/architecture.md) before choosing assertions.
 
 | Claim                                   | Minimum useful evidence                                             |
 |-----------------------------------------|---------------------------------------------------------------------|
@@ -22,7 +29,7 @@ check [what confirms the operation](../principles/architecture.md) before choosi
 | Persistence survives restart            | Reopen after writing and exercise failure or migration              |
 | A pending edit survives a failed read   | Test a fallback then a confirmed match or mismatch in two runs      |
 | Failure reaches the initiating screen   | Fail while it stays open, acknowledge, leave and return             |
-| Android permission behavior             | Relevant runtime, dismissal, recreation and return from settings    |
+| Android permission behavior             | Recreate with prompt open, count attempts and prompts, test dismissal and Settings return |
 | Hardware capability                     | Specific physical configuration and observed result                 |
 | Release excludes simulation             | Inspect the actual packaged artifact and production wiring          |
 

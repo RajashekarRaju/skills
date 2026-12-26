@@ -2,9 +2,13 @@
 
 ## Unreleased
 
-- Organize the ten Kotlin evaluation directories by engineering purpose. Link each workflow
+- Trace pending work through production callers, distinguish reachable failures from risks,
+  and request a regression check in diagnosis-only reports. Add session lifetime trials and
+  [matched comparisons](evals/comparisons.md) with validated starting inputs.
+
+- Organize the Kotlin evaluation directories by engineering purpose. Link each workflow
   from the [suite index](evals/README.md) and its catalog cases. Assemble the same
-  sources as a runnable issue tracker and exercise one issue across all ten workflows.
+  sources as a runnable issue tracker and exercise one issue across the workflows.
   The board review case IDs are now `board` and `board-sync`. Rebaseline agent scores
   against the new tasks before comparing skill revisions.
 

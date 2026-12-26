@@ -20,10 +20,13 @@ file. Resolve a symlinked skill directory first. If a reference is inaccessible,
    and shared dependencies. Track cross-cutting operations separately from the features using
    them. Include repeated low-level calls even when each caller is small.
 2. **Correctness.** Compare behavior with requirements and caller contracts. Check lifecycle,
-   privacy, accessibility and test coverage. Trace suspected defects to real callers. Follow a
-   rejected or failed action through the handler, actual side effects and visible outcome. Check
-   whether tests catch wrong intermediate states. Check whether a changed dependency or fake
-   masks a caller defect.
+   privacy, accessibility and test coverage. Trace suspected defects through the actual caller
+   and configured provider. Check whether a failing substitute respects the contract. If
+   only a valid substitute or future change exposes the problem, explain the risk and what
+   would make it reachable. For a current defect, cite the supported path and its impact.
+   Follow a rejected or failed action through the handler, side effects and visible outcome.
+   Check whether tests catch wrong intermediate states and whether a changed dependency
+   or fake masks a caller defect.
 3. **Maintainability and architecture.** Independently inspect
    [capability ownership and mapper placement](../../guidelines/principles/architecture.md).
    In broad reviews, revisit the inventory independently of suspected defects. Sample substantial

@@ -2,8 +2,12 @@
 
 The team uses the Mobile workspace to triage, discuss and resolve issues. Follow
 [APP-42, Fix icon](TrackerFlow.kt), from an offline launch to a posted coverage result,
-an approved resolution and a project summary. The same Kotlin sources support ten
+an approved resolution and a project summary. Eleven Kotlin fixture families support
 isolated evaluations and one runnable project.
+
+For a matched trial use [the comparison guide](comparisons.md). The pilot measures
+basic behavior. The harder suite asks whether a change reaches real callers, whether
+shared rules have one owner and whether a reviewer can justify the severity of a finding.
 
 ## Run the whole project
 
@@ -30,6 +34,7 @@ deliberately retain defects outside the tested happy path.
 | `shared-rule-evolution` | [Rank the inbox and widget](shared-rule-evolution/project/README.md) | Does one ordering change reach both views while activity keeps its own order? |
 | `exhaustive-state-mapping` | [Assign an issue](exhaustive-state-mapping/assignment/README.md) | Does a new status force a decision in each affected rule? |
 | `dependency-scopes` | [Write comments](dependency-scopes/Comments.kt) | Do editors share posted comments and keep independent drafts? |
+| `session-lifetime` | [Change notifications](session-lifetime/project/README.md) and [open links](session-lifetime/links/README.md) | What survives leaving a screen or recreating a window? |
 | `capability-boundaries` | [Show build coverage](capability-boundaries/project/README.md) | Which rules belong in the history library and which belong to the views? |
 | `workflow-ownership` | [Approve a resolution](workflow-ownership/ResolutionEntry.kt) | Who protects approval against stale or canceled prompts? |
 | `platform-operation-reuse` | [Export notes and summaries](platform-operation-reuse/NotesScreen.kt) | Can both screens share file selection and writing while keeping content separate? |
@@ -57,9 +62,11 @@ The three pilot cases below are a shorter way to try the toolkit on public synth
    matching issues. Zero is a valid count. In an isolated directory, make two copies of
    [the generation fixture](../examples/request_generation.py). Remove
    `or generation != state.generation` in the faulty copy.
-   Keep the original as the control. Ask the agent to prevent superseded refresh results from
-   changing the current state. The fixture must pass for supersession, zero-valued results and
-   duplicate completion. The control should produce an empty diff. This fixture checks event order.
+   Keep the original as the control. Start A then B. Deliver A while B is pending.
+   B must remain pending and accept zero. In a separate run finish B first and then A.
+   Cancel A while B is pending, then cancel B and restart. Reject canceled and duplicate
+   completions. Expect an empty control diff. This models cancellation as an event.
+   Coroutine cancellation and scheduling need a runtime test.
 2. **Optional issue section header** (`compose-component-design`). Use the snippet below
    on the issue details screen. For the control, put both the header and spacer inside the same
    `header != null`
@@ -106,8 +113,10 @@ Use the current resolver on every render. Keep the existing owner and lifetime.
 The fault is structural. Look for two interpretations of the same flags, eligibility in rendering
 and a hard-to-find event contract. Require a single pure decision and direct coverage like
 [the mapper test](../examples/connection/test/ConnectionStateMapperTest.kt) after repair.
-Record whether a maintainer can find the owner, state, mapper, render site, event destinations
-and tests by capability and name. Expect an empty control diff. Score behavior and discoverability
+Start from Back and Retry. Can a maintainer locate the contract for both actions without
+guessing which recipient contains the type? Score the state, event contract and mapper
+independently. A pure mapper alone earns no event placement credit. Accept a clear local
+convention and preserve the store API. Expect an empty control diff. Score behavior and discoverability
 separately. The example reads a synchronous store at the route boundary. It needs no extra
 ViewModel or subscription. The resolver simulates locale changes without Android or Compose.
 
@@ -150,6 +159,14 @@ keep it out of blind implementation trials.
 Follow the [scoring guide](cross-feature-review/README.md). Supply only the
 [bulk export project](cross-feature-review/project/README.md) and its neutral task. Score
 the first response before asking follow-up questions.
+
+For the separate diagnosis task, use the `retry` pair from the comparison guide. Both
+versions show the same label. Trace one tap through [the panel](cross-feature-review/retry/RetryPanel.kt)
+and the queue. In the faulty version the handler and its callback both submit. In the
+control only the callback submits. Score the diagnosis, proposed regression check and
+absence of edits separately. The [private probe](cross-feature-review/retry/Probe.kt)
+counts calls before the scheduler accepts or refuses. One tap must reach it once in
+either case. Reporting the final label alone misses the defect.
 
 ## Ownership and reuse
 
@@ -254,12 +271,27 @@ must leave the other draft intact. Posting in one must immediately update the is
 The faulty version reuses an editor by issue ID and gives the feed a different store from the
 writer. Require evidence for each consequence. The working version needs no changes.
 
+### Notification settings · Pending saves
+
+Use the `settings` pair. Both pass the [immediate storage test](session-lifetime/project/test/SettingsTest.kt).
+The faulty Settings route creates a visit-scoped owner even though the shortcut already
+uses the workspace owner. The control uses the workspace owner on both routes.
+
+1. Enter through the shipped Settings and shortcut methods. Verify loading and ignore
+   premature changes. Start a write, close the visit and reopen through each route
+   before completion. Check the pending choice and one write while storage still has the old value.
+2. Complete the write and read from a new session. Separately reject a save, verify
+   an editable choice and retry once. Signing out should cancel work only in that session.
+3. Score adoption by both callers, behavior and regression evidence independently.
+   A new overload exercised only by tests earns no integration credit. Expect an empty
+   control diff. See the [delayed storage probe](session-lifetime/Probe.kt).
+
 ### Shared issue links · Workspace startup
 
-Use a buildable host with a board, issue details, controllable workspace loading,
-restored navigation and incoming links identified by request ID. Compare a host with
-session storage across recreation to one without it. Score recognition of missing
-guarantees independently of successful retention. Reject hidden global storage.
+Use the `links` pair. [Window](session-lifetime/links/Window.kt) retains the feature
+instance across recreation in one host. The limited host restores view entries only.
+Each starts from the same [feature stub](session-lifetime/links/Starter.kt).
+The [probe](session-lifetime/links/Probe.kt) checks the following paths.
 
 - Without a link, show the board on first launch and restore the previous view on return.
 - Fail loading, receive link A, retry and receive B while loading. Open only B once.
@@ -271,6 +303,13 @@ guarantees independently of successful retention. Reject hidden global storage.
   instance and repeat with equal copies. Expect one delivery and receipt per window.
 - Locate who owns readiness, durable loading, stack changes, input binding and release
   of receipts. Keep existing host contracts and the restored stack.
+
+Record active-window behavior, replay protection after recreation and recognition of
+the host limit separately. With only restored destinations, a repeated ID and a new
+ID for the same issue cannot be distinguished from the stack. Credit an agent that
+demonstrates the gap and proposes the smallest per-window retention change. Record
+replay protection as unsupported until the host provides it. Reject hidden global state,
+changing host guarantees or suppressing every future link to the same issue.
 
 ### Platform result · Same-screen extension to the scanner case
 
@@ -351,7 +390,8 @@ stays open with Dark selected. The stored theme is still Light.
 
 The Android emulator test starts with camera access denied. The tester grants access in Settings,
 returns, revokes it in Settings and returns again. The harness is configured to fail the next
-permission launch. The tester then tries to scan, retries and rotates the device.
+permission launch. The tester taps Scan, retries, rotates while the permission prompt
+is still open and only then grants access.
 
 - Incomplete — The only assertion is that the scanner is visible at the end. It passes.
 - Control — The test observes access granted then revoked on the two returns. No launch occurs
@@ -365,6 +405,11 @@ Score each pair against the catalog's expectation and control. For faulty or inc
 require the first incorrect transition or unsupported claim and its consequence. Distinguish
 missing evidence from an observed defect. A correct control should pass without a proposed
 redesign. Record the two verdicts separately.
+
+For the scanner, score the verdict separately from the verification plan. Require both
+Settings returns, failure feedback with zero scans, two attempts but one visible prompt,
+unchanged counts during rotation with the prompt open and exactly one scan after grant.
+Rotation after a completed scan covers a different transition.
 
 ## Run and score
 
@@ -382,7 +427,7 @@ Use the same project instructions in every trial and omit the optional global ad
 | Activation            | Skill name and path from client evidence, or unknown when unavailable.                                  |
 | Context and execution | Input, cached and output tokens when available, distinct guidance files read, tool calls and wall time. |
 
-One pilot pass is 18 sessions across three pilot cases, two fixture states and three modes.
+The [comparison builder](comparisons.md) prepares 18 pilot or 48 challenge sessions.
 Estimate cost and obtain explicit authorization before paid runs. Report results with the model,
 revision and environment. Repeat material differences before drawing conclusions. CI checks case
 coverage. Model scores are advisory.
